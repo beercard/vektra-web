@@ -187,7 +187,7 @@ export default function PreciosPageClient() {
                 </p>
               </div>
 
-              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {PLANES_ERP.map((plan) => {
                   const oscuro = plan.destacado
                   return (
@@ -204,7 +204,7 @@ export default function PreciosPageClient() {
                       <p className={`mt-2 text-sm leading-relaxed min-h-[2.5rem] ${oscuro ? "text-gray-300" : "text-gray-600"}`}>{plan.lema}</p>
 
                       <div className="mt-6">
-                        <span className="text-4xl font-bold">{formatearPesos(plan.precioMensual)}</span>
+                        <span className="text-4xl xl:text-3xl font-bold">{formatearPesos(plan.precioMensual)}</span>
                         <span className={`ml-1 text-sm ${oscuro ? "text-gray-400" : "text-gray-500"}`}>
                           {plan.precioMensual === 0 ? "sin vencimiento" : "/mes + IVA"}
                         </span>

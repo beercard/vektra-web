@@ -23,7 +23,7 @@ export const DESCUENTO_COMBO = 20
 export const PRECIO_USUARIO_ADICIONAL = 14_900
 
 export interface PlanErp {
-  id: "gratis" | "inicial" | "pyme" | "empresa"
+  id: "gratis" | "inicial" | "pyme" | "pro" | "empresa"
   nombre: string
   lema: string
   /** Pesos por mes, sin IVA. */
@@ -56,7 +56,7 @@ export const PLANES_ERP: PlanErp[] = [
     id: "inicial",
     nombre: "Inicial",
     lema: "Comercio o profesional que vende, factura y controla stock.",
-    precioMensual: 39_900,
+    precioMensual: 44_900,
     usuarios: 2,
     comprobantesMes: 300,
     puntosVenta: 2,
@@ -78,20 +78,33 @@ export const PLANES_ERP: PlanErp[] = [
       "Lectura de facturas de proveedores con IA",
       "Tesorería: cajas, bancos, cheques y ECHEQ",
       "Impuestos, Libro IVA Digital y contabilidad",
+      "Cobros online, WhatsApp y roles a medida",
     ],
     beneficios: ["Soporte por email y WhatsApp", "Una hora de capacitación al empezar", "Migración de saldos iniciales"],
     admiteAdicionales: true,
     destacado: true,
   },
   {
+    id: "pro",
+    nombre: "Pro",
+    lema: "Para empresas en expansión con mayor volumen comercial y sucursales.",
+    precioMensual: 189_900,
+    usuarios: 10,
+    comprobantesMes: 5_000,
+    puntosVenta: 10,
+    incluye: ["Todo lo del plan Pyme", "API REST y webhooks", "800 páginas de escaneo con IA por mes"],
+    beneficios: ["Soporte prioritario por WhatsApp y videollamada", "Capacitación avanzada para el equipo"],
+    admiteAdicionales: true,
+  },
+  {
     id: "empresa",
     nombre: "Empresa",
-    lema: "Más usuarios, permisos a medida e integraciones.",
-    precioMensual: 259_900,
-    usuarios: 15,
+    lema: "Más usuarios, API e integraciones, y el asistente de IA.",
+    precioMensual: 269_900,
+    usuarios: 25,
     comprobantesMes: null,
     puntosVenta: 20,
-    incluye: ["Todo lo del plan Pyme", "Roles y permisos a medida", "API e integraciones", "Asistente IA incluido"],
+    incluye: ["Todo lo del plan Pro", "Asistente de IA incluido", "1.500 páginas de escaneo con IA por mes"],
     beneficios: [
       "Soporte prioritario con responsable asignado",
       "Capacitación por rol",
@@ -113,34 +126,46 @@ export interface AdicionalErp {
 export const ADICIONALES_ERP: AdicionalErp[] = [
   {
     nombre: "Servicio técnico",
-    detalle: "Órdenes de servicio, calendario de técnicos, app del técnico (también sin señal), preventivos, mapa y portal de clientes.",
-    precioMensual: 49_900,
+    detalle:
+      "Órdenes de servicio, calendario de técnicos, app del técnico (también sin señal), preventivos, mapa, portal de clientes y contratos de alquiler o abono por equipo.",
+    precioMensual: 39_900,
     desde: "Inicial",
   },
   {
     nombre: "Tiendas online y Mercado Libre",
     detalle: "Mercado Libre, Tienda Nube, WooCommerce, Shopify, Magento y PrestaShop con stock y precios al día y pedidos que entran solos.",
-    precioMensual: 39_900,
+    precioMensual: 37_900,
     desde: "Inicial",
   },
   {
-    nombre: "Contratos y parque instalado",
-    detalle: "Contratos de alquiler o abono por equipo, lecturas de contadores y facturación mensual por copias o abonos.",
+    nombre: "WhatsApp",
+    detalle: "WhatsApp Business conectado al ERP: envío de comprobantes, links de pago y atención desde el mismo sistema.",
     precioMensual: 29_900,
-    desde: "Pyme",
+    desde: "Inicial",
+    nota: "Incluido desde el plan Pyme",
   },
   {
     nombre: "Asistente IA",
     detalle: "Preguntale al sistema por ventas, deudas, stock y caja, o cómo se hace algo. Se activa con la aceptación de un administrador.",
-    precioMensual: null,
+    precioMensual: 29_900,
     desde: "Inicial",
     nota: "Incluido en el plan Empresa",
   },
+  {
+    nombre: "API y webhooks",
+    detalle: "API REST y avisos automáticos para conectar tu web, tu tienda u otro sistema.",
+    precioMensual: 21_900,
+    desde: "Pyme",
+    nota: "Incluida desde el plan Pro",
+  },
 ]
 
-/** $ 39.900 — separador de miles con punto, sin depender del ICU del entorno (evita diferencias de hidratación). */
+/** $ 44.900 — separador de miles con punto, sin depender del ICU del entorno (evita diferencias de hidratación). */
 export function formatearPesos(n: number) {
   return `$${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`
 }
 
 export const precioAnual = (precioMensual: number) => precioMensual * MESES_COBRADOS_EN_ANUAL
+
+/** Precio del plan pago más barato: lo usan los textos de «desde $…» para que nunca queden viejos. */
+export const PRECIO_DESDE = formatearPesos(Math.min(...PLANES_ERP.filter((p) => p.precioMensual > 0).map((p) => p.precioMensual)))

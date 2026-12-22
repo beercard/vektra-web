@@ -1,7 +1,12 @@
-import { DESCUENTO_COMBO, DIAS_DE_PRUEBA, MESES_COBRADOS_EN_ANUAL } from "@/lib/productos-vektra"
+import { DESCUENTO_COMBO, DIAS_DE_PRUEBA, MESES_COBRADOS_EN_ANUAL, PRECIO_DESDE } from "@/lib/productos-vektra"
 
 /** Preguntas frecuentes de Vektra ERP: las usan la página (acordeón) y el JSON-LD FAQPage. */
 export const faqsErp = [
+  {
+    question: "¿Qué es Vektra ERP?",
+    answer:
+      "Es un sistema de gestión (ERP) en la nube para pymes argentinas, desarrollado por Vektra Digital Solutions S.A.S. (CUIT 30-71955290-7), de Resistencia, Chaco. Reúne facturación electrónica con ARCA, ventas, stock, compras, tesorería, impuestos y contabilidad. Su sitio oficial es erp.vektra.digital.",
+  },
   {
     question: "¿Puedo probar Vektra ERP gratis?",
     answer: `Sí. Te registrás y tenés ${DIAS_DE_PRUEBA} días de prueba con el plan Inicial y la aplicación de tu rubro. Además existe el plan Gratis, sin vencimiento, para facturar con un usuario y hasta 20 comprobantes por mes.`,
@@ -28,7 +33,7 @@ export const faqsErp = [
   },
   {
     question: "¿Cuánto cuesta?",
-    answer: `Hay un plan Gratis y planes pagos desde $39.900 por mes más IVA, en pesos. Si pagás el año por adelantado, abonás ${MESES_COBRADOS_EN_ANUAL} meses. Los precios de lista se actualizan cada trimestre; el detalle está en la página de precios.`,
+    answer: `Hay un plan Gratis y planes pagos desde ${PRECIO_DESDE} por mes más IVA, en pesos. Si pagás el año por adelantado, abonás ${MESES_COBRADOS_EN_ANUAL} meses. Los precios de lista se actualizan cada trimestre; el detalle está en la página de precios.`,
   },
   {
     question: "¿Servicio técnico es otro producto?",
@@ -47,6 +52,6 @@ export const faqsErp = [
   {
     question: "¿Cómo funciona el asistente con IA?",
     answer:
-      "Es un adicional que viene incluido en el plan Empresa; para los demás planes, el precio todavía está a confirmar. Se activa cuando un administrador acepta cómo se tratan los datos que se envían al servicio de IA, solo consulta (no modifica nada) y ve únicamente lo que permite el rol de quien pregunta.",
+      "Es un adicional que se suma desde el plan Inicial y viene incluido en el plan Empresa. Se activa cuando un administrador acepta cómo se tratan los datos que se envían al servicio de IA, responde consultas y deja borradores que una persona revisa y confirma, y ve únicamente lo que permite el rol de quien pregunta.",
   },
 ]

@@ -41,6 +41,7 @@ const localBusinessSchema = {
   "priceRange": "$$",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Juan Domingo Perón 702",
     "addressLocality": "Resistencia",
     "addressRegion": "Chaco",
     "addressCountry": "AR"
@@ -56,13 +57,7 @@ const localBusinessSchema = {
     "opens": "09:00",
     "closes": "18:00"
   },
-  "areaServed": "Worldwide",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "45",
-    "bestRating": "5"
-  }
+  "areaServed": "Worldwide"
 }
 
 const breadcrumbSchema = {

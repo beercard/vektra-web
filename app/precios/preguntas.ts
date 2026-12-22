@@ -35,6 +35,6 @@ export const faqsPrecios = [
   {
     question: "¿Cuánto cuesta el asistente con IA?",
     answer:
-      "Viene incluido en el plan Empresa. Como adicional de los planes Inicial y Pyme, su precio todavía está a confirmar.",
+      "Viene incluido en el plan Empresa. En los demás planes pagos se suma como adicional por $29.900 por mes más IVA.",
   },
 ]

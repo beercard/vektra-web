@@ -121,21 +121,20 @@ const jsonLd = {
   "knowsAbout": ["Desarrollo Web", "E-commerce", "Marketing Digital", "SEO", "Inteligencia Artificial", "Chatbots", "Apps Móviles"],
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Juan Domingo Perón 702",
+    "addressLocality": "Resistencia",
+    "addressRegion": "Chaco",
     "addressCountry": "AR"
   },
+  "brand": { "@type": "Brand", "name": "Vektra ERP", "url": "https://erp.vektra.digital" },
   "areaServed": "Worldwide",
   "priceRange": "$$",
   "openingHours": "Mo-Fr 09:00-18:00",
   "sameAs": [
     "https://facebook.com/vektradigital",
-    "https://linkedin.com/company/vektradigital",
-    "https://instagram.com/vektra.digital"
+    "https://www.linkedin.com/company/vektra-digital/",
+    "https://www.instagram.com/vektra.digital"
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "reviewCount": "45"
-  },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Servicios de Desarrollo Digital",

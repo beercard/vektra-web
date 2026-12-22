@@ -16,7 +16,7 @@ import {
 } from "lucide-react"
 
 import { ProductoVektra, type ProductoVektraData } from "@/components/sections/producto-vektra"
-import { DIAS_DE_PRUEBA, URL_ERP, URL_ERP_REGISTRO } from "@/lib/productos-vektra"
+import { DIAS_DE_PRUEBA, PRECIO_DESDE, URL_ERP, URL_ERP_REGISTRO } from "@/lib/productos-vektra"
 import { faqsErp } from "./preguntas"
 
 const data: ProductoVektraData = {
@@ -262,7 +262,7 @@ const data: ProductoVektraData = {
     ],
   },
   precio: {
-    titulo: "Plan Gratis y planes desde $39.900 por mes",
+    titulo: `Plan Gratis y planes desde ${PRECIO_DESDE} por mes`,
     texto: "Precios en pesos, más IVA. Pagando el año por adelantado abonás 10 meses. Las aplicaciones adicionales se suman al plan.",
   },
   faqs: faqsErp,
@@ -289,7 +289,7 @@ const data: ProductoVektraData = {
     {
       title: "Precios",
       subtitle: "Planes y combos",
-      features: ["Plan Gratis sin vencimiento", "Planes Inicial, Pyme y Empresa", "Pago anual: abonás 10 meses", "20 % al combinar productos"],
+      features: ["Plan Gratis sin vencimiento", "Planes Inicial, Pyme, Pro y Empresa", "Pago anual: abonás 10 meses", "20 % al combinar productos"],
       href: "/precios",
       icon: Tags,
     },
