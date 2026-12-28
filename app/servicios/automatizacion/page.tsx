@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import AutomatizacionClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Automatización de Procesos Empresariales | Vektra",
+  title: "Automatización de Procesos Empresariales",
   description: "Servicios de automatización de procesos empresariales para empresas de todo el mundo. Workflows automatizados, integración de sistemas, bots y asistentes con Make, Zapier y desarrollo a medida.",
   keywords: [
     // Keywords principales
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     "transformación digital empresas",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Automatización de Procesos | Vektra Digital",
     description: "Automatizá tu negocio y multiplicá tu tiempo. Eliminamos tareas repetitivas con workflows inteligentes.",
     type: "website",
@@ -38,13 +40,7 @@ export const metadata: Metadata = {
     title: "Automatización de Procesos | Vektra",
     description: "Workflows automatizados e integración de sistemas para tu empresa.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/automatizacion",
-    languages: {
-      es: "https://vektra.digital/servicios/automatizacion",
-      en: "https://vektra.digital/en/services/automation",
-    },
-  },
+  alternates: direccionesDe("/servicios/automatizacion"),
 }
 
 const serviceSchema = {

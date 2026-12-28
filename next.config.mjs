@@ -5,6 +5,9 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // El título, la descripción y la dirección canónica llegan siempre en el <head>: sin esto, en las páginas que se arman por pedido van
+  // al final y los buscadores que no ejecutan JavaScript no los ven.
+  htmlLimitedBots: /.*/,
   turbopack: {
     root: projectRoot,
   },
@@ -36,6 +39,20 @@ const nextConfig = {
         hostname: "res.cloudinary.com",
       },
     ],
+  },
+  // Trabajos a los que se les cambió la dirección desde el panel.
+  async redirects() {
+    const cambios = {
+      "agua-viva-dashboard": "dashboard-administrativo-agua-viva",
+      "rie-app-flutter": "app-de-turnos-odontologicos-rie-app",
+    }
+    return Object.entries(cambios).flatMap(([antes, ahora]) =>
+      ["/trabajos", "/en/portfolio"].map((carpeta) => ({
+        source: `${carpeta}/${antes}`,
+        destination: `${carpeta}/${ahora}`,
+        permanent: true,
+      })),
+    )
   },
   async headers() {
     return [

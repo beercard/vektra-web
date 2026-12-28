@@ -1,5 +1,10 @@
 import type { Metadata } from "next"
 import BlogPageEnClient from "./page-client"
+import { direccionesDe } from "@/lib/rutas"
+import { readStorage } from "@/lib/storage"
+import { blogPosts } from "./data"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Blog | Web Development, Digital Marketing & AI Articles",
@@ -13,8 +18,10 @@ export const metadata: Metadata = {
     "digital trends",
     "vektra blog"
   ],
+  alternates: direccionesDe("/en/blog"),
 }
 
-export default function BlogPageEn() {
-  return <BlogPageEnClient />
+export default async function BlogPageEn() {
+  const { blogPostsEn } = await readStorage()
+  return <BlogPageEnClient posts={blogPostsEn?.length ? blogPostsEn : blogPosts} />
 }

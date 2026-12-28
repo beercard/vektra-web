@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import SEOPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "SEO y Posicionamiento Web | Agencia SEO | Vektra",
+  title: "SEO y Posicionamiento Web | Agencia SEO",
   description: "Agencia SEO profesional para empresas de todo el mundo. Posicionamiento web en Google, SEO local, SEO para e-commerce y optimización para buscadores de IA como ChatGPT y Perplexity.",
   keywords: [
     // Keywords principales
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "optimización velocidad web",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "SEO y Posicionamiento Web | Agencia SEO | Vektra",
     description: "Posicionamos tu negocio en Google y buscadores de IA. SEO local, SEO e-commerce y estrategias a medida.",
     type: "website",
@@ -37,13 +39,7 @@ export const metadata: Metadata = {
     title: "Agencia SEO | Vektra",
     description: "Posicionamiento web profesional y SEO para buscadores de IA.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/seo",
-    languages: {
-      es: "https://vektra.digital/servicios/seo",
-      en: "https://vektra.digital/en/services/seo",
-    },
-  },
+  alternates: direccionesDe("/servicios/seo"),
 }
 
 const serviceSchema = {
@@ -55,7 +51,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

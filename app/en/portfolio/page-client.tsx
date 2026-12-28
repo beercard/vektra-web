@@ -1,14 +1,12 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react"
-import { Suspense } from "react"
-import Loading from "@/app/trabajos/loading"
-import { allProjects } from "@/app/en/portfolio/data"
+import type { Project } from "@/lib/storage"
 
 const baseCategories = [
   { id: "todos", label: "All" },
@@ -27,16 +25,9 @@ const formatCategoryLabel = (value: string) => {
 
 const ITEMS_PER_PAGE = 12
 
-function TrabajosContent({
-  initialSearchTerm,
-  initialCategory,
-}: {
-  initialSearchTerm: string
-  initialCategory: string
-}) {
-  const [projects, setProjects] = useState(allProjects)
-  const [searchTerm, setSearchTerm] = useState(initialSearchTerm)
-  const [activeCategory, setActiveCategory] = useState(initialCategory)
+export default function TrabajosPageEnClient({ projects }: { projects: Project[] }) {
+  const [searchTerm, setSearchTerm] = useState("")
+  const [activeCategory, setActiveCategory] = useState("todos")
   const [currentPage, setCurrentPage] = useState(1)
   const categories = useMemo(() => {
     const categoryLabels = new Map(baseCategories.map((category) => [category.id, category.label]))
@@ -85,23 +76,6 @@ function TrabajosContent({
     setSearchTerm(value)
     setCurrentPage(1)
   }
-
-  useEffect(() => {
-    const loadContent = async () => {
-      try {
-        const response = await fetch("/api/admin/content")
-        if (!response.ok) return
-        const data = await response.json()
-        if (Array.isArray(data?.projects) && data.projects.length) {
-          setProjects(data.projects)
-        }
-      } catch {
-        return
-      }
-    }
-
-    loadContent()
-  }, [])
 
   const renderPaginationNumbers = () => {
     const pages = []
@@ -340,13 +314,5 @@ function TrabajosContent({
         </div>
       </section>
     </>
-  )
-}
-
-export default function TrabajosPageEnClient() {
-  return (
-    <Suspense fallback={<Loading />}>
-      <TrabajosContent initialSearchTerm="" initialCategory="todos" />
-    </Suspense>
   )
 }

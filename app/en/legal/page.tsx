@@ -2,11 +2,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Legal Notice and Terms of Use | Vektra - Digital Agency",
+  title: "Legal Notice and Terms of Use",
   description: "Terms and conditions of use of the Vektra website. General contracting conditions for web development, apps, and digital marketing services.",
   robots: "noindex, follow",
+  alternates: direccionesDe("/en/legal"),
 }
 
 export default function LegalNoticePage() {

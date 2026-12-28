@@ -2,11 +2,12 @@ import type { Metadata } from "next"
 import UIUXDesignClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Professional UI/UX Design Worldwide | Vektra",
+  title: "Professional UI/UX Design Worldwide",
   description: "User interface and experience design service. We create intuitive, attractive, and user-centered designs with UX research, prototyping, and Design Systems for clients worldwide.",
   keywords: [
     // Main keywords
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     "mobile app interface redesign",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Professional UI/UX Design | Vektra Digital",
     description: "Designs that fall in love and convert. Intuitive user-centered interfaces with research, prototyping, and Design Systems.",
     type: "website",
@@ -44,9 +46,7 @@ export const metadata: Metadata = {
     title: "Professional UI/UX Design | Vektra",
     description: "We create digital experiences centered on the user.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/en/services/ui-ux-design",
-  },
+  alternates: direccionesDe("/en/services/ui-ux-design"),
 }
 
 const serviceSchema = {

@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Aviso Legal y Términos de Uso | Vektra - Agencia Digital",
+  title: "Aviso Legal y Términos de Uso",
   description: "Términos y condiciones de uso del sitio web de Vektra. Condiciones generales de contratación de servicios de desarrollo web, apps y marketing digital.",
   robots: "noindex, follow",
+  alternates: direccionesDe("/aviso-legal"),
 }
 
 export default function AvisoLegalPage() {

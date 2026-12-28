@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import AlquileresPageClient from "./page-client"
 import { faqsAlquileres } from "./preguntas"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Vektra Alquileres | Sistema para alquileres temporarios en Argentina y Paraguay",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     "facturación de alquileres temporarios arca",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Vektra Alquileres | Todos tus alquileres temporarios en un solo calendario",
     description:
       "Reservas de todas las plataformas, limpiezas, huéspedes y propietarios, en Argentina y Paraguay. Próximamente: sumate a la lista de espera.",
@@ -33,12 +35,7 @@ export const metadata: Metadata = {
     title: "Vektra Alquileres | Lista de espera",
     description: "Sistema para administrar alquileres temporarios en Argentina y Paraguay.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/alquileres",
-    languages: {
-      es: "https://vektra.digital/servicios/alquileres",
-    },
-  },
+  alternates: direccionesDe("/servicios/alquileres"),
 }
 
 const serviceSchema = {
@@ -52,7 +49,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

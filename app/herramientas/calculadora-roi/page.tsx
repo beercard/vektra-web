@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import CalculadoraROIClient from "./page-client"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Calculadora de ROI Marketing y Publicidad | Fórmula Rentabilidad 2026",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     "roi ecommerce argentina",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Calculadora de ROI Marketing | Herramienta Gratuita | Vektra",
     description: "Mide el retorno de inversión de tus campañas de marketing digital. Calculadora gratuita con fórmula ROI y ROAS.",
     type: "website",
@@ -32,12 +34,7 @@ export const metadata: Metadata = {
     title: "Calculadora ROI Marketing | Vektra",
     description: "Calcula gratis el retorno de inversión de tu publicidad digital.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/herramientas/calculadora-roi",
-    languages: {
-      "en": "https://vektra.digital/en/tools/roi-calculator",
-    },
-  },
+  alternates: direccionesDe("/herramientas/calculadora-roi"),
 }
 
 const toolSchema = {

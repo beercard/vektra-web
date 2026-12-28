@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import MantenimientoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Mantenimiento Web Profesional | Vektra",
+  title: "Mantenimiento Web Profesional",
   description: "Servicio de mantenimiento web profesional. Actualizaciones de WordPress, copias de seguridad diarias, seguridad anti-malware, optimización de velocidad y soporte técnico 24/7 para tu sitio web.",
   keywords: [
     // Keywords principales
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "protección contra hackers wordpress",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Mantenimiento Web Profesional | Vektra Digital",
     description: "Tu web siempre actualizada, segura y rápida. Planes de mantenimiento web desde $15.000/mes con copias de seguridad, seguridad y soporte incluido.",
     type: "website",
@@ -37,13 +39,7 @@ export const metadata: Metadata = {
     title: "Mantenimiento Web Profesional | Vektra",
     description: "Servicio de mantenimiento web: actualizaciones, seguridad, backups y soporte técnico.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/mantenimiento-web",
-    languages: {
-      es: "https://vektra.digital/servicios/mantenimiento-web",
-      en: "https://vektra.digital/en/services/web-maintenance",
-    },
-  },
+  alternates: direccionesDe("/servicios/mantenimiento-web"),
 }
 
 const serviceSchema = {

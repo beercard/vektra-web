@@ -7,8 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { blogPosts, type BlogPost } from "../data"
 import { CTA } from "@/components/sections/cta"
-import { readFile } from "fs/promises"
-import path from "path"
+import { direccionesDe } from "@/lib/rutas"
+import { readStorage } from "@/lib/storage"
 
 const siteUrl = "https://vektra.digital"
 
@@ -97,19 +97,10 @@ const isPublished = (post: BlogPost) => {
   return target <= today
 }
 
-const storagePath = path.join(process.cwd(), "data-storage.json")
-
+// Del mismo almacén que el listado: lo que se cambia en el panel se ve también en el artículo.
 const readStoragePosts = async (): Promise<BlogPost[]> => {
-  try {
-    const raw = await readFile(storagePath, "utf-8")
-    const data = JSON.parse(raw) as { blogPosts?: BlogPost[] }
-    if (Array.isArray(data.blogPosts) && data.blogPosts.length) {
-      return data.blogPosts
-    }
-  } catch {
-    return blogPosts
-  }
-  return blogPosts
+  const { blogPosts: guardados } = await readStorage()
+  return guardados?.length ? guardados : blogPosts
 }
 
 const mergePosts = (base: BlogPost[], overrides: BlogPost[]) => {
@@ -157,9 +148,7 @@ export async function generateMetadata({
     title,
     description,
     keywords: post.keywords,
-    alternates: {
-      canonical: `${siteUrl}/blog/${canonicalSlug}`,
-    },
+    alternates: direccionesDe(`/blog/${canonicalSlug}`),
     openGraph: {
       title,
       description,

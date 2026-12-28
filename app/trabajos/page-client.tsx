@@ -6,10 +6,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react"
-import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
-import Loading from "./loading"
-import { allProjects } from "./data"
 import { Project } from "@/lib/storage"
 
 const baseCategories = [
@@ -30,16 +27,11 @@ const formatCategoryLabel = (value: string) => {
 
 const ITEMS_PER_PAGE = 12
 
-function TrabajosContent({
-  initialProjects,
-}: {
-  initialProjects: Project[]
-}) {
+export default function TrabajosPageClient({ projects }: { projects: Project[] }) {
   const searchParams = useSearchParams()
   const initialSearchTerm = searchParams.get("q") || ""
   const initialCategory = searchParams.get("category") || "todos"
 
-  const [projects, setProjects] = useState(initialProjects)
   const [searchTerm, setSearchTerm] = useState(initialSearchTerm)
   const [activeCategory, setActiveCategory] = useState(initialCategory)
   const [currentPage, setCurrentPage] = useState(1)
@@ -99,23 +91,6 @@ function TrabajosContent({
     setSearchTerm(value)
     setCurrentPage(1)
   }
-
-  useEffect(() => {
-    const loadContent = async () => {
-      try {
-        const response = await fetch("/api/admin/content")
-        if (!response.ok) return
-        const data = await response.json()
-        if (Array.isArray(data?.projects) && data.projects.length) {
-          setProjects(data.projects)
-        }
-      } catch {
-        return
-      }
-    }
-
-    loadContent()
-  }, [])
 
   const renderPaginationNumbers = () => {
     const pages = []
@@ -357,13 +332,5 @@ function TrabajosContent({
         </div>
       </section>
     </>
-  )
-}
-
-export default function TrabajosPageClient({ initialProjects }: { initialProjects: Project[] }) {
-  return (
-    <Suspense fallback={<Loading />}>
-      <TrabajosContent initialProjects={initialProjects} />
-    </Suspense>
   )
 }

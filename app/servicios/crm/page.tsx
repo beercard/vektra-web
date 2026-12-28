@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import CrmPageClient from "./page-client"
 import { faqsCrm } from "./preguntas"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Vektra CRM | CRM con WhatsApp y embudo de ventas para pymes (próximamente)",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "software de seguimiento de clientes",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Vektra CRM | Cada consulta, con dueño y próximo paso",
     description:
       "Bandeja de conversaciones, embudo de ventas y automatizaciones para pymes, conectado con Vektra ERP. Lista de espera abierta.",
@@ -32,12 +34,7 @@ export const metadata: Metadata = {
     title: "Vektra CRM | Lista de espera",
     description: "CRM con WhatsApp oficial, embudo de ventas y asistente con IA para pymes.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/crm",
-    languages: {
-      es: "https://vektra.digital/servicios/crm",
-    },
-  },
+  alternates: direccionesDe("/servicios/crm"),
 }
 
 const serviceSchema = {
@@ -51,7 +48,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

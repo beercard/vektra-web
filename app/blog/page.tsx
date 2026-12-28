@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import BlogPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     "tips tienda online",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Blog | Vektra - Agencia Digital",
     description: "Artículos, guías y tutoriales sobre desarrollo web, marketing digital, SEO e inteligencia artificial.",
     type: "website",
@@ -35,12 +37,7 @@ export const metadata: Metadata = {
     title: "Blog | Vektra Digital",
     description: "Explora contenido sobre desarrollo web, marketing digital e IA.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/blog",
-    languages: {
-      "en": "https://vektra.digital/en/blog",
-    },
-  },
+  alternates: direccionesDe("/blog"),
 }
 
 const blogPageSchema = {
@@ -55,7 +52,7 @@ const blogPageSchema = {
     "url": "https://vektra.digital",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://vektra.digital/logo/logo-vektra-digital.png"
+      "url": "https://vektra.digital/logo.png"
     }
   },
   "inLanguage": "es-AR"
@@ -69,7 +66,7 @@ export default async function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPageSchema) }}
       />
-      <BlogPageClient initialPosts={blogPosts} />
+      <BlogPageClient posts={blogPosts} />
     </>
   )
 }

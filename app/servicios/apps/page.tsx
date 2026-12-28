@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import AppsPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Desarrollo de Apps Móviles | Android, iOS y PWA | Vektra",
+  title: "Desarrollo de Apps Móviles | Android, iOS y PWA",
   description: "Desarrollo de aplicaciones móviles nativas e híbridas para Android e iOS. React Native, Flutter y PWA para empresas de todo el mundo. Apps a medida con backend y panel de administración.",
   keywords: [
     // Keywords principales
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "publicar app en google play y app store",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Desarrollo de Apps Móviles | Android, iOS y PWA | Vektra",
     description: "Creamos apps móviles a medida con React Native, Flutter y tecnologías nativas. Publicación en Google Play y App Store.",
     type: "website",
@@ -37,13 +39,7 @@ export const metadata: Metadata = {
     title: "Apps Móviles | Vektra",
     description: "Desarrollo de aplicaciones móviles nativas e híbridas para empresas.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/apps",
-    languages: {
-      es: "https://vektra.digital/servicios/apps",
-      en: "https://vektra.digital/en/services/apps",
-    },
-  },
+  alternates: direccionesDe("/servicios/apps"),
 }
 
 const serviceSchema = {
@@ -55,7 +51,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

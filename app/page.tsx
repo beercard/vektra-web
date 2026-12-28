@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Hero } from "@/components/sections/hero"
 import { Services } from "@/components/sections/services"
 import { Process } from "@/components/sections/process"
@@ -9,8 +10,13 @@ import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { dictionaries } from '@/lib/dictionaries'
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  alternates: direccionesDe("/"),
+}
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -35,7 +41,7 @@ const localBusinessSchema = {
   "@type": "LocalBusiness",
   "@id": "https://vektra.digital/#localbusiness",
   "name": "Vektra Digital",
-  "image": "https://vektra.digital/logo/logo-vektra-digital.png",
+  "image": "https://vektra.digital/logo.png",
   "email": "info@vektra.digital",
   "url": "https://vektra.digital",
   "priceRange": "$$",

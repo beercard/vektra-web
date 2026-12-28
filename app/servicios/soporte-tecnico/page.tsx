@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import SoporteTecnicoClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Soporte Técnico Web Profesional | Vektra",
+  title: "Soporte Técnico Web Profesional",
   description: "Servicio de soporte técnico web profesional. Resolución de errores, asistencia remota, respuesta rápida garantizada y equipo de expertos disponible para tu sitio web.",
   keywords: [
     // Keywords principales
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "expertos en wordpress",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Soporte Técnico Web Profesional | Vektra Digital",
     description: "¿Problemas con tu web? Los resolvemos. Equipo de expertos con respuesta rápida garantizada.",
     type: "website",
@@ -37,13 +39,7 @@ export const metadata: Metadata = {
     title: "Soporte Técnico Web | Vektra",
     description: "Resolución de errores web, asistencia remota y soporte técnico profesional.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/soporte-tecnico",
-    languages: {
-      es: "https://vektra.digital/servicios/soporte-tecnico",
-      en: "https://vektra.digital/en/services/technical-support",
-    },
-  },
+  alternates: direccionesDe("/servicios/soporte-tecnico"),
 }
 
 const serviceSchema = {

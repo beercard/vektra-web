@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "ecommerce shipping",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Online Stores Worldwide | Vektra",
     description: "Professional online stores with WooCommerce, Shopify and Tiendanube to sell worldwide.",
   },

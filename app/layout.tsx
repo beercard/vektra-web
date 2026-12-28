@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://vektra.digital'),
   title: {
     default: 'Vektra | Desarrollo Web, Apps y Agentes IA a Nivel Mundial',
-    template: '%s | Vektra - Agencia Digital'
+    template: '%s | Vektra'
   },
   description: 'Vektra: Agencia digital de desarrollo web, tiendas online, aplicaciones móviles, marketing digital y agentes de IA para empresas de todo el mundo. Fusionamos ingeniería de software con estrategias de marketing digital.',
   keywords: [
@@ -50,6 +50,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    images: ["/og.png"],
     title: 'Vektra | Desarrollo Web, Apps y Agentes IA',
     description: 'Agencia digital especializada en desarrollo web, aplicaciones, tiendas online y agentes de IA para empresas de todo el mundo.',
     type: 'website',
@@ -61,13 +62,6 @@ export const metadata: Metadata = {
     title: 'Vektra | Desarrollo Web, Apps y Agentes IA',
     description: 'Agencia digital: desarrollo web, apps móviles, tiendas online y agentes de IA para empresas de todo el mundo.',
     creator: '@vektradigital',
-  },
-  alternates: {
-    canonical: 'https://vektra.digital',
-    languages: {
-      'es': 'https://vektra.digital',
-      'en': 'https://vektra.digital/en',
-    },
   },
   verification: {
     google: 'google-site-verification=2mh0Rgl8tR-C8XUxPw_HXJI8nYGAG5tJLwIDERjm5hU',

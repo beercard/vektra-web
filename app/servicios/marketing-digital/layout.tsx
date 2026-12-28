@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "agencia de anuncios",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Agencia de Marketing Digital",
     description: "Especialistas en Google Ads, Meta Ads y TikTok Ads con foco en resultados para empresas de todo el mundo.",
   },

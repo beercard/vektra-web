@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad | Vektra - Agencia Digital",
+  title: "Política de Privacidad",
   description: "Política de privacidad de Vektra. Conocé cómo protegemos y tratamos tus datos personales en cumplimiento con la legislación argentina de protección de datos.",
   robots: "noindex, follow",
+  alternates: direccionesDe("/politica-de-privacidad"),
 }
 
 export default function PrivacidadPage() {

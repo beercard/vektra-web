@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Agentes IA y Chatbots | Vektra",
+  title: "Agentes IA y Chatbots",
   description: "Automatiza tu atención al cliente con Agentes IA y Chatbots para WhatsApp. Soluciones de inteligencia artificial para empresas de todo el mundo.",
   keywords: [
     "agentes ia",
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "atención al cliente automatizada"
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Agentes IA y Chatbots | Vektra",
     description: "Soluciones de inteligencia artificial y chatbots para automatizar tu negocio en todo el mundo.",
   },

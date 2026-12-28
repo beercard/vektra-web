@@ -6,8 +6,6 @@ import { Facebook, Linkedin, MessageCircle, Search, Share2, Twitter } from "luci
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { blogPosts, type BlogPost } from "@/app/en/blog/data"
-import { readFile } from "fs/promises"
-import path from "path"
 
 const siteUrl = "https://vektra.digital"
 
@@ -96,19 +94,10 @@ const isPublished = (post: BlogPost) => {
   return target <= today
 }
 
-const storagePath = path.join(process.cwd(), "data-storage.json")
-
+// Del mismo almacén que el listado: lo que se cambia en el panel se ve también en el artículo.
 const readStoragePosts = async (): Promise<BlogPost[]> => {
-  try {
-    const raw = await readFile(storagePath, "utf-8")
-    const data = JSON.parse(raw) as { blogPostsEn?: BlogPost[] }
-    if (Array.isArray(data.blogPostsEn) && data.blogPostsEn.length) {
-      return data.blogPostsEn
-    }
-  } catch {
-    return blogPosts
-  }
-  return blogPosts
+  const { blogPostsEn: guardados } = await readStorage()
+  return guardados?.length ? guardados : blogPosts
 }
 
 const mergePosts = (base: BlogPost[], overrides: BlogPost[]) => {
@@ -156,9 +145,7 @@ export async function generateMetadata({
     title,
     description,
     keywords: post.keywords,
-    alternates: {
-      canonical: `${siteUrl}/en/blog/${canonicalSlug}`,
-    },
+    alternates: direccionesDe(`/en/blog/${canonicalSlug}`),
     openGraph: {
       title,
       description,
@@ -177,6 +164,8 @@ export async function generateMetadata({
 
 import { CTA } from "@/components/sections/cta"
 import { dictionaries } from "@/lib/dictionaries"
+import { direccionesDe } from "@/lib/rutas"
+import { readStorage } from "@/lib/storage"
 
 export default async function BlogDetailPageEn({
   params,

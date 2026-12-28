@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import TrabajosPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "trabajos chatbots whatsapp"
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Portfolio de Trabajos | Vektra - Agencia Digital",
     description: "Conocé nuestros casos de éxito en desarrollo web, e-commerce y marketing digital.",
     type: "website",
@@ -30,12 +32,7 @@ export const metadata: Metadata = {
     title: "Portfolio | Vektra",
     description: "Casos de éxito reales de empresas de todo el mundo.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/trabajos",
-    languages: {
-      en: "https://vektra.digital/en/portfolio",
-    },
-  },
+  alternates: direccionesDe("/trabajos"),
 }
 
 const collectionPageSchema = {
@@ -63,7 +60,7 @@ export default async function TrabajosPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageSchema) }}
       />
-      <TrabajosPageClient initialProjects={projects} />
+      <TrabajosPageClient projects={projects} />
     </>
   )
 }

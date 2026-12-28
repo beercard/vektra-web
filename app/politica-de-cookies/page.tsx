@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Política de Cookies | Vektra - Agencia Digital",
+  title: "Política de Cookies",
   description: "Política de cookies de Vektra. Información sobre el uso de cookies y tecnologías similares en nuestro sitio web.",
   robots: "noindex, follow",
+  alternates: direccionesDe("/politica-de-cookies"),
 }
 
 export default function CookiesPage() {

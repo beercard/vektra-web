@@ -10,17 +10,12 @@ import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { dictionaries } from '@/lib/dictionaries'
 import { readStorage } from '@/lib/storage'
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: 'Vektra | Web Development, Apps & AI Agents Worldwide',
   description: 'Vektra: Digital agency specialized in web development, online stores, mobile apps, digital marketing and AI agents for companies worldwide.',
-  alternates: {
-    canonical: 'https://vektra.digital/en',
-    languages: {
-      'es': 'https://vektra.digital',
-      'en': 'https://vektra.digital/en',
-    },
-  },
+  alternates: direccionesDe("/en"),
 }
 
 export default async function HomeEn() {

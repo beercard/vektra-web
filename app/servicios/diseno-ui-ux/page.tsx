@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import DisenoUIUXClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Diseño UI/UX Profesional | Vektra",
+  title: "Diseño UI/UX Profesional",
   description: "Servicio de diseño de interfaces y experiencia de usuario. Creamos diseños intuitivos, atractivos y centrados en el usuario con investigación UX, prototipado y Design Systems.",
   keywords: [
     // Keywords principales
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     "mejora de conversión ux",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Diseño UI/UX Profesional | Vektra Digital",
     description: "Diseños que enamoran y convierten. Interfaces intuitivas centradas en el usuario con investigación, prototipado y Design Systems.",
     type: "website",
@@ -38,13 +40,7 @@ export const metadata: Metadata = {
     title: "Diseño UI/UX Profesional | Vektra",
     description: "Creamos experiencias digitales centradas en el usuario.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/diseno-ui-ux",
-    languages: {
-      es: "https://vektra.digital/servicios/diseno-ui-ux",
-      en: "https://vektra.digital/en/services/ui-ux-design",
-    },
-  },
+  alternates: direccionesDe("/servicios/diseno-ui-ux"),
 }
 
 const serviceSchema = {

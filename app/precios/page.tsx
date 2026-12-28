@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import PreciosPageClient from "./page-client"
 import { faqsPrecios } from "./preguntas"
 import { PLANES_ERP, URL_ERP, URL_ERP_REGISTRO } from "@/lib/productos-vektra"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Precios de Vektra ERP, CRM y Alquileres | Planes en pesos",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "erp con pago anual",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Precios de Vektra ERP, CRM y Alquileres",
     description: "Plan Gratis y planes en pesos para Vektra ERP. CRM y Alquileres con precio de lanzamiento para la lista de espera.",
     type: "website",
@@ -31,12 +33,7 @@ export const metadata: Metadata = {
     title: "Precios | Vektra",
     description: "Planes de Vektra ERP en pesos y lista de espera de Vektra CRM y Vektra Alquileres.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/precios",
-    languages: {
-      es: "https://vektra.digital/precios",
-    },
-  },
+  alternates: direccionesDe("/precios"),
 }
 
 /** Solo el ERP lleva ofertas: CRM y Alquileres no tienen precio publicado y no se declaran como productos con oferta. */

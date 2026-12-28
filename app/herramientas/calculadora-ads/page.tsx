@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import CalculadoraAdsClient from "./page-client"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Calculadora de Meta Ads Argentina 2026 | Costo Real Facebook e Instagram Ads",
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     "pago local vs tarjeta meta ads",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Calculadora Meta Ads Argentina | Costo Real con Impuestos | Vektra",
     description: "Calcula el costo real de Facebook e Instagram Ads en Argentina incluyendo IVA, IIBB y todos los impuestos.",
     type: "website",
@@ -32,12 +34,7 @@ export const metadata: Metadata = {
     title: "Calculadora Meta Ads Argentina | Vektra",
     description: "Conoce el costo real de tu publicidad en Facebook e Instagram con todos los impuestos.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/herramientas/calculadora-ads",
-    languages: {
-      "en": "https://vektra.digital/en/tools/ads-calculator",
-    },
-  },
+  alternates: direccionesDe("/herramientas/calculadora-ads"),
 }
 
 const toolSchema = {

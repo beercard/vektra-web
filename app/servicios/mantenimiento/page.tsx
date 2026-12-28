@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation"
+import { permanentRedirect } from "next/navigation"
 
 export default function MantenimientoRedirect() {
-  redirect("/servicios/mantenimiento-web")
+  permanentRedirect("/servicios/mantenimiento-web")
 }

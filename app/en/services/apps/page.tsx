@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import AppsPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Mobile App Development Worldwide | Android, iOS and PWA",
@@ -16,9 +17,11 @@ export const metadata: Metadata = {
     "mobile solutions",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Mobile App Development Worldwide | Vektra",
     description: "Professional mobile apps with React Native and Flutter for companies worldwide.",
   },
+  alternates: direccionesDe("/en/services/apps"),
 }
 
 export default async function AppsPage() {

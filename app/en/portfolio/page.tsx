@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
 import TrabajosPageEnClient from "./page-client"
+import { direccionesDe } from "@/lib/rutas"
+import { listarTrabajos } from "@/lib/trabajos"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Portfolio | Our Work & Success Stories",
@@ -12,8 +16,9 @@ export const metadata: Metadata = {
     "apps portfolio",
     "vektra works"
   ],
+  alternates: direccionesDe("/en/portfolio"),
 }
 
-export default function TrabajosPageEn() {
-  return <TrabajosPageEnClient />
+export default async function TrabajosPageEn() {
+  return <TrabajosPageEnClient projects={await listarTrabajos("en")} />
 }

@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import MarketingDigitalClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Agencia de Marketing Digital | Google Ads y Meta Ads | Vektra",
+  title: "Agencia de Marketing Digital | Google Ads y Meta Ads",
   description: "Agencia de marketing digital experta en Google Ads, Meta Ads, TikTok Ads y SEO. Estrategias de performance y ventas para empresas de todo el mundo. ROI garantizado.",
   keywords: [
     // Keywords principales
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "publicidad tiktok",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Agencia de Marketing Digital | Google Ads y Meta Ads | Vektra",
     description: "Maximizamos tus ventas con estrategias de marketing digital enfocadas en resultados. Google Ads, Meta Ads y más.",
     type: "website",
@@ -37,13 +39,7 @@ export const metadata: Metadata = {
     title: "Marketing Digital | Vektra",
     description: "Agencia de marketing digital con foco en performance y ROI.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/marketing-digital",
-    languages: {
-      es: "https://vektra.digital/servicios/marketing-digital",
-      en: "https://vektra.digital/en/services/digital-marketing",
-    },
-  },
+  alternates: direccionesDe("/servicios/marketing-digital"),
 }
 
 const serviceSchema = {
@@ -55,7 +51,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

@@ -1,16 +1,14 @@
 "use client"
 
-import { useEffect, useMemo, useState, Suspense } from "react"
+import { useMemo, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Search, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { useSearchParams } from "next/navigation"
-import Loading from "@/app/blog/loading"
-import { blogPosts } from "@/app/en/blog/data" 
+import type { BlogPost } from "@/lib/storage"
 
-const ITEMS_PER_PAGE = 12
+const ITEMS_PER_PAGE = 24
 
 const parseDate = (value?: string) => {
   if (!value) return null
@@ -27,19 +25,9 @@ const isPublished = (post: { publishedAt?: string; date: string }) => {
   return target <= today
 }
 
-function BlogContent({
-  initialSearchQuery,
-  initialCategory,
-}: {
-  initialSearchQuery: string
-  initialCategory: string
-}) {
-  const [posts, setPosts] = useState(blogPosts)
-
-  const [searchQuery, setSearchQuery] = useState(initialSearchQuery)
-  const [activeCategory, setActiveCategory] = useState(() => {
-    return initialCategory && posts.some((post: { category: string }) => post.category === initialCategory) ? initialCategory : "All"
-  })
+export default function BlogPageEnClient({ posts }: { posts: BlogPost[] }) {
+  const [searchQuery, setSearchQuery] = useState("")
+  const [activeCategory, setActiveCategory] = useState("All")
   const [currentPage, setCurrentPage] = useState(1)
   const publishedPosts = useMemo(() => posts.filter((post) => isPublished(post)), [posts])
   const categories = useMemo(() => {
@@ -83,23 +71,6 @@ function BlogContent({
     setSearchQuery(value)
     setCurrentPage(1)
   }
-
-  useEffect(() => {
-    const loadContent = async () => {
-      try {
-        const response = await fetch("/api/admin/content")
-        if (!response.ok) return
-        const data = await response.json()
-        if (Array.isArray(data?.blogPostsEn) && data.blogPostsEn.length) {
-          setPosts(data.blogPostsEn)
-        }
-      } catch {
-        return
-      }
-    }
-
-    loadContent()
-  }, [])
 
   return (
     <>
@@ -304,13 +275,5 @@ function BlogContent({
         </div>
       </section>
     </>
-  )
-}
-
-export default function BlogPageEnClient() {
-  return (
-    <Suspense fallback={<Loading />}>
-      <BlogContent initialSearchQuery="" initialCategory="All" />
-    </Suspense>
   )
 }

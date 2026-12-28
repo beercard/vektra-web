@@ -4,7 +4,7 @@ import { ArrowRight, Home, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: "Página no encontrada | Vektra",
+  title: "Página no encontrada",
   description: "La página que buscás no existe o fue movida. Explorá nuestros servicios de desarrollo web, marketing digital y agentes IA para empresas de todo el mundo.",
   robots: {
     index: false,
@@ -30,13 +30,13 @@ export default function NotFound() {
               Ir al inicio
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/5 rounded-full px-8">
+          <Button asChild size="lg" variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/5 hover:text-white rounded-full px-8">
             <Link href="/servicios">
               Nuestros servicios
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/5 rounded-full px-8">
+          <Button asChild size="lg" variant="outline" className="border-white/20 bg-transparent text-white hover:bg-white/5 hover:text-white rounded-full px-8">
             <Link href="/contacto">
               <Phone className="mr-2 h-4 w-4" />
               Contactar

@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowRight, Monitor, ShoppingCart, TrendingUp, Search, Check, Smartphone, Bot, Wrench, Palette, Workflow, Headset } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Servicios Digitales | Desarrollo Web, SEO, Apps y Marketing",
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "servicios chatbots ia"
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Servicios Digitales | Vektra - Agencia Digital",
     description: "Desarrollo web, tiendas online, apps, SEO, marketing digital y más para empresas de todo el mundo.",
     type: "website",
@@ -31,12 +33,7 @@ export const metadata: Metadata = {
     title: "Servicios Digitales | Vektra",
     description: "Soluciones digitales completas para tu negocio.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios",
-    languages: {
-      en: "https://vektra.digital/en/services",
-    },
-  },
+  alternates: direccionesDe("/servicios"),
 }
 
 const services = [

@@ -1,186 +1,28 @@
 import type { MetadataRoute } from "next"
-import { allProjects } from "./trabajos/data"
+import { RUTAS, url } from "@/lib/rutas"
+import { readStorage, type BlogPost } from "@/lib/storage"
 
-const baseUrl = "https://vektra.digital"
+// Se arma con cada pedido: un trabajo o un artículo cargado en el panel aparece solo.
+export const dynamic = "force-dynamic"
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  // Rutas principales con prioridad alta
-  const mainRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/servicios`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contacto`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/trabajos`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/precios`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/sobre-nosotros`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-  ]
+/** «dd.mm.aaaa», como se carga en el panel. */
+const fecha = (texto?: string) => {
+  const [dia, mes, anio] = (texto ?? "").split(".").map(Number)
+  return dia && mes && anio ? new Date(Date.UTC(anio, mes - 1, dia)) : undefined
+}
 
-  // Páginas de servicios individuales (ES)
-  const serviceRoutes: MetadataRoute.Sitemap = [
-    "/servicios/diseno-web",
-    "/servicios/tienda-online",
-    "/servicios/marketing-digital",
-    "/servicios/seo",
-    "/servicios/apps",
-    "/servicios/agentes-ia",
-    "/servicios/diseno-ui-ux",
-    "/servicios/automatizacion",
-    "/servicios/mantenimiento-web",
-    "/servicios/soporte-tecnico",
-    "/servicios/erp",
-    "/servicios/crm",
-    "/servicios/alquileres",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }))
+/** Los artículos publicados, con el día en que salieron. */
+const articulos = (posts: BlogPost[], carpeta: string): MetadataRoute.Sitemap =>
+  posts
+    .map((post) => ({ url: url(`${carpeta}/${post.slug}`), lastModified: fecha(post.publishedAt || post.date) }))
+    .filter((e) => !e.lastModified || e.lastModified.getTime() <= Date.now())
 
-  // Herramientas
-  const toolRoutes: MetadataRoute.Sitemap = [
-    "/herramientas/calculadora-ads",
-    "/herramientas/calculadora-roi",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }))
-
-  // Páginas legales
-  const legalRoutes: MetadataRoute.Sitemap = [
-    "/politica-de-privacidad",
-    "/politica-de-cookies",
-    "/aviso-legal",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "yearly" as const,
-    priority: 0.3,
-  }))
-
-  // Versión en inglés - principales
-  const enMainRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/en`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/en/services`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/en/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/en/portfolio`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/en/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/en/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-  ]
-
-  // Versión en inglés - servicios
-  const enServiceRoutes: MetadataRoute.Sitemap = [
-    "/en/services/web-design",
-    "/en/services/online-store",
-    "/en/services/digital-marketing",
-    "/en/services/seo",
-    "/en/services/apps",
-    "/en/services/ai-agents",
-    "/en/services/ui-ux-design",
-    "/en/services/automation",
-    "/en/services/web-maintenance",
-    "/en/services/technical-support",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.7,
-  }))
-
-  // Herramientas EN
-  const enToolRoutes: MetadataRoute.Sitemap = [
-    "/en/tools/ads-calculator",
-    "/en/tools/roi-calculator",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }))
-
-  // Proyectos dinámicos
-  const projectEntries: MetadataRoute.Sitemap = allProjects.map((project) => ({
-    url: `${baseUrl}/trabajos/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }))
-
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { projects, blogPosts, blogPostsEn } = await readStorage()
   return [
-    ...mainRoutes,
-    ...serviceRoutes,
-    ...toolRoutes,
-    ...legalRoutes,
-    ...enMainRoutes,
-    ...enServiceRoutes,
-    ...enToolRoutes,
-    ...projectEntries,
+    ...RUTAS.filter((r) => !r.oculta).flatMap((r) => [r.es, r.en].flatMap((ruta) => (ruta ? [{ url: url(ruta) }] : []))),
+    ...projects.flatMap((p) => [{ url: url(`/trabajos/${p.slug}`) }, { url: url(`/en/portfolio/${p.slug}`) }]),
+    ...articulos(blogPosts, "/blog"),
+    ...articulos(blogPostsEn ?? [], "/en/blog"),
   ]
 }

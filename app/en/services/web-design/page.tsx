@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import DisenoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Web Design and Development Worldwide | Custom Websites",
   description: "Professional web design and development services for businesses worldwide. Custom websites, e-commerce, and digital solutions focused on results.",
   keywords: ["web design", "web development", "custom websites", "ecommerce", "seo", "worldwide web design"],
+  alternates: direccionesDe("/en/services/web-design"),
 }
 
 export default async function DisenoWebPage() {

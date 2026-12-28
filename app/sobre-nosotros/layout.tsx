@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "equipo programadores argentina"
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Sobre Nosotros | Vektra - Agencia Digital",
     description: "Conocé al equipo detrás de Vektra. Más de 8 años creando soluciones digitales para empresas.",
     type: "website",
@@ -25,12 +26,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sobre Nosotros | Vektra",
     description: "El equipo de Vektra: expertos en desarrollo web y marketing digital.",
-  },
-  alternates: {
-    canonical: "https://vektra.digital/sobre-nosotros",
-    languages: {
-      en: "https://vektra.digital/en/about-us",
-    },
   },
 }
 

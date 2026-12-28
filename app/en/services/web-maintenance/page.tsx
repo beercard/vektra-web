@@ -2,11 +2,12 @@ import type { Metadata } from "next"
 import WebMaintenanceClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Professional Web Maintenance Worldwide | Vektra",
+  title: "Professional Web Maintenance Worldwide",
   description: "Professional web maintenance service. WordPress updates, daily backups, anti-malware security, speed optimization, and 24/7 technical support for your website worldwide.",
   keywords: [
     // Main keywords
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     "corporate website maintenance packages",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Professional Web Maintenance | Vektra Digital",
     description: "Your website always updated, secure and fast. Web maintenance plans starting from $15,000/month with backups, security and support included.",
     type: "website",
@@ -44,9 +46,7 @@ export const metadata: Metadata = {
     title: "Professional Web Maintenance | Vektra",
     description: "Web maintenance service: updates, security, backups and technical support.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/en/services/web-maintenance",
-  },
+  alternates: direccionesDe("/en/services/web-maintenance"),
 }
 
 const serviceSchema = {

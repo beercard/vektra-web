@@ -1,11 +1,13 @@
 import type { Metadata } from "next"
 import OnlineStoreClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Online Store Development | Sell Worldwide",
   description: "Create your professional online store and sell worldwide. E-commerce development with payment gateways, shipping management, and mobile design.",
   keywords: ["online store", "ecommerce", "sell online", "shopify", "woocommerce", "web development"],
+  alternates: direccionesDe("/en/services/online-store"),
 }
 
 export default async function OnlineStorePage() {

@@ -29,7 +29,7 @@ export const allProjects: Project[] = [
     date: "15.01.2026",
     description: "Desarrollo de aplicación web con React y Node.js para logística y distribución de agua purificada. Panel administrativo a medida.",
     image: "/placeholder.svg?text=Agua+Viva+Dashboard",
-    slug: "agua-viva-dashboard",
+    slug: "dashboard-administrativo-agua-viva",
     client: "Agua Viva"
   },
   {
@@ -62,7 +62,7 @@ export const allProjects: Project[] = [
     date: "20.10.2025",
     description: "Aplicación móvil desarrollada en Flutter para reserva de turnos y gestión de pacientes en odontología.",
     image: "/placeholder.svg?text=Rie+App",
-    slug: "rie-app-flutter",
+    slug: "app-de-turnos-odontologicos-rie-app",
     client: "Rie App"
   },
   {

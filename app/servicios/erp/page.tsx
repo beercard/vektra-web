@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import ErpPageClient from "./page-client"
 import { faqsErp } from "./preguntas"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Vektra ERP | Sistema de gestión en la nube para pymes argentinas",
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     "contabilidad con asientos automáticos",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Vektra ERP | Sistema de gestión en la nube para pymes",
     description:
       "Facturás con ARCA, controlás el stock, cobrás y pagás, y los impuestos y la contabilidad salen solos. Probalo gratis 15 días.",
@@ -36,12 +38,7 @@ export const metadata: Metadata = {
     title: "Vektra ERP | Gestión en la nube para pymes",
     description: "Facturación electrónica ARCA, stock, compras, tesorería, impuestos y contabilidad en un solo sistema.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/erp",
-    languages: {
-      es: "https://vektra.digital/servicios/erp",
-    },
-  },
+  alternates: direccionesDe("/servicios/erp"),
 }
 
 const serviceSchema = {
@@ -55,7 +52,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

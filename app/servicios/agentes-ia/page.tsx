@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import AgentesIAPageClient from "./page-client";
 import { readStorage } from "@/lib/storage";
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Agentes de IA y Chatbots para WhatsApp | Vektra",
+  title: "Agentes de IA y Chatbots para WhatsApp",
   description: "Desarrollo de agentes de inteligencia artificial y chatbots para WhatsApp Business. Automatiza atención al cliente 24/7, toma pedidos y agenda citas con IA para empresas de todo el mundo.",
   keywords: [
     // Keywords principales
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     "integración chatbot crm",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Agentes de IA y Chatbots WhatsApp | Vektra",
     description: "Automatiza la atención al cliente con chatbots inteligentes para WhatsApp. Respuestas 24/7 con IA.",
     type: "website",
@@ -38,13 +40,7 @@ export const metadata: Metadata = {
     title: "Chatbots e IA para Empresas | Vektra",
     description: "Desarrollo de agentes de IA y chatbots para WhatsApp para empresas de todo el mundo.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/agentes-ia",
-    languages: {
-      es: "https://vektra.digital/servicios/agentes-ia",
-      en: "https://vektra.digital/en/services/ai-agents",
-    },
-  },
+  alternates: direccionesDe("/servicios/agentes-ia"),
 }
 
 const serviceSchema = {
@@ -56,7 +52,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

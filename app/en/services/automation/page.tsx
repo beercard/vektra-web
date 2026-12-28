@@ -2,11 +2,12 @@ import type { Metadata } from "next"
 import AutomationClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Business Process Automation Worldwide | Vektra",
+  title: "Business Process Automation Worldwide",
   description: "Business process automation services. Automated workflows, system integration, bots and assistants with Make, Zapier and custom development for companies worldwide.",
   keywords: [
     // Main keywords
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     "business process optimization services",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Process Automation | Vektra Digital",
     description: "Automate your business and multiply your time. We eliminate repetitive tasks with intelligent workflows.",
     type: "website",
@@ -44,9 +46,7 @@ export const metadata: Metadata = {
     title: "Process Automation | Vektra",
     description: "Automated workflows and system integration for your company.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/en/services/automation",
-  },
+  alternates: direccionesDe("/en/services/automation"),
 }
 
 const serviceSchema = {

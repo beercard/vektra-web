@@ -2,11 +2,12 @@ import type { Metadata } from "next"
 import TechnicalSupportClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Professional Web Technical Support Worldwide | Vektra",
+  title: "Professional Web Technical Support Worldwide",
   description: "Professional web technical support service. Error resolution, remote assistance, guaranteed fast response, and team of experts available for your website worldwide.",
   keywords: [
     // Main keywords
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
     "urgent web developer support",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Professional Web Technical Support | Vektra Digital",
     description: "Problems with your web? We solve them. Team of experts with guaranteed fast response.",
     type: "website",
@@ -44,9 +46,7 @@ export const metadata: Metadata = {
     title: "Web Technical Support | Vektra",
     description: "Web error resolution, remote assistance, and professional technical support.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/en/services/technical-support",
-  },
+  alternates: direccionesDe("/en/services/technical-support"),
 }
 
 const serviceSchema = {

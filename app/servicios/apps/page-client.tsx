@@ -119,7 +119,7 @@ const complementServices = [
     title: "Mantenimiento de Apps",
     subtitle: "Tu app siempre actualizada",
     items: ["Actualizaciones de seguridad", "Compatibilidad nuevos SO", "Corrección de errores", "Optimización de rendimiento", "Monitoreo 24/7", "Backups automáticos"],
-    href: "/servicios/mantenimiento",
+    href: "/servicios/mantenimiento-web",
     icon: Wrench
   },
   {

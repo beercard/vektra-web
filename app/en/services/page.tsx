@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowRight, Monitor, ShoppingCart, TrendingUp, Search, Check } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Services Worldwide | Web Design, SEO, Apps and Digital Marketing",
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
     "tiktok ads",
     "international digital agency",
   ],
+  alternates: direccionesDe("/en/services"),
 }
 
 const services = [
@@ -71,7 +73,7 @@ const services = [
     title: "SEO",
     description: "Web positioning in Google so your customers can find you easily.",
     icon: Search,
-    href: "/en/servicios/seo",
+    href: "/en/services/seo",
     features: [
       "Complete SEO Audit",
       "On-page Optimization",

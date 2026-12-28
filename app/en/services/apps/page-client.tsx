@@ -149,14 +149,14 @@ const complementServices = [
     title: "App Maintenance",
     subtitle: "Your app always updated",
     items: ["Security updates", "New OS compatibility", "Bug fixes", "Performance optimization", "24/7 Monitoring", "Automatic backups"],
-    href: "/en/services/maintenance",
+    href: "/en/services/web-maintenance",
     icon: Wrench
   },
   {
     title: "UI/UX Design",
     subtitle: "Memorable experiences",
     items: ["User research", "Wireframes and prototypes", "Interface design", "Usability testing", "Design system", "Animations and micro-interactions"],
-    href: "/en/services/ui-design",
+    href: "/en/services/ui-ux-design",
     icon: Palette
   },
   {

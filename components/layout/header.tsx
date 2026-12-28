@@ -163,7 +163,7 @@ export function Header({ dict, lang }: HeaderProps) {
             variant="outline"
             className="border-[#00DEC7] text-[#00DEC7] hover:bg-[#00DEC7] hover:text-black rounded-full px-5 bg-transparent"
           >
-            <Link href={currentLang === "en" ? "/en/contacto?asunto=Budget" : "/contacto?asunto=Presupuesto"} className="flex items-center gap-2">
+            <Link href={currentLang === "en" ? "/en/contact?asunto=Budget" : "/contacto?asunto=Presupuesto"} className="flex items-center gap-2">
               <Calculator className="h-4 w-4" />
               {t.header.budget}
             </Link>
@@ -249,7 +249,7 @@ export function Header({ dict, lang }: HeaderProps) {
                 variant="outline"
                 className="border-[#00DEC7] text-[#00DEC7] hover:bg-[#00DEC7] hover:text-black rounded-full w-full bg-transparent"
               >
-                <Link href={currentLang === "en" ? "/en/contacto?asunto=Budget" : "/contacto?asunto=Presupuesto"} className="flex items-center justify-center gap-2">
+                <Link href={currentLang === "en" ? "/en/contact?asunto=Budget" : "/contacto?asunto=Presupuesto"} className="flex items-center justify-center gap-2">
                   <Calculator className="h-4 w-4" />
                   {t.header.budget}
                 </Link>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import DisenoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Diseño Web Profesional | Vektra",
+  title: "Diseño Web Profesional",
   description: "Diseño de páginas web modernas y responsivas para empresas de todo el mundo. Desarrollo web a medida con Next.js, React y WordPress. Sitios rápidos, optimizados para SEO y con soporte técnico incluido.",
   keywords: [
     // Keywords principales
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "diseñador web freelance",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Diseño Web Profesional | Vektra",
     description: "Creamos páginas web modernas, rápidas y optimizadas para SEO. Desarrollo con Next.js, React y WordPress.",
     type: "website",
@@ -37,13 +39,7 @@ export const metadata: Metadata = {
     title: "Diseño Web Profesional | Vektra",
     description: "Diseño y desarrollo web a medida para empresas de todo el mundo.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/diseno-web",
-    languages: {
-      es: "https://vektra.digital/servicios/diseno-web",
-      en: "https://vektra.digital/en/services/web-design",
-    },
-  },
+  alternates: direccionesDe("/servicios/diseno-web"),
 }
 
 const serviceSchema = {
@@ -55,7 +51,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

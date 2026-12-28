@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import TiendaOnlineClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Diseño de Tiendas Online | E-commerce Profesional | Vektra",
+  title: "Diseño de Tiendas Online | E-commerce Profesional",
   description: "Desarrollo de tiendas online y e-commerce profesional para empresas de todo el mundo. WooCommerce, Shopify y Tiendanube. Pasarelas de pago MercadoPago, gestión de envíos y venta 24/7.",
   keywords: [
     // Keywords principales
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     "desarrollo woocommerce",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Tiendas Online Profesionales | Vektra",
     description: "Vende tus productos 24/7 con una tienda online profesional. WooCommerce, Shopify y Tiendanube con MercadoPago integrado.",
     type: "website",
@@ -36,13 +38,7 @@ export const metadata: Metadata = {
     title: "Tiendas Online | Vektra",
     description: "Desarrollo de e-commerce profesional para empresas de todo el mundo.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/servicios/tienda-online",
-    languages: {
-      es: "https://vektra.digital/servicios/tienda-online",
-      en: "https://vektra.digital/en/services/online-store",
-    },
-  },
+  alternates: direccionesDe("/servicios/tienda-online"),
 }
 
 const serviceSchema = {
@@ -54,7 +50,7 @@ const serviceSchema = {
     "@type": "Organization",
     "name": "Vektra Digital",
     "url": "https://vektra.digital",
-    "logo": "https://vektra.digital/logo/logo-vektra-digital.png",
+    "logo": "https://vektra.digital/logo.png",
     "contactPoint": {
       "@type": "ContactPoint",
       "email": "info@vektra.digital",

@@ -8,10 +8,12 @@ import {
   Linkedin,
   Globe
 } from "lucide-react"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "About Us | Vektra - Digital Agency Worldwide",
+  title: "About Us",
   description: "Meet the team behind Vektra: experts in web development, digital marketing, and artificial intelligence providing global solutions.",
+  alternates: direccionesDe("/en/about-us"),
 }
 
 export default function AboutUs() {

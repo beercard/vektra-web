@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "wordpress",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Web Design and Development Worldwide | Vektra",
     description: "Professional websites with Next.js, React and WordPress for companies worldwide.",
   },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import SobreNosotrosClient from "./page-client"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Sobre Nosotros | Agencia de Desarrollo Web y Marketing Digital",
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "agencia digital global",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Sobre Nosotros | Vektra - Agencia Digital",
     description: "Somos Vektra: expertos en desarrollo web, marketing digital y agentes IA para empresas de todo el mundo.",
     type: "website",
@@ -25,13 +27,7 @@ export const metadata: Metadata = {
     title: "Sobre Nosotros | Vektra",
     description: "Equipo de expertos en desarrollo web, marketing digital e IA para empresas de todo el mundo.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/sobre-nosotros",
-    languages: {
-      es: "https://vektra.digital/sobre-nosotros",
-      en: "https://vektra.digital/en/about",
-    },
-  },
+  alternates: direccionesDe("/sobre-nosotros"),
 }
 
 const aboutSchema = {

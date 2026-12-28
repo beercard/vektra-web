@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import ContactoClient from "./page-client"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Contacto | Solicita Presupuesto Gratis para tu Proyecto Web",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     "consultoría marketing digital gratis"
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "Contacto | Presupuesto Gratis | Vektra",
     description: "Solicita un presupuesto sin compromiso para tu proyecto digital.",
     type: "website",
@@ -27,12 +29,7 @@ export const metadata: Metadata = {
     title: "Contacto | Vektra",
     description: "Contactanos para tu próximo proyecto de desarrollo web o marketing digital.",
   },
-  alternates: {
-    canonical: "https://vektra.digital/contacto",
-    languages: {
-      en: "https://vektra.digital/en/contact",
-    },
-  },
+  alternates: direccionesDe("/contacto"),
 }
 
 const contactPageSchema = {

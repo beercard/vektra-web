@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import AgentesIAPageClient from "./page-client";
 import { readStorage } from "@/lib/storage"
+import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "AI Agents Worldwide | Chatbots for WhatsApp and Web",
@@ -15,9 +16,11 @@ export const metadata: Metadata = {
     "chatbots worldwide",
   ],
   openGraph: {
+    images: ["/og.png"],
     title: "AI Agents Worldwide | Vektra",
     description: "Automate your customer service and increase sales with AI agents and Chatbots for WhatsApp.",
   },
+  alternates: direccionesDe("/en/services/ai-agents"),
 }
 
 export default async function AgentesIAPage() {

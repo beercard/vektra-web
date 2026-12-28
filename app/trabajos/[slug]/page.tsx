@@ -1,74 +1,44 @@
-"use client"
-
-import { useEffect, useMemo, useState } from "react"
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { useParams } from "next/navigation"
+import { notFound } from "next/navigation"
 import { ArrowRight } from "lucide-react"
 import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { GalleryLightbox } from "@/components/sections/gallery-lightbox"
-import { allProjects, type Project } from "../data"
-
-
 import { ViewTracker } from "@/components/analytics/view-tracker"
+import { direccionesDe, url } from "@/lib/rutas"
+import { buscarTrabajo } from "@/lib/trabajos"
 
-export default function TrabajoDetalle() {
-  const params = useParams<{ slug: string }>()
-  const [projects, setProjects] = useState<Project[]>(allProjects)
+export const dynamic = "force-dynamic"
 
-  useEffect(() => {
-    const loadContent = async () => {
-      try {
-        const response = await fetch("/api/admin/content")
-        if (!response.ok) return
-        const data = await response.json()
-        if (Array.isArray(data?.projects) && data.projects.length) {
-          setProjects(data.projects)
-        }
-      } catch {
-        return
-      }
-    }
+type Props = { params: Promise<{ slug: string }> }
 
-    loadContent()
-  }, [])
-
-  const project = useMemo(() => {
-    const slug = typeof params?.slug === "string" ? params.slug : ""
-    const normalizedSlug = decodeURIComponent(slug || "").toLowerCase()
-    return projects.find((item: { slug: string }) => item.slug === normalizedSlug)
-  }, [params, projects])
-
-  if (!project) {
-    return (
-      <section className="py-24 bg-white">
-        <div className="mx-auto max-w-3xl px-4 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-black">
-            Proyecto no encontrado
-          </h1>
-          <p className="mt-4 text-gray-600">
-            Volvé a la sección de trabajos para elegir otro proyecto.
-          </p>
-          <Link
-            href="/trabajos"
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-black/90"
-          >
-            Ver trabajos
-          </Link>
-        </div>
-      </section>
-    )
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const encontrado = await buscarTrabajo((await params).slug, "es")
+  if (!encontrado) return { title: "Proyecto no encontrado" }
+  const { title, description, slug, image, categoryLabel } = encontrado.project
+  const ruta = `/trabajos/${slug}`
+  return {
+    title: `${title} | ${categoryLabel}`,
+    description,
+    alternates: direccionesDe(ruta),
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      url: url(ruta),
+      images: [image.startsWith("http") ? image : "/og.png"],
+    },
   }
+}
 
-  const relatedProjects = projects
-    .filter((item: { category: string; slug: string }) => item.category === project.category && item.slug !== project.slug)
-    .slice(0, 4)
-
+export default async function TrabajoDetalle({ params }: Props) {
+  const encontrado = await buscarTrabajo((await params).slug, "es")
+  if (!encontrado) notFound()
+  const { project, relatedProjects } = encontrado
   const galleryImages = project.gallery?.length ? project.gallery : []
   const clientName = project.client ?? project.title
-  const websiteLabel = project.website?.label ?? `${project.slug}.com`
-  const websiteUrl = project.website?.url ?? `https://${project.slug}.com`
 
   return (
     <>
@@ -117,17 +87,19 @@ export default function TrabajoDetalle() {
                   <p className="text-xs uppercase tracking-[0.35em] text-gray-400">Cliente</p>
                   <p className="mt-3 text-base md:text-lg text-gray-700">{clientName}</p>
                 </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-gray-400">Enlace web</p>
-                  <a
-                    href={websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex text-base md:text-lg text-black hover:text-[#00DEC7] transition-colors"
-                  >
-                    {websiteLabel}
-                  </a>
-                </div>
+                {project.website?.url ? (
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.35em] text-gray-400">Enlace web</p>
+                    <a
+                      href={project.website.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex text-base md:text-lg text-black hover:text-[#00DEC7] transition-colors"
+                    >
+                      {project.website.label || project.website.url}
+                    </a>
+                  </div>
+                ) : null}
               </div>
             </div>
           </div>
