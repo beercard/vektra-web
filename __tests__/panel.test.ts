@@ -4,6 +4,13 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 
+import { GET as leer, POST as guardar } from "@/app/api/admin/content/route"
+import { POST as ingresar } from "@/app/api/admin/session/route"
+import { POST as subir } from "@/app/api/admin/uploads/route"
+import { POST as contacto } from "@/app/api/contact/route"
+import { POST as visita } from "@/app/api/views/route"
+import { configuracionDelPanel, crearSesion, sesionValida } from "@/lib/admin-session"
+
 const galleta = vi.hoisted(() => ({ valor: undefined as string | undefined }))
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => (galleta.valor ? { value: galleta.valor } : undefined) }),
@@ -38,13 +45,6 @@ beforeEach(() => {
   galleta.valor = undefined
   vi.stubEnv("ADMIN_PASSWORD", CLAVE)
 })
-
-const { POST: ingresar } = await import("@/app/api/admin/session/route")
-const { GET: leer, POST: guardar } = await import("@/app/api/admin/content/route")
-const { POST: subir } = await import("@/app/api/admin/uploads/route")
-const { POST: visita } = await import("@/app/api/views/route")
-const { POST: contacto } = await import("@/app/api/contact/route")
-const { configuracionDelPanel, crearSesion, sesionValida } = await import("@/lib/admin-session")
 
 describe("el ingreso al panel", () => {
   it("con la contraseña deja una cookie que solo lee el servidor", async () => {
