@@ -14,6 +14,14 @@ interface ContactFormData {
   token?: string
 }
 
+/** Largo máximo de cada dato: más que eso no lo escribe una persona. */
+const LARGOS = { nombre: 120, email: 254, servicio: 120, mensaje: 5000 } as const
+
+/** Lo que escribió la persona va como texto: que nadie pueda meter enlaces o imágenes en el correo que recibimos. */
+const escapeHtml = (texto: string) =>
+  texto.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
+
+/** Los datos llegan ya escapados. */
 function generateEmailTemplate(data: ContactFormData): string {
   const fecha = new Date().toLocaleDateString('es-AR', {
     weekday: 'long',
@@ -156,12 +164,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true }) // Return success to not reveal spam detection
     }
 
-    // Anti-spam: reCAPTCHA v3 verification
-    if (token) {
+    // Anti-spam: reCAPTCHA v3 verification. La clave secreta va en el servidor; sin ella quedan los otros dos controles.
+    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY
+    if (token && recaptchaSecret) {
       try {
-        const verifyRes = await fetch(`https://www.google.com/recaptcha/api/siteverify?secret=6LdXk1MsAAAAALpTXGY2jvX0Njb3C4c2NQ95gC5L&response=${token}`, { method: 'POST' })
+        const verifyRes = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+          method: "POST",
+          body: new URLSearchParams({ secret: recaptchaSecret, response: String(token) }),
+        })
         const verifyData = await verifyRes.json()
-        
+
         if (!verifyData.success || verifyData.score < 0.5) {
           console.log("[v0] Spam detected: low reCAPTCHA score", verifyData.score)
           return NextResponse.json({ success: true })
@@ -179,9 +191,16 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate required fields
-    if (!nombre || !email || !mensaje || !servicio) {
+    const datos = { nombre, email, servicio, mensaje }
+    if (Object.values(datos).some((valor) => typeof valor !== "string" || !valor.trim())) {
       return NextResponse.json(
         { error: "Faltan campos requeridos" },
+        { status: 400 }
+      )
+    }
+    if ((Object.keys(LARGOS) as (keyof typeof LARGOS)[]).some((campo) => datos[campo].length > LARGOS[campo])) {
+      return NextResponse.json(
+        { error: "El mensaje es demasiado largo" },
         { status: 400 }
       )
     }
@@ -196,40 +215,49 @@ export async function POST(request: NextRequest) {
     }
 
     // Generate email HTML
-    const emailHtml = generateEmailTemplate({ nombre, email, servicio, mensaje })
+    const emailHtml = generateEmailTemplate({
+      nombre: escapeHtml(nombre),
+      email: escapeHtml(email),
+      servicio: escapeHtml(servicio),
+      mensaje: escapeHtml(mensaje),
+    })
 
-    // Send email using Nodemailer
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-      try {
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: Number(process.env.SMTP_PORT) || 587,
-          secure: Boolean(process.env.SMTP_SECURE) || false, // true for 465, false for other ports
-          auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS,
-          },
-        })
-
-        await transporter.sendMail({
-          from: process.env.SMTP_FROM || '"Vektra Web" <noreply@vektra.digital>',
-          to: process.env.SMTP_TO || "contacto@vektra.digital", // Replace with your receiving email
-          subject: `Nuevo Prospecto Vektra: ${servicio} - ${nombre}`,
-          text: `Nuevo contacto de ${nombre} (${email}). Servicio: ${servicio}. Mensaje: ${mensaje}`, // Fallback plain text
-          html: emailHtml,
-          replyTo: email,
-        })
-        
-        console.log("[v0] Email sent successfully via Nodemailer")
-      } catch (emailError) {
-        console.error("[v0] Error sending email with Nodemailer:", emailError)
-        // We don't fail the request if email fails, but we log it. 
-        // In a production app, you might want to store it in a DB as backup.
-      }
-    } else {
-      console.warn("[v0] SMTP credentials not found. Email not sent. Check environment variables.")
+    // Send email using Nodemailer. Si no sale, se avisa: decir «enviado» sería perder la consulta.
+    const noSalio = NextResponse.json(
+      { error: "No pudimos enviar tu mensaje. Probá de nuevo o escribinos a info@vektra.digital" },
+      { status: 502 }
+    )
+    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      console.error("[v0] SMTP credentials not found. Email not sent. Check environment variables.")
+      return noSalio
     }
-    
+    try {
+      const port = Number(process.env.SMTP_PORT) || 587
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port,
+        secure: port === 465 || process.env.SMTP_SECURE === "true", // en 587 el cifrado se negocia después de conectar
+        auth: {
+          user: process.env.SMTP_USER,
+          pass: process.env.SMTP_PASS,
+        },
+      })
+
+      await transporter.sendMail({
+        from: process.env.SMTP_FROM || '"Vektra Web" <noreply@vektra.digital>',
+        to: process.env.SMTP_TO || "contacto@vektra.digital", // Replace with your receiving email
+        subject: `Nuevo Prospecto Vektra: ${servicio} - ${nombre}`,
+        text: `Nuevo contacto de ${nombre} (${email}). Servicio: ${servicio}. Mensaje: ${mensaje}`, // Fallback plain text
+        html: emailHtml,
+        replyTo: email,
+      })
+
+      console.log("[v0] Email sent successfully via Nodemailer")
+    } catch (emailError) {
+      console.error("[v0] Error sending email with Nodemailer:", emailError)
+      return noSalio
+    }
+
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error("[v0] Contact form error:", error)

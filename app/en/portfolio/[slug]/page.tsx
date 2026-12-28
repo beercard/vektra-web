@@ -8,13 +8,13 @@ import { ArrowRight } from "lucide-react"
 import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { GalleryLightbox } from "@/components/sections/gallery-lightbox"
+import { ViewTracker } from "@/components/analytics/view-tracker"
 import { allProjects, type Project } from "../data"
 import { dictionaries } from "@/lib/dictionaries"
 
 export default function ProjectDetailEn() {
   const params = useParams<{ slug: string }>()
   const [projects, setProjects] = useState<Project[]>(allProjects)
-  const [hasTracked, setHasTracked] = useState(false)
   const dict = dictionaries.en
 
   useEffect(() => {
@@ -39,36 +39,6 @@ export default function ProjectDetailEn() {
     const normalizedSlug = decodeURIComponent(slug || "").toLowerCase()
     return projects.find((item: { slug: string }) => item.slug === normalizedSlug)
   }, [params, projects])
-
-  useEffect(() => {
-    if (!project || hasTracked) return
-    const trackView = async () => {
-      try {
-        const response = await fetch("/api/admin/content")
-        if (!response.ok) return
-        const data = await response.json()
-        if (!Array.isArray(data?.projects)) return
-        const nextProjects = data.projects.map((item: Project) =>
-          item.slug === project.slug ? { ...item, views: (item.views ?? 0) + 1 } : item
-        )
-        await fetch("/api/admin/content", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            blogPosts: data.blogPosts ?? [],
-            projects: nextProjects,
-            blogCategories: data.blogCategories ?? [],
-            projectCategories: data.projectCategories ?? [],
-          }),
-        })
-        setHasTracked(true)
-      } catch {
-        return
-      }
-    }
-
-    trackView()
-  }, [project, hasTracked])
 
   if (!project) {
     return (
@@ -102,6 +72,7 @@ export default function ProjectDetailEn() {
 
   return (
     <>
+      <ViewTracker slug={project.slug} type="project" />
       <section className="relative h-[300px] md:h-[350px] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"

@@ -1,19 +1,13 @@
 "use client"
 
 import Image from "next/image"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type FormEvent } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/i18n"
 import { blogPosts, blogPostsEn } from "../blog/data"
 import { allProjects } from "../trabajos/data"
 import { initialTestimonials, Testimonial } from "../testimonials/data"
-
-const ADMIN_SESSION_KEY = "vektra-admin-session"
-const ADMIN_CREDENTIALS = {
-  username: "vektradm",
-  password: "bio1994S.",
-}
 
 type BlogContentSection = {
   heading: string
@@ -155,23 +149,6 @@ const formatCategoryLabel = (value: string) =>
     .replace(/-/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase())
 
-const loadStorage = <T,>(key: string, fallback: T): T => {
-  if (typeof window === "undefined") {
-    return fallback
-  }
-
-  const stored = window.localStorage.getItem(key)
-  if (!stored) {
-    return fallback
-  }
-
-  try {
-    return JSON.parse(stored)
-  } catch {
-    return fallback
-  }
-}
-
 const toParagraphs = (value?: string) =>
   value
     ? value
@@ -248,9 +225,9 @@ const formatDateFromInput = (dateStr: string) => {
 }
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(
-    () => loadStorage<boolean>(ADMIN_SESSION_KEY, false)
-  )
+  // null mientras se pregunta si hay una sesión abierta: la sabe el servidor.
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null)
+  const [isSigningIn, setIsSigningIn] = useState(false)
   const [authForm, setAuthForm] = useState({ username: "", password: "" })
 
   const [authError, setAuthError] = useState("")
@@ -392,13 +369,19 @@ export default function AdminPage() {
     testimonials: Testimonial[]
   }) => {
     try {
-      await fetch("/api/admin/content", {
+      const response = await fetch("/api/admin/content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       })
+      if (response.status === 401) {
+        setAuthError("Tu sesión venció y el último cambio no se guardó. Ingresá de nuevo.")
+        setIsAuthenticated(false)
+        return
+      }
+      if (!response.ok) throw new Error()
     } catch {
-      return
+      setUploadFeedback({ type: "error", message: "No se pudo guardar el último cambio. Revisá la conexión y probá de nuevo." })
     }
   }
 
@@ -439,13 +422,25 @@ export default function AdminPage() {
         setBlogCategoryItems(seed.blogCategories)
         setProjectCategoryItems(seed.projectCategories)
         setTestimonialItems(seed.testimonials)
-        await persistContent(seed)
       } catch {
         return
       }
     }
 
     loadContent()
+  }, [])
+
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        const response = await fetch("/api/admin/session")
+        setIsAuthenticated(response.ok && (await response.json()).ok === true)
+      } catch {
+        setIsAuthenticated(false)
+      }
+    }
+
+    checkSession()
   }, [])
 
   const uploadImages = async (files: File[]) => {
@@ -594,21 +589,33 @@ export default function AdminPage() {
     })
   }
 
-  const handleLogin = () => {
-    if (authForm.username === ADMIN_CREDENTIALS.username && authForm.password === ADMIN_CREDENTIALS.password) {
-      setIsAuthenticated(true)
-      window.localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(true))
-      setAuthError("")
-      setAuthForm({ username: "", password: "" })
-      return
+  const handleLogin = async (event: FormEvent) => {
+    event.preventDefault()
+    setIsSigningIn(true)
+    setAuthError("")
+    try {
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(authForm),
+      })
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null
+      if (response.ok && data?.ok) {
+        setIsAuthenticated(true)
+        setAuthForm({ username: "", password: "" })
+      } else {
+        setAuthError(data?.error ?? "No se pudo ingresar. Probá de nuevo.")
+      }
+    } catch {
+      setAuthError("No se pudo ingresar. Revisá la conexión y probá de nuevo.")
+    } finally {
+      setIsSigningIn(false)
     }
-
-    setAuthError("Credenciales inválidas")
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setIsAuthenticated(false)
-    window.localStorage.removeItem(ADMIN_SESSION_KEY)
+    await fetch("/api/admin/session", { method: "DELETE" }).catch(() => undefined)
   }
 
   const handleBlogSubmit = () => {
@@ -889,6 +896,10 @@ export default function AdminPage() {
     })
   }
 
+  if (isAuthenticated === null) {
+    return <div className="min-h-screen bg-gradient-to-br from-slate-950 via-gray-900 to-black" />
+  }
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-950 via-gray-900 to-black flex items-center justify-center px-4">
@@ -898,25 +909,37 @@ export default function AdminPage() {
             <h1 className="text-3xl font-bold text-white">Ingreso seguro</h1>
             <p className="text-white/60 text-sm">Accedé con tu usuario administrador</p>
           </div>
-          <div className="mt-8 space-y-4">
+          <form onSubmit={handleLogin} className="mt-8 space-y-4">
             <Input
               placeholder="Usuario"
+              aria-label="Usuario"
+              autoComplete="username"
               value={authForm.username}
               onChange={(event) => setAuthForm((prev) => ({ ...prev, username: event.target.value }))}
               className="bg-white/10 border-white/10 text-white placeholder:text-white/50"
             />
             <Input
               placeholder="Contraseña"
+              aria-label="Contraseña"
               type="password"
+              autoComplete="current-password"
               value={authForm.password}
               onChange={(event) => setAuthForm((prev) => ({ ...prev, password: event.target.value }))}
               className="bg-white/10 border-white/10 text-white placeholder:text-white/50"
             />
-            {authError ? <p className="text-sm text-red-300">{authError}</p> : null}
-            <Button onClick={handleLogin} className="w-full bg-[#00DEC7] text-black hover:bg-[#00DEC7]/90">
-              Ingresar
+            {authError ? (
+              <p role="alert" className="text-sm text-red-300">
+                {authError}
+              </p>
+            ) : null}
+            <Button
+              type="submit"
+              disabled={isSigningIn}
+              className="w-full bg-[#00DEC7] text-black hover:bg-[#00DEC7]/90"
+            >
+              {isSigningIn ? "Ingresando…" : "Ingresar"}
             </Button>
-          </div>
+          </form>
         </div>
       </div>
     )

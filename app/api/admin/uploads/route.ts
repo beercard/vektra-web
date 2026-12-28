@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server"
 import { createHash } from "node:crypto"
+import { esAdmin } from "@/lib/admin-session"
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 // 10 MB
 
 export async function POST(request: Request) {
+  if (!(await esAdmin())) {
+    return NextResponse.json({ urls: [], error: "Tu sesión venció. Ingresá de nuevo." }, { status: 401 })
+  }
   try {
     const cloudName = process.env.CLOUDINARY_CLOUD_NAME
     const apiKey = process.env.CLOUDINARY_API_KEY

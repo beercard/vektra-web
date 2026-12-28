@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from "fs/promises"
+import { readFile, rename, writeFile, mkdir } from "fs/promises"
 import path from "path"
 import { blogPosts } from "@/app/blog/data"
 import { blogPosts as blogPostsEn } from "@/app/en/blog/data"
@@ -239,15 +239,23 @@ const normalizeStorage = async (data: StorageData) => {
   return next
 }
 
+// Se escribe aparte y se cambia de una vez: quien lee mientras tanto ve el archivo anterior entero, nunca uno por la mitad.
+let copias = 0
+const writeWhole = async (filePath: string, content: string) => {
+  const temporal = `${filePath}.${process.pid}-${++copias}.tmp`
+  await writeFile(temporal, content, "utf-8")
+  await rename(temporal, filePath)
+}
+
 const safeWrite = async (filePath: string, content: string) => {
   try {
     await mkdir(path.dirname(filePath), { recursive: true })
-    await writeFile(filePath, content, "utf-8")
+    await writeWhole(filePath, content)
   } catch {
     // If persistent dir fails, fall back to project directory
     const fallback = fallbackStoragePath()
     if (filePath !== fallback) {
-      await writeFile(fallback, content, "utf-8")
+      await writeWhole(fallback, content)
     }
   }
 }
@@ -277,4 +285,13 @@ export const readStorage = async (): Promise<StorageData> => {
 export const writeStorage = async (data: StorageData) => {
   const storagePath = getStoragePath()
   await safeWrite(storagePath, JSON.stringify(data, null, 2))
+}
+
+let turno: Promise<unknown> = Promise.resolve()
+
+/** Lee, cambia y guarda sin que otro cambio se meta en el medio: una visita contada no pisa lo que se acaba de guardar en el panel. */
+export const updateStorage = (change: (data: StorageData) => StorageData): Promise<void> => {
+  const mine = turno.then(async () => writeStorage(change(await readStorage())))
+  turno = mine.catch(() => undefined)
+  return mine
 }
