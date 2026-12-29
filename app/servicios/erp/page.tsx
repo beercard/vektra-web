@@ -6,7 +6,7 @@ import { direccionesDe } from "@/lib/rutas"
 export const metadata: Metadata = {
   title: "Vektra ERP | Sistema de gestión en la nube para pymes argentinas",
   description:
-    "Vektra ERP: facturación electrónica ARCA (A, B, C y FCE MiPyME), ventas, stock, compras con lectura de facturas por IA, cobros online, tesorería, impuestos y contabilidad en la nube. Probalo gratis 15 días.",
+    "Vektra ERP: facturación electrónica ARCA (A, B, C y FCE MiPyME), ventas, stock, compras con lectura de facturas por IA, cobros online, tesorería, impuestos y contabilidad en la nube. Probalo gratis 7 días.",
   keywords: [
     // Keywords principales
     "erp para pymes",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     images: ["/og.png"],
     title: "Vektra ERP | Sistema de gestión en la nube para pymes",
     description:
-      "Facturás con ARCA, controlás el stock, cobrás y pagás, y los impuestos y la contabilidad salen solos. Probalo gratis 15 días.",
+      "Facturás con ARCA, controlás el stock, cobrás y pagás, y los impuestos y la contabilidad salen solos. Probalo gratis 7 días.",
     type: "website",
     locale: "es_AR",
   },

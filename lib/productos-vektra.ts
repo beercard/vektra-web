@@ -13,8 +13,8 @@ export const URL_CRM = "https://crm.vektra.digital"
 /** Vektra Alquileres (antes Vektra Hotel): la lista de espera sigue en el subdominio hotel por ahora. */
 export const URL_ALQUILERES = "https://alquileres.vektra.digital"
 
-/** Días de prueba gratis del ERP (plan Inicial más la aplicación del rubro). */
-export const DIAS_DE_PRUEBA = 15
+/** Días de prueba gratis del ERP (las funciones del plan Pyme, el asistente con IA y la aplicación del rubro). */
+export const DIAS_DE_PRUEBA = 7
 /** En el pago anual se cobran 10 meses. */
 export const MESES_COBRADOS_EN_ANUAL = 10
 /** Descuento al contratar dos productos de Vektra. Los precios de los combos todavía no están publicados. */
@@ -46,7 +46,7 @@ export const PLANES_ERP: PlanErp[] = [
     lema: "Para facturar desde el primer día, sin pagar.",
     precioMensual: 0,
     usuarios: 1,
-    comprobantesMes: 20,
+    comprobantesMes: 5,
     puntosVenta: 1,
     incluye: ["Facturación electrónica con CAE de ARCA", "Notas de crédito y débito", "Cobranzas y cuentas corrientes"],
     beneficios: ["Ayuda en línea", "Sin vencimiento"],

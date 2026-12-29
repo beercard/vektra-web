@@ -9,7 +9,7 @@ export const faqsErp = [
   },
   {
     question: "¿Puedo probar Vektra ERP gratis?",
-    answer: `Sí. Te registrás y tenés ${DIAS_DE_PRUEBA} días de prueba con el plan Inicial y la aplicación de tu rubro. Además existe el plan Gratis, sin vencimiento, para facturar con un usuario y hasta 20 comprobantes por mes.`,
+    answer: `Sí. Te registrás y tenés ${DIAS_DE_PRUEBA} días de prueba con las funciones del plan Pyme, el asistente con IA y la aplicación de tu rubro. Además existe el plan Gratis, sin vencimiento, para facturar con un usuario y hasta 5 comprobantes por mes.`,
   },
   {
     question: "¿Qué comprobantes puedo emitir con ARCA?",

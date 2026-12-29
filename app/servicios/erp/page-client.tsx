@@ -209,7 +209,7 @@ const data: ProductoVektraData = {
         step: "01",
         title: "Creá tu cuenta",
         subtitle: "y probalo gratis",
-        description: `Te registrás en erp.vektra.digital y tenés ${DIAS_DE_PRUEBA} días con el plan Inicial más la aplicación de tu rubro.`,
+        description: `Te registrás en erp.vektra.digital y tenés ${DIAS_DE_PRUEBA} días con las funciones del plan Pyme, el asistente con IA y la aplicación de tu rubro.`,
       },
       {
         step: "02",
@@ -269,7 +269,7 @@ const data: ProductoVektraData = {
   faqSubtitulo: "Vektra ERP",
   cierre: {
     titulo: "Empezá a facturar hoy",
-    bajada: `Creá tu cuenta y probá Vektra ERP ${DIAS_DE_PRUEBA} días con el plan Inicial. Si tenés dudas, escribinos y te mostramos cómo se adapta a tu negocio.`,
+    bajada: `Creá tu cuenta y probá Vektra ERP ${DIAS_DE_PRUEBA} días con las funciones del plan Pyme. Si tenés dudas, escribinos y te mostramos cómo se adapta a tu negocio.`,
   },
   complementos: [
     {

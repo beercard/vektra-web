@@ -260,7 +260,7 @@ export default function PreciosPageClient() {
               </div>
 
               <p className="mt-6 text-center text-sm text-gray-500">
-                La prueba gratis de {DIAS_DE_PRUEBA} días es con el plan Inicial más la aplicación de tu rubro. Precios de lista en pesos,
+                La prueba gratis de {DIAS_DE_PRUEBA} días es con las funciones del plan Pyme, el asistente con IA y la aplicación de tu rubro. Precios de lista en pesos,
                 sin IVA (se factura A o B con el 21 %), que se ajustan cada trimestre.
               </p>
 

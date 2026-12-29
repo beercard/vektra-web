@@ -13,7 +13,7 @@ export const faqsPrecios = [
   },
   {
     question: "¿Cómo es la prueba gratis de Vektra ERP?",
-    answer: `Al registrarte tenés ${DIAS_DE_PRUEBA} días con el plan Inicial y la aplicación de tu rubro. Cuando termina elegís el plan que te sirve. Si solo necesitás facturar poco, el plan Gratis no vence.`,
+    answer: `Al registrarte tenés ${DIAS_DE_PRUEBA} días con las funciones del plan Pyme, el asistente con IA y la aplicación de tu rubro. Cuando termina elegís el plan que te sirve. Si solo necesitás facturar poco, el plan Gratis no vence.`,
   },
   {
     question: "¿Puedo sumar usuarios sin cambiar de plan?",
