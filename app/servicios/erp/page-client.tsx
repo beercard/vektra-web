@@ -178,7 +178,7 @@ const data: ProductoVektraData = {
         icono: Store,
         titulo: "Tiendas online (adicional)",
         items: [
-          { texto: "Mercado Libre, Tienda Nube, WooCommerce, Shopify, Magento y PrestaShop" },
+          { texto: "Mercado Libre, Tienda Nube y WooCommerce" },
           { texto: "Un stock para todas tus tiendas" },
           { texto: "Precios con IVA desde tus listas" },
           { texto: "Pedidos que entran solos y se facturan" },

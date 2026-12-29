@@ -133,7 +133,7 @@ export const ADICIONALES_ERP: AdicionalErp[] = [
   },
   {
     nombre: "Tiendas online y Mercado Libre",
-    detalle: "Mercado Libre, Tienda Nube, WooCommerce, Shopify, Magento y PrestaShop con stock y precios al día y pedidos que entran solos.",
+    detalle: "Mercado Libre, Tienda Nube y WooCommerce con stock y precios al día y pedidos que entran solos.",
     precioMensual: 37_900,
     desde: "Inicial",
   },
