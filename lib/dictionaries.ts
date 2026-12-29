@@ -217,7 +217,7 @@ export const dictionaries = {
           content: "Impresionante equipo y profesionales. Les pedimos el proyecto que deseábamos y superaron las expectativas con creces. Sin duda los recomendaré a quien me pregunte. Gracias Vektra!",
           rating: 5,
           avatar: "AI",
-          logo: "/logos-clients/logo auraimage.png"
+          logo: "/logos-clients/logo auraimage.webp"
         },
         {
           name: "Amate",
@@ -225,7 +225,7 @@ export const dictionaries = {
           content: "Vektra es un equipo de grandes profesionales, leí algunas reseñas bastante buenas y puedo decir que lo he comprobado con sus servicios, muy efectivo. Estoy contentísimo. Son muy eficaces, rápidos y muy honrados.",
           rating: 5,
           avatar: "AM",
-          logo: "/logos-clients/Amate-white-logo.png"
+          logo: "/logos-clients/Amate-white-logo.webp"
         },
         {
           name: "Agua Viva",
@@ -233,7 +233,7 @@ export const dictionaries = {
           content: "Vektra es un equipo de grandes profesionales. Trabajan bien y rápido. En Agua Viva contamos con ellos para futuros proyectos de expansión digital.",
           rating: 5,
           avatar: "AV",
-          logo: "/logos-clients/agua viva logo.png"
+          logo: "/logos-clients/agua viva logo.webp"
         },
         {
           name: "CR Jewelry",
@@ -241,7 +241,7 @@ export const dictionaries = {
           content: "Confiamos en Vektra para la creación de nuestra tienda online y hemos quedado encantados con su trabajo. Woocommerce fue una buena elección. Son muy serios y responsables, responden rápidamente.",
           rating: 5,
           avatar: "CR",
-          logo: "/logos-clients/logo cr jewelry.png"
+          logo: "/logos-clients/logo cr jewelry.webp"
         },
         {
           name: "Patagonia Construcciones",
@@ -249,7 +249,7 @@ export const dictionaries = {
           content: "He tenido el placer de trabajar con Vektra para la creación de mi página web y no puedo estar más contento con el resultado. Desde el principio mostraron un gran profesionalismo, entendiendo perfectamente lo que necesitaba.",
           rating: 5,
           avatar: "PC",
-          logo: "/logos-clients/patagonia construcciones-logo.png"
+          logo: "/logos-clients/patagonia construcciones-logo.webp"
         },
         {
           name: "Uniplaza",
@@ -583,7 +583,7 @@ export const dictionaries = {
           content: "Impressive team and professionals. We asked for the project we wanted and they exceeded expectations by far. I will definitely recommend them to anyone who asks. Thanks Vektra!",
           rating: 5,
           avatar: "AURA",
-          logo: "/logos-clients/logo auraimage.png"
+          logo: "/logos-clients/logo auraimage.webp"
         },
         {
           name: "Andres Merida",
@@ -591,7 +591,7 @@ export const dictionaries = {
           content: "Vektra is a team of great professionals, I read some pretty good reviews and I can say that I have verified it with their services, very effective. I am very happy. They are very efficient, fast and very honest because they advise thinking about the client's pocket. In short, I recommend them 100x100.",
           rating: 5,
           avatar: "AM",
-          logo: "/logos-clients/Amate-white-logo.png"
+          logo: "/logos-clients/Amate-white-logo.webp"
         },
         {
           name: "Francisco Zaragoza",

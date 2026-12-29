@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { createHash } from "node:crypto"
 import { mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -6,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 
 import { GET as leer, POST as guardar } from "@/app/api/admin/content/route"
 import { POST as ingresar } from "@/app/api/admin/session/route"
+import { POST as firmar } from "@/app/api/admin/uploads/firma/route"
 import { POST as subir } from "@/app/api/admin/uploads/route"
 import { POST as contacto } from "@/app/api/contact/route"
 import { POST as visita } from "@/app/api/views/route"
@@ -89,6 +91,7 @@ describe("lo que se guarda", () => {
     galleta.valor = `${Date.now() + 9e9}.inventada`
     expect((await guardar(pedido({ projects: [] }))).status).toBe(401)
     expect((await subir(pedido({}))).status).toBe(401)
+    expect((await firmar()).status).toBe(401)
     expect(await (await leer()).json()).toEqual(antes)
   })
 
@@ -106,6 +109,33 @@ describe("lo que se guarda", () => {
     const quedo = await guardado()
     expect(quedo.blogCategories).toEqual(["Cambiada"])
     expect(quedo.projects[0].views).toBe(visitas + 20)
+  })
+
+  it("guardar un proyecto no pisa las visitas que llegaron con el panel abierto, y lo que no se manda queda igual", async () => {
+    galleta.valor = crearSesion(configuracionDelPanel()!).valor
+    const abierto = await (await leer()).json()
+    await visita(pedido({ slug: abierto.projects[0].slug, type: "project" }))
+    const projects = abierto.projects.map((p: { id: number }, i: number) => (i === 0 ? { ...p, title: "Otro nombre", autoSearchVolume: true } : p))
+    expect((await guardar(pedido({ projects }))).status).toBe(200)
+    const quedo = await guardado()
+    const visitas = (abierto.projects[0].views ?? 0) + 1
+    expect(quedo.projects[0]).toMatchObject({ title: "Otro nombre", views: visitas, searchVolume: visitas })
+    expect(quedo.blogCategories).toEqual(abierto.blogCategories)
+    expect(quedo.testimonials).toHaveLength(abierto.testimonials.length)
+  })
+
+  it("el permiso para subir fotos va firmado y nunca lleva la clave secreta", async () => {
+    galleta.valor = crearSesion(configuracionDelPanel()!).valor
+    expect((await firmar()).status).toBe(500)
+    vi.stubEnv("CLOUDINARY_CLOUD_NAME", "cuenta")
+    vi.stubEnv("CLOUDINARY_API_KEY", "clave-publica")
+    vi.stubEnv("CLOUDINARY_API_SECRET", "secreto-de-prueba")
+    const texto = await (await firmar()).text()
+    const { direccion, datos } = JSON.parse(texto)
+    expect(direccion).toBe("https://api.cloudinary.com/v1_1/cuenta/image/upload")
+    const firma = createHash("sha1").update(`folder=vektra-web&timestamp=${datos.timestamp}secreto-de-prueba`).digest("hex")
+    expect(datos).toEqual({ folder: "vektra-web", timestamp: datos.timestamp, api_key: "clave-publica", signature: firma })
+    expect(texto).not.toContain("secreto-de-prueba")
   })
 
   it("la visita a un trabajo que no existe no guarda nada", async () => {
