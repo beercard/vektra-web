@@ -4,9 +4,8 @@ import { faqsErp } from "./preguntas"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Vektra ERP | Sistema de gestión en la nube para pymes argentinas",
-  description:
-    "Vektra ERP: facturación electrónica ARCA (A, B, C y FCE MiPyME), ventas, stock, compras con lectura de facturas por IA, cobros online, tesorería, impuestos y contabilidad en la nube. Probalo gratis 7 días.",
+  title: "ERP en la nube para pymes argentinas",
+  description: "Sistema de gestión para pymes argentinas: factura electrónica ARCA, stock, compras, cobros, tesorería y contabilidad. Probalo gratis 7 días.",
   keywords: [
     // Keywords principales
     "erp para pymes",

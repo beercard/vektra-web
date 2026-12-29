@@ -5,9 +5,8 @@ import { PLANES_ERP, URL_ERP, URL_ERP_REGISTRO } from "@/lib/productos-vektra"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Precios de Vektra ERP, CRM y Alquileres | Planes en pesos",
-  description:
-    "Precios de Vektra ERP: plan Gratis y planes Inicial, Pyme, Técnico, Pro y Empresa en pesos, por mes más IVA, con pago anual de 10 meses. Vektra CRM y Vektra Alquileres con precio de lanzamiento para la lista de espera y 20 % de descuento al combinar productos.",
+  title: "Precios de Vektra ERP: planes en pesos",
+  description: "Planes de Vektra ERP en pesos: Gratis, Inicial, Pyme, Pro, Empresa y Técnico. Pagando el año, son 10 meses. Se prueba gratis, sin tarjeta.",
   keywords: [
     // Keywords principales
     "precio erp pymes",
