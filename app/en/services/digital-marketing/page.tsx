@@ -3,6 +3,7 @@ import DigitalMarketingClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = "force-dynamic"
 
@@ -20,5 +21,15 @@ export default async function DigitalMarketingPage() {
     (t) => t.category === "marketing-digital" && t.language === "en"
   )
 
-  return <DigitalMarketingClient projects={projects} testimonials={testimonials} />
+  return (
+
+    <>
+
+      <DigitalMarketingClient projects={projects} testimonials={testimonials} />
+
+      <LecturasDelServicio servicio="marketing-digital" idioma="en" />
+
+    </>
+
+  )
 }

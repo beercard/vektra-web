@@ -3,6 +3,7 @@ import AppsPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = "force-dynamic"
 
@@ -34,5 +35,15 @@ export default async function AppsPage() {
     (t) => t.category === "apps" && t.language === "en"
   )
 
-  return <AppsPageClient projects={projects} testimonials={testimonials} />
+  return (
+
+    <>
+
+      <AppsPageClient projects={projects} testimonials={testimonials} />
+
+      <LecturasDelServicio servicio="apps" idioma="en" />
+
+    </>
+
+  )
 }

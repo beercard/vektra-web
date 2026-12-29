@@ -16,7 +16,7 @@ import {
 } from "lucide-react"
 
 import { ProductoVektra, type ProductoVektraData } from "@/components/sections/producto-vektra"
-import { DIAS_DE_PRUEBA, PRECIO_DESDE, URL_ERP, URL_ERP_REGISTRO } from "@/lib/productos-vektra"
+import { DIAS_DE_PRUEBA, enElErp, PRECIO_DESDE, URL_ERP, URL_ERP_REGISTRO } from "@/lib/productos-vektra"
 import { faqsErp } from "./preguntas"
 
 const data: ProductoVektraData = {
@@ -112,6 +112,7 @@ const data: ProductoVektraData = {
           { texto: "Facturas recurrentes y facturación masiva desde planilla" },
           { texto: "Facturación en dólares" },
         ],
+        enlace: { texto: "Cómo se factura", href: enElErp("/funciones/ventas-y-facturacion") },
       },
       {
         icono: CreditCard,
@@ -123,6 +124,7 @@ const data: ProductoVektraData = {
           { texto: "Recordatorios de vencimiento por correo y WhatsApp" },
           { texto: "Intereses por mora en nota de débito borrador" },
         ],
+        enlace: { texto: "Cómo se cobra", href: enElErp("/funciones/cobros") },
       },
       {
         icono: Boxes,
@@ -133,6 +135,7 @@ const data: ProductoVektraData = {
           { texto: "Fotos de artículos y listas de precios derivadas" },
           { texto: "Reposición con órdenes de compra por proveedor" },
         ],
+        enlace: { texto: "Cómo se lleva el stock", href: enElErp("/funciones/stock") },
       },
       {
         icono: ShoppingCart,
@@ -143,6 +146,7 @@ const data: ProductoVektraData = {
           { texto: "Órdenes de compra y recepción de mercadería" },
           { texto: "Órdenes de pago con retenciones de Ganancias e IIBB" },
         ],
+        enlace: { texto: "Cómo se compra y se paga", href: enElErp("/funciones/compras") },
       },
       {
         icono: Landmark,
@@ -153,6 +157,7 @@ const data: ProductoVektraData = {
           { texto: "Cheques y ECHEQ" },
           { texto: "Conciliación bancaria y cierre de períodos" },
         ],
+        enlace: { texto: "Cómo se lleva la tesorería", href: enElErp("/funciones/tesoreria") },
       },
       {
         icono: Calculator,
@@ -163,6 +168,7 @@ const data: ProductoVektraData = {
           { texto: "Retenciones y SICORE" },
           { texto: "Asientos automáticos, libros y balances" },
         ],
+        enlace: { texto: "Cómo salen los impuestos", href: enElErp("/funciones/impuestos") },
       },
       {
         icono: Wrench,
@@ -173,6 +179,7 @@ const data: ProductoVektraData = {
           { texto: "App del técnico que funciona sin señal" },
           { texto: "Mapa, rutas y portal de clientes" },
         ],
+        enlace: { texto: "Cómo trabaja un servicio técnico", href: enElErp("/soluciones/servicio-tecnico") },
       },
       {
         icono: Store,
@@ -183,6 +190,7 @@ const data: ProductoVektraData = {
           { texto: "Precios con IVA desde tus listas" },
           { texto: "Pedidos que entran solos y se facturan" },
         ],
+        enlace: { texto: "Cómo se conectan las tiendas", href: enElErp("/funciones/tiendas") },
       },
       {
         icono: MessageCircle,
@@ -193,6 +201,7 @@ const data: ProductoVektraData = {
           { texto: "Agente de atención con IA para tus clientes" },
           { texto: "Asistente IA en todo el ERP (adicional)" },
         ],
+        enlace: { texto: "Cómo ayuda la IA", href: enElErp("/funciones/whatsapp-e-ia") },
       },
     ],
   },
@@ -238,32 +247,74 @@ const data: ProductoVektraData = {
       {
         titulo: "Comercios y distribuidoras",
         texto: "Que venden en el mostrador o a otras empresas, manejan stock en uno o varios depósitos y cobran en cuenta corriente.",
+        enlace: { texto: "Sistema para distribuidoras", href: enElErp("/soluciones/mayoristas-y-distribucion") },
       },
       {
         titulo: "Profesionales y monotributistas",
         texto: "Que necesitan facturar con ARCA sin complicarse: el plan Gratis alcanza para empezar.",
+        enlace: { texto: "Facturador para monotributistas", href: enElErp("/facturador-para-monotributistas") },
       },
       {
         titulo: "Empresas de servicio técnico",
         texto: "Con técnicos en la calle, órdenes de trabajo, preventivos y contratos de abono por equipo.",
+        enlace: { texto: "Software de servicio técnico", href: enElErp("/soluciones/servicio-tecnico") },
       },
       {
         titulo: "Quienes venden online",
         texto: "En Mercado Libre o en su propia tienda, y quieren un solo stock y los pedidos facturados sin cargarlos a mano.",
+        enlace: { texto: "Conexión con Mercado Libre", href: enElErp("/integraciones/mercado-libre") },
       },
       {
         titulo: "Pymes con administración propia",
         texto: "Que compran, pagan con retenciones, manejan cheques y bancos, y necesitan los impuestos al día.",
+        enlace: { texto: "Libro IVA Digital, paso a paso", href: enElErp("/libro-iva-digital") },
       },
       {
         titulo: "Equipos que trabajan con su contador",
         texto: "Libro IVA Digital, asientos automáticos y un paquete de cierre listo para compartir cada mes.",
+        enlace: { texto: "Para estudios contables", href: enElErp("/soluciones/estudios-contables") },
       },
     ],
   },
   precio: {
     titulo: `Plan Gratis y planes desde ${PRECIO_DESDE} por mes`,
     texto: "Precios en pesos, más IVA. Pagando el año por adelantado abonás 10 meses. Las aplicaciones adicionales se suman al plan.",
+  },
+  lecturas: {
+    titulo: "Si todavía estás comparando",
+    bajada: "Cuánto sale un sistema, qué preguntar antes de contratarlo y cómo pasar tus datos desde el que usás hoy.",
+    items: [
+      {
+        titulo: "Cuánto cuesta un ERP en Argentina",
+        texto: "Qué se paga además del abono: usuarios, comprobantes de más, implementación y soporte.",
+        href: enElErp("/blog/cuanto-cuesta-un-erp-en-argentina"),
+      },
+      {
+        titulo: "Cómo elegir un sistema de facturación electrónica",
+        texto: "Las preguntas que conviene hacer antes de cargar el primer cliente.",
+        href: enElErp("/blog/como-elegir-un-sistema-de-facturacion-electronica"),
+      },
+      {
+        titulo: "Pasarse desde otro sistema",
+        texto: "Qué se puede importar, con qué sistemas funciona y qué hacer si tu archivo es complicado.",
+        href: enElErp("/migra-desde-otro-sistema"),
+      },
+      {
+        titulo: "Mejor ERP para pymes: cuál conviene según tu negocio",
+        texto: "Una prueba de siete pasos para comparar cualquier sistema, y cuándo te conviene mirar otro que no sea el nuestro.",
+        href: enElErp("/mejor-erp-para-pymes-argentina"),
+      },
+      {
+        titulo: "Dejar Excel y pasar a un sistema",
+        texto: "Cuándo la planilla ya no alcanza y por dónde empezar.",
+        href: enElErp("/blog/dejar-excel-y-pasar-a-un-sistema-de-gestion"),
+      },
+      {
+        titulo: "Cómo conectar ARCA",
+        texto: "El certificado y el punto de venta, paso a paso.",
+        href: enElErp("/guias/como-conectar-arca"),
+      },
+    ],
   },
   faqs: faqsErp,
   faqSubtitulo: "Vektra ERP",

@@ -9,6 +9,11 @@
 
 export const URL_ERP = "https://erp.vektra.digital"
 export const URL_ERP_REGISTRO = "https://erp.vektra.digital/registro"
+/**
+ * Una página del sitio del ERP. Los enlaces van a la página que habla del tema y no todos a la portada: es como un buscador descubre las
+ * páginas del ERP desde este sitio, que ya tiene indexado. `__tests__/enlaces-erp.test.ts` controla que cada una exista en su sitemap.
+ */
+export const enElErp = (ruta: `/${string}`) => `${URL_ERP}${ruta}`
 export const URL_CRM = "https://crm.vektra.digital"
 /** Vektra Alquileres (antes Vektra Hotel): la lista de espera sigue en el subdominio hotel por ahora. */
 export const URL_ALQUILERES = "https://alquileres.vektra.digital"

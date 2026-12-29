@@ -168,6 +168,7 @@ export async function generateMetadata({
 import { CTA } from "@/components/sections/cta"
 import { dictionaries } from "@/lib/dictionaries"
 import { direccionesDe } from "@/lib/rutas"
+import { articulosRelacionados } from "@/lib/articulos/relacionados"
 import { readStorage } from "@/lib/storage"
 
 export default async function BlogDetailPageEn({
@@ -188,16 +189,7 @@ export default async function BlogDetailPageEn({
     : []
   const currentUrl = post ? `${siteUrl}/en/blog/${post.slug || slugify(post.title)}` : ""
 
-  const relatedArticles = post
-    ? posts
-        .filter((item) => {
-          if (item.slug === post.slug) return false
-          const relatedCategories = post.categories?.length ? post.categories : [post.category]
-          const itemCategories = item.categories?.length ? item.categories : [item.category]
-          return itemCategories.some((category) => relatedCategories.includes(category))
-        })
-        .slice(0, 3)
-    : []
+  const relatedArticles = post ? articulosRelacionados(posts.filter(isPublished), post) : []
 
   if (!post) {
     return (

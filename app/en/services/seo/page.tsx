@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import SEOPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = "force-dynamic"
 
@@ -18,5 +19,15 @@ export default async function SEOPage() {
     (t) => t.category === "seo" && t.language === "en"
   )
 
-  return <SEOPageClient testimonials={testimonials} />
+  return (
+
+    <>
+
+      <SEOPageClient testimonials={testimonials} />
+
+      <LecturasDelServicio servicio="seo" idioma="en" />
+
+    </>
+
+  )
 }

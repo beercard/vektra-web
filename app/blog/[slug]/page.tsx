@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { blogPosts, type BlogPost } from "../data"
 import { CTA } from "@/components/sections/cta"
 import { direccionesDe } from "@/lib/rutas"
+import { articulosRelacionados } from "@/lib/articulos/relacionados"
 import { readStorage } from "@/lib/storage"
 
 // Se arma con cada pedido: lo que se corrige en el panel se ve en el momento.
@@ -185,16 +186,7 @@ export default async function BlogDetailPage({
     : []
   const currentUrl = post ? `${siteUrl}/blog/${post.slug || slugify(post.title)}` : ""
 
-  const relatedArticles = post
-    ? posts
-        .filter((item) => {
-          if (item.slug === post.slug) return false
-          const relatedCategories = post.categories?.length ? post.categories : [post.category]
-          const itemCategories = item.categories?.length ? item.categories : [item.category]
-          return itemCategories.some((category) => relatedCategories.includes(category))
-        })
-        .slice(0, 3)
-    : []
+  const relatedArticles = post ? articulosRelacionados(posts.filter(isPublished), post) : []
 
   if (!post) {
     return (

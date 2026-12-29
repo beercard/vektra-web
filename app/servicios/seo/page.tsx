@@ -3,6 +3,7 @@ import SEOPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = 'force-dynamic'
 
@@ -192,6 +193,7 @@ export default async function SEOPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <SEOPageClient projects={projects} testimonials={testimonials} />
+      <LecturasDelServicio servicio="seo" idioma="es" />
     </>
   )
 }
