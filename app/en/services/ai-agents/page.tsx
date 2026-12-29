@@ -3,6 +3,7 @@ import AgentesIAPageClient from "./page-client";
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = "force-dynamic"
 
@@ -33,5 +34,10 @@ export default async function AgentesIAPage() {
     (t) => t.category === "agentes-ia" && t.language === "en"
   )
 
-  return <AgentesIAPageClient projects={projects} testimonials={testimonials} />;
+  return (
+    <>
+      <AgentesIAPageClient projects={projects} testimonials={testimonials} />
+      <LecturasDelServicio servicio="agentes-ia" idioma="en" />
+    </>
+  )
 }

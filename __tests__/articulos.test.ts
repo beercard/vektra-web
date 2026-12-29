@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { blogPosts, type BlogContentSection, type BlogPost } from "@/app/blog/data"
 import { blogPosts as blogPostsEn } from "@/app/en/blog/data"
 import { ARTICULOS, conArticuloEscrito } from "@/lib/articulos"
+import { ARTICULOS_DEL_SERVICIO, articulosRelacionados } from "@/lib/articulos/relacionados"
 import { RUTAS } from "@/lib/rutas"
 import { readStorage } from "@/lib/storage"
 
@@ -84,5 +85,21 @@ describe("el almacén", () => {
     const { blogPosts: leidos } = await readStorage()
     expect(leidos[0].content).toEqual([{ heading: "Introducción", paragraphs: ["De qué trata."] }])
     expect(leidos[1].content).toBe(ARTICULOS.es[blogPosts[1].slug].secciones)
+  })
+})
+
+describe("enlaces entre artículos", () => {
+  it("a cada artículo le llegan enlaces de otros dos o más, y desde alguna página de servicio", () => {
+    const llegan = new Map(blogPosts.map((p) => [p.slug, 0]))
+    for (const post of blogPosts) {
+      const relacionados = articulosRelacionados(blogPosts, post)
+      expect(relacionados).toHaveLength(3)
+      expect(relacionados.map((r) => r.slug)).not.toContain(post.slug)
+      for (const r of relacionados) llegan.set(r.slug, (llegan.get(r.slug) ?? 0) + 1)
+    }
+    expect([...llegan].filter(([, n]) => n < 2)).toEqual([])
+    const enServicios = new Set<string>(Object.values(ARTICULOS_DEL_SERVICIO).flat())
+    expect(blogPosts.filter((p) => !enServicios.has(p.slug)).map((p) => p.slug)).toEqual([])
+    expect([...enServicios].filter((s) => !blogPosts.some((p) => p.slug === s))).toEqual([])
   })
 })

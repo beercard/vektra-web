@@ -22,19 +22,25 @@ const nextConfig = {
     deviceSizes: [480, 768, 1080, 1440, 1920],
     imageSizes: [96, 240],
   },
-  // Trabajos a los que se les cambió la dirección desde el panel.
+  async rewrites() {
+    return [{ source: "/mapa-del-sitio.xml", destination: "/sitemap.xml" }]
+  },
+  // La dirección sin www y los trabajos a los que se les cambió la dirección desde el panel.
   async redirects() {
     const cambios = {
       "agua-viva-dashboard": "dashboard-administrativo-agua-viva",
       "rie-app-flutter": "app-de-turnos-odontologicos-rie-app",
     }
     // El sitio contesta igual en www y sin www: para que Google cuente una sola dirección, la de www manda a la otra.
-    const sinWww = ["/aviso-legal", "/politica-de-cookies"].map((ruta) => ({
-      source: ruta,
-      has: [{ type: "host", value: "www.vektra.digital" }],
-      destination: `https://vektra.digital${ruta}`,
-      permanent: true,
-    }))
+    // Menos lo que atiende la API: quien le escribe a esa dirección puede no seguir una redirección.
+    const sinWww = [
+      {
+        source: "/:ruta((?!api/).*)",
+        has: [{ type: "host", value: "www.vektra.digital" }],
+        destination: "https://vektra.digital/:ruta",
+        permanent: true,
+      },
+    ]
     const trabajos = Object.entries(cambios).flatMap(([antes, ahora]) =>
       ["/trabajos", "/en/portfolio"].map((carpeta) => ({
         source: `${carpeta}/${antes}`,

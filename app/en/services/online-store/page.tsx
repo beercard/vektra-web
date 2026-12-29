@@ -3,6 +3,7 @@ import OnlineStoreClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = "force-dynamic"
 
@@ -20,5 +21,15 @@ export default async function OnlineStorePage() {
     (t) => t.category === "tienda-online" && t.language === "en"
   )
 
-  return <OnlineStoreClient projects={projects} testimonials={testimonials} />
+  return (
+
+    <>
+
+      <OnlineStoreClient projects={projects} testimonials={testimonials} />
+
+      <LecturasDelServicio servicio="tienda-online" idioma="en" />
+
+    </>
+
+  )
 }

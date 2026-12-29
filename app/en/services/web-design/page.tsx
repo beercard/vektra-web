@@ -3,6 +3,7 @@ import DisenoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = "force-dynamic"
 
@@ -20,5 +21,15 @@ export default async function DisenoWebPage() {
     (t) => t.category === "diseno-web" && t.language === "en"
   )
 
-  return <DisenoWebClient projects={projects} testimonials={testimonials} />
+  return (
+
+    <>
+
+      <DisenoWebClient projects={projects} testimonials={testimonials} />
+
+      <LecturasDelServicio servicio="diseno-web" idioma="en" />
+
+    </>
+
+  )
 }

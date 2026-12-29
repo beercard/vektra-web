@@ -3,6 +3,7 @@ import DisenoUIUXClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+import { LecturasDelServicio } from "@/components/sections/lecturas-del-servicio"
 
 export const dynamic = 'force-dynamic'
 
@@ -156,6 +157,7 @@ export default async function DisenoUIUXPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <DisenoUIUXClient projects={projects} testimonials={testimonials} />
+      <LecturasDelServicio servicio="diseno-ui-ux" idioma="es" />
     </>
   )
 }
