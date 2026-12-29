@@ -38,7 +38,7 @@ export const faqsErp = [
   {
     question: "¿Servicio técnico es otro producto?",
     answer:
-      "No: es una aplicación adicional del ERP. Se contrata desde la suscripción y trabaja con los mismos clientes, el mismo stock y la misma facturación. Incluye órdenes de servicio, calendario, la app del técnico que funciona sin señal y el mapa de visitas.",
+      "No: viene en el plan Técnico y, en los demás planes pagos, se suma como aplicación. Trabaja con los mismos clientes, el mismo stock y la misma facturación. Incluye órdenes de servicio, calendario, la app del técnico que funciona sin señal y el mapa de visitas.",
   },
   {
     question: "¿El ERP incluye el CRM?",

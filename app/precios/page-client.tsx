@@ -187,7 +187,7 @@ export default function PreciosPageClient() {
                 </p>
               </div>
 
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {PLANES_ERP.map((plan) => {
                   const oscuro = plan.destacado
                   return (

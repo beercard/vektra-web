@@ -20,10 +20,10 @@ export const MESES_COBRADOS_EN_ANUAL = 10
 /** Descuento al contratar dos productos de Vektra. Los precios de los combos todavía no están publicados. */
 export const DESCUENTO_COMBO = 20
 /** Cada usuario por encima de los que trae el plan, por mes y sin IVA. */
-export const PRECIO_USUARIO_ADICIONAL = 14_900
+export const PRECIO_USUARIO_ADICIONAL = 9_900
 
 export interface PlanErp {
-  id: "gratis" | "inicial" | "pyme" | "pro" | "empresa"
+  id: "gratis" | "inicial" | "pyme" | "tecnico" | "pro" | "empresa"
   nombre: string
   lema: string
   /** Pesos por mes, sin IVA. */
@@ -56,11 +56,16 @@ export const PLANES_ERP: PlanErp[] = [
     id: "inicial",
     nombre: "Inicial",
     lema: "Comercio o profesional que vende, factura y controla stock.",
-    precioMensual: 44_900,
+    precioMensual: 54_900,
     usuarios: 2,
-    comprobantesMes: 300,
+    comprobantesMes: 1_000,
     puntosVenta: 2,
-    incluye: ["Todo lo del plan Gratis", "Presupuestos, pedidos y remitos", "Stock por depósito, ajustes y transferencias"],
+    incluye: [
+      "Todo lo del plan Gratis",
+      "Presupuestos, pedidos y remitos",
+      "Stock por depósito, ajustes y transferencias",
+      "Mercado Libre, Tienda Nube y WooCommerce conectados con tu stock",
+    ],
     beneficios: ["Soporte por email en el día", "Importación de clientes y artículos desde Excel"],
     admiteAdicionales: true,
   },
@@ -68,9 +73,9 @@ export const PLANES_ERP: PlanErp[] = [
     id: "pyme",
     nombre: "Pyme",
     lema: "La gestión completa: ventas, compras, pagos, bancos e impuestos.",
-    precioMensual: 129_900,
+    precioMensual: 149_900,
     usuarios: 5,
-    comprobantesMes: 1_500,
+    comprobantesMes: 2_500,
     puntosVenta: 5,
     incluye: [
       "Todo lo del plan Inicial",
@@ -85,10 +90,27 @@ export const PLANES_ERP: PlanErp[] = [
     destacado: true,
   },
   {
+    id: "tecnico",
+    nombre: "Técnico",
+    lema: "Para empresas de servicio técnico y de alquiler de equipos.",
+    precioMensual: 169_900,
+    usuarios: 6,
+    comprobantesMes: 2_500,
+    puntosVenta: 5,
+    incluye: [
+      "Todo lo del plan Pyme",
+      "Órdenes, visitas, contratos, contadores y equipos con su historia",
+      "La app del técnico, que sigue andando sin señal",
+      "Portal para que tus clientes pidan servicio",
+    ],
+    beneficios: ["Soporte por email y WhatsApp", "300 páginas leídas con IA por mes"],
+    admiteAdicionales: true,
+  },
+  {
     id: "pro",
     nombre: "Pro",
     lema: "Para empresas en expansión con mayor volumen comercial y sucursales.",
-    precioMensual: 189_900,
+    precioMensual: 209_900,
     usuarios: 10,
     comprobantesMes: 5_000,
     puntosVenta: 10,
@@ -100,7 +122,7 @@ export const PLANES_ERP: PlanErp[] = [
     id: "empresa",
     nombre: "Empresa",
     lema: "Más usuarios, API e integraciones, y el asistente de IA.",
-    precioMensual: 269_900,
+    precioMensual: 299_900,
     usuarios: 25,
     comprobantesMes: null,
     puntosVenta: 20,
@@ -123,6 +145,9 @@ export interface AdicionalErp {
   nota?: string
 }
 
+/** El asistente con IA como adicional, por mes y sin IVA. */
+export const PRECIO_ASISTENTE = 24_900
+
 export const ADICIONALES_ERP: AdicionalErp[] = [
   {
     nombre: "Servicio técnico",
@@ -130,12 +155,7 @@ export const ADICIONALES_ERP: AdicionalErp[] = [
       "Órdenes de servicio, calendario de técnicos, app del técnico (también sin señal), preventivos, mapa, portal de clientes y contratos de alquiler o abono por equipo.",
     precioMensual: 39_900,
     desde: "Inicial",
-  },
-  {
-    nombre: "Tiendas online y Mercado Libre",
-    detalle: "Mercado Libre, Tienda Nube y WooCommerce con stock y precios al día y pedidos que entran solos.",
-    precioMensual: 37_900,
-    desde: "Inicial",
+    nota: "Incluido en el plan Técnico",
   },
   {
     nombre: "WhatsApp",
@@ -147,7 +167,7 @@ export const ADICIONALES_ERP: AdicionalErp[] = [
   {
     nombre: "Asistente IA",
     detalle: "Preguntale al sistema por ventas, deudas, stock y caja, o cómo se hace algo. Se activa con la aceptación de un administrador.",
-    precioMensual: 29_900,
+    precioMensual: PRECIO_ASISTENTE,
     desde: "Inicial",
     nota: "Incluido en el plan Empresa",
   },

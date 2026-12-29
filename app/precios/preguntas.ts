@@ -1,4 +1,11 @@
-import { DESCUENTO_COMBO, DIAS_DE_PRUEBA, MESES_COBRADOS_EN_ANUAL, PRECIO_USUARIO_ADICIONAL, formatearPesos } from "@/lib/productos-vektra"
+import {
+  DESCUENTO_COMBO,
+  DIAS_DE_PRUEBA,
+  MESES_COBRADOS_EN_ANUAL,
+  PRECIO_ASISTENTE,
+  PRECIO_USUARIO_ADICIONAL,
+  formatearPesos,
+} from "@/lib/productos-vektra"
 
 /** Preguntas frecuentes de /precios: las usan la página (acordeón) y el JSON-LD FAQPage. */
 export const faqsPrecios = [
@@ -34,7 +41,6 @@ export const faqsPrecios = [
   },
   {
     question: "¿Cuánto cuesta el asistente con IA?",
-    answer:
-      "Viene incluido en el plan Empresa. En los demás planes pagos se suma como adicional por $29.900 por mes más IVA.",
+    answer: `Viene incluido en el plan Empresa. En los demás planes pagos se suma como adicional por ${formatearPesos(PRECIO_ASISTENTE)} por mes más IVA.`,
   },
 ]

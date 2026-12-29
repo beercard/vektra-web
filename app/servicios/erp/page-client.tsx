@@ -166,7 +166,7 @@ const data: ProductoVektraData = {
       },
       {
         icono: Wrench,
-        titulo: "Servicio técnico (adicional)",
+        titulo: "Servicio técnico (plan Técnico o adicional)",
         items: [
           { texto: "Órdenes de trabajo con formularios propios" },
           { texto: "Calendario de técnicos y preventivos" },
@@ -176,7 +176,7 @@ const data: ProductoVektraData = {
       },
       {
         icono: Store,
-        titulo: "Tiendas online (adicional)",
+        titulo: "Tiendas online",
         items: [
           { texto: "Mercado Libre, Tienda Nube y WooCommerce" },
           { texto: "Un stock para todas tus tiendas" },
@@ -289,7 +289,7 @@ const data: ProductoVektraData = {
     {
       title: "Precios",
       subtitle: "Planes y combos",
-      features: ["Plan Gratis sin vencimiento", "Planes Inicial, Pyme, Pro y Empresa", "Pago anual: abonás 10 meses", "20 % al combinar productos"],
+      features: ["Plan Gratis sin vencimiento", "Planes Inicial, Pyme, Técnico, Pro y Empresa", "Pago anual: abonás 10 meses", "20 % al combinar productos"],
       href: "/precios",
       icon: Tags,
     },
