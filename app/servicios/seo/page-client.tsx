@@ -21,7 +21,7 @@ import {
 import { pushToDataLayer } from "@/lib/gtm"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
-import { allProjects } from "@/app/trabajos/data"
+import { type Project } from "@/app/trabajos/data"
 
 const marqueeItems = [
   { text: "SEO y Posicionamiento Web", highlight: true },
@@ -215,10 +215,11 @@ const complementos = [
 ]
 
 interface SEOPageClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
-export default function SEOPageClient({ testimonials }: SEOPageClientProps) {
+export default function SEOPageClient({ projects, testimonials }: SEOPageClientProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
   const formRef = useRef<HTMLFormElement>(null)
@@ -508,10 +509,10 @@ export default function SEOPageClient({ testimonials }: SEOPageClientProps) {
 
       {/* Portfolio Section */}
       <LatestWorks 
-        projects={allProjects.filter(p => p.category === "marketing-digital")} 
+        projects={projects}
         title="Últimos Proyectos SEO" 
         subtitle="POSICIONAMIENTO WEB" 
-        viewAllLink="/trabajos?category=marketing-digital"
+        viewAllLink="/trabajos?category=seo"
       />
 
       {/* Trayectoria Section */}

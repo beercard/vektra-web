@@ -1,4 +1,5 @@
 import { allProjects as enIngles } from "@/app/en/portfolio/data"
+import { tieneFoto } from "@/lib/fotos"
 import { readStorage, type Project } from "@/lib/storage"
 
 type Idioma = "es" | "en"
@@ -35,6 +36,12 @@ export async function listarTrabajos(idioma: Idioma): Promise<Project[]> {
   })
 }
 
+/** Hasta `cuantos` trabajos de esas categorías (o de todas), primero los que tienen foto. */
+export async function trabajosDe(categorias: string[] | "todas", idioma: Idioma, cuantos = 8): Promise<Project[]> {
+  const lista = (await listarTrabajos(idioma)).filter((p) => categorias === "todas" || categorias.includes(p.category))
+  return [...lista.filter((p) => tieneFoto(p.image)), ...lista.filter((p) => !tieneFoto(p.image))].slice(0, cuantos)
+}
+
 /** Un trabajo por su dirección, con hasta cuatro de la misma categoría. */
 export async function buscarTrabajo(slug: string, idioma: Idioma) {
   const lista = await listarTrabajos(idioma)
@@ -54,3 +61,6 @@ function decodificado(slug: string) {
     return slug.toLowerCase() // un «%» suelto en la dirección
   }
 }
+
+/** La descripción para el buscador, que muestra unas 155 letras: cortada en una palabra entera. */
+export const resumen = (texto: string) => (texto.length <= 160 ? texto : `${texto.slice(0, 156).replace(/\s+\S*$/, "")}…`)

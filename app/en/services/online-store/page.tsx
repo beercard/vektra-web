@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import OnlineStoreClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Online Store Development | Sell Worldwide",
@@ -12,9 +15,10 @@ export const metadata: Metadata = {
 
 export default async function OnlineStorePage() {
   const { testimonials: allTestimonials } = await readStorage()
+  const projects = await trabajosDe(["tienda-online"], "en")
   const testimonials = allTestimonials.filter(
     (t) => t.category === "tienda-online" && t.language === "en"
   )
 
-  return <OnlineStoreClient testimonials={testimonials} />
+  return <OnlineStoreClient projects={projects} testimonials={testimonials} />
 }

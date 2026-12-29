@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import AppsPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Desarrollo de Apps Móviles | Android, iOS y PWA",
-  description: "Desarrollo de aplicaciones móviles nativas e híbridas para Android e iOS. React Native, Flutter y PWA para empresas de todo el mundo. Apps a medida con backend y panel de administración.",
+  description: "Desarrollo de aplicaciones para Android e iOS con React Native y Flutter, y PWA instalables. A medida, con servidor y panel de administración.",
   keywords: [
     // Keywords principales
     "desarrollo de apps móviles",
@@ -174,6 +175,7 @@ const breadcrumbSchema = {
 
 export default async function AppsPage() {
   const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["apps"], "es")
 
   return (
     <>
@@ -189,7 +191,7 @@ export default async function AppsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <AppsPageClient testimonials={testimonials} />
+      <AppsPageClient projects={projects} testimonials={testimonials} />
     </>
   )
 }

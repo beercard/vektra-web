@@ -11,11 +11,11 @@ const fecha = (texto?: string) => {
   return dia && mes && anio ? new Date(Date.UTC(anio, mes - 1, dia)) : undefined
 }
 
-/** Los artículos publicados, con el día en que salieron. */
+/** Los artículos publicados, con el día en que salieron o en que se reescribieron. */
 const articulos = (posts: BlogPost[], carpeta: string): MetadataRoute.Sitemap =>
   posts
-    .map((post) => ({ url: url(`${carpeta}/${post.slug}`), lastModified: fecha(post.publishedAt || post.date) }))
-    .filter((e) => !e.lastModified || e.lastModified.getTime() <= Date.now())
+    .filter((post) => (fecha(post.publishedAt || post.date)?.getTime() ?? 0) <= Date.now())
+    .map((post) => ({ url: url(`${carpeta}/${post.slug}`), lastModified: fecha(post.updatedAt || post.publishedAt || post.date) }))
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { projects, blogPosts, blogPostsEn } = await readStorage()

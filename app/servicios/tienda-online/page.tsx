@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import TiendaOnlineClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Diseño de Tiendas Online | E-commerce Profesional",
-  description: "Desarrollo de tiendas online y e-commerce profesional para empresas de todo el mundo. WooCommerce, Shopify y Tiendanube. Pasarelas de pago MercadoPago, gestión de envíos y venta 24/7.",
+  description: "Desarrollo de tiendas online con WooCommerce, Shopify y Tiendanube: Mercado Pago, envíos, catálogo y capacitación para que la manejes vos.",
   keywords: [
     // Keywords principales
     "tienda online",
@@ -168,6 +169,7 @@ const breadcrumbSchema = {
 
 export default async function TiendaOnlinePage() {
   const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["tienda-online"], "es")
 
   return (
     <>
@@ -183,7 +185,7 @@ export default async function TiendaOnlinePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <TiendaOnlineClient testimonials={testimonials} />
+      <TiendaOnlineClient projects={projects} testimonials={testimonials} />
     </>
   )
 }

@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import DisenoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Web Design and Development Worldwide | Custom Websites",
@@ -12,9 +15,10 @@ export const metadata: Metadata = {
 
 export default async function DisenoWebPage() {
   const { testimonials: allTestimonials } = await readStorage()
+  const projects = await trabajosDe(["diseno-web"], "en")
   const testimonials = allTestimonials.filter(
     (t) => t.category === "diseno-web" && t.language === "en"
   )
 
-  return <DisenoWebClient testimonials={testimonials} />
+  return <DisenoWebClient projects={projects} testimonials={testimonials} />
 }

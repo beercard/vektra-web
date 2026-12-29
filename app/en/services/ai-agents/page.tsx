@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import AgentesIAPageClient from "./page-client";
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "AI Agents Worldwide | Chatbots for WhatsApp and Web",
@@ -25,9 +28,10 @@ export const metadata: Metadata = {
 
 export default async function AgentesIAPage() {
   const { testimonials: allTestimonials } = await readStorage()
+  const projects = await trabajosDe(["agentes-ia"], "en")
   const testimonials = allTestimonials.filter(
     (t) => t.category === "agentes-ia" && t.language === "en"
   )
 
-  return <AgentesIAPageClient testimonials={testimonials} />;
+  return <AgentesIAPageClient projects={projects} testimonials={testimonials} />;
 }

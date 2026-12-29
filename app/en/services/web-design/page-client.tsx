@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Check, ChevronLeft, ChevronRight, Plus, Minus, ArrowRight, ShieldCheck, Headset, Megaphone } from "lucide-react"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
+import { LatestWorks } from "@/components/sections/latest-works"
 
 interface WebDesignClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
@@ -60,16 +63,6 @@ const processSteps = [
   { step: "04", title: "Launch", subtitle: "and Marketing", description: "We help you give visibility to the web with digital marketing tools like Google Ads.", highlight: "The goal: generate visits from day one and convert them into customers." },
 ]
 
-const webProjects = [
-  { title: "Aura Taxi Transfers", category: "Transport", image: "/images/projects/project-1.jpg" },
-  { title: "Ciem Systems", category: "Technology", image: "/images/projects/project-2.jpg" },
-  { title: "CGA Arquitectura", category: "Architecture", image: "/images/projects/project-3.jpg" },
-  { title: "Andre Rehse", category: "Education", image: "/images/projects/project-4.jpg" },
-  { title: "Time at Work", category: "Software", image: "/images/projects/project-5.jpg" },
-  { title: "Oceana Inmobiliaria", category: "Real Estate", image: "/images/projects/project-6.jpg" },
-  { title: "Oscar Calmaestra", category: "Training", image: "/images/projects/project-7.jpg" },
-  { title: "Jorge Morejón", category: "Health", image: "/images/projects/project-8.jpg" },
-]
 
 const webStats = [
   { value: 10, prefix: "+", suffix: "", label: "Years of experience in web development" },
@@ -113,7 +106,7 @@ const complementos = [
   },
 ]
 
-const DisenoWebClient = ({ testimonials }: WebDesignClientProps) => {
+const DisenoWebClient = ({ projects, testimonials }: WebDesignClientProps) => {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [formData, setFormData] = useState({ name: "", email: "", message: "", privacy: false })
   const webStatsRefs = useMemo(() => webStats.map(() => createRef<HTMLDivElement>()), [])
@@ -344,36 +337,13 @@ const DisenoWebClient = ({ testimonials }: WebDesignClientProps) => {
         </div>
       </section>
 
-      {/* Últimos Trabajos Section */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black">Latest Works</h2>
-            <p className="mt-2 text-sm uppercase tracking-[0.3em] text-gray-500">DEVELOPMENT / WEB DESIGN</p>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {webProjects.map((project, index) => (
-              <div key={index} className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-200">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="text-xs text-[#00DEC7] uppercase tracking-wider">{project.category}</span>
-                  <h3 className="text-white font-bold">{project.title}</h3>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                  <span className="text-sm">{project.title}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Button asChild size="lg" className="bg-black text-white hover:bg-black/90 rounded-full px-8">
-              <Link href="/en/portfolio">See all works</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <LatestWorks
+        projects={projects}
+        title="Latest works"
+        subtitle="Web design and development"
+        viewAllText="View all projects"
+        viewAllLink="/en/portfolio?category=diseno-web"
+      />
 
       {/* Trayectoria Section */}
       <section className="py-20 lg:py-28 bg-black">

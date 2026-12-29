@@ -10,7 +10,10 @@ import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { dictionaries } from '@/lib/dictionaries'
 import { readStorage } from '@/lib/storage'
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: 'Vektra | Web Development, Apps & AI Agents Worldwide',
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
 export default async function HomeEn() {
   const dict = dictionaries.en
   const { testimonials: allTestimonials } = await readStorage()
+  const projects = await trabajosDe("todas", "en")
   const testimonials = allTestimonials.filter(t => t.language === 'en')
   
   return (
@@ -28,7 +32,7 @@ export default async function HomeEn() {
       <Hero dict={dict} />
       <Services dict={dict.services} />
       <Process dict={dict.process} />
-      <PortfolioPreview dict={dict.portfolio} />
+      <PortfolioPreview dict={dict.portfolio} initialProjects={projects} />
       <Clients dict={dict.clients} />
       <FAQ dict={dict.faq} />
       <Testimonials dict={dict.testimonials} items={testimonials} />

@@ -3,8 +3,8 @@ import CalculadoraAdsClient from "./page-client"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Calculadora de Meta Ads Argentina 2026 | Costo Real Facebook e Instagram Ads",
-  description: "Calcula el costo real de tu inversión en Facebook Ads e Instagram Ads en Argentina. Incluye impuestos, IVA, IIBB por provincia y comparativa entre tarjetas bancarias, prepagas y pago local.",
+  title: "Calculadora de Meta Ads Argentina 2026 con impuestos",
+  description: "Calculá cuánto cuesta de verdad anunciar en Facebook e Instagram desde la Argentina: IVA, Ingresos Brutos por provincia y forma de pago.",
   keywords: [
     "calculadora meta ads argentina",
     "costo facebook ads argentina",

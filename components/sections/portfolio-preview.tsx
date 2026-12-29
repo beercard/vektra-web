@@ -2,13 +2,14 @@
 
 import { useState, useEffect, useSyncExternalStore } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { allProjects, type Project } from "@/app/trabajos/data"
 import { useLanguage } from "@/lib/i18n"
 import { type Dictionary } from "@/lib/dictionaries"
 import { allProjects as allProjectsEn } from "@/app/en/portfolio/data"
+import { ImagenTrabajo } from "@/components/trabajos/imagen-trabajo"
+import { tieneFoto } from "@/lib/fotos"
 
 function useWindowWidth() {
   return useSyncExternalStore(
@@ -37,6 +38,7 @@ export function PortfolioPreview({ dict, initialProjects }: PortfolioPreviewProp
   const projects = projectsSource.slice(0, 8).map((project) => ({
     title: project.title,
     category: project.categoryLabel,
+    clave: project.category,
     description: project.description,
     image: project.image,
     href: isEn ? `/en/portfolio/${project.slug}` : `/trabajos/${project.slug}`,
@@ -128,12 +130,9 @@ export function PortfolioPreview({ dict, initialProjects }: PortfolioPreviewProp
                     className="group block"
                   >
                     <div className="relative overflow-hidden rounded-lg bg-black aspect-[4/3]">
-                      {/* Image */}
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={project.title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      <ImagenTrabajo
+                        trabajo={{ title: project.title, category: project.clave, image: project.image }}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       />
                       
                       {/* Overlay on Hover (Desktop) */}

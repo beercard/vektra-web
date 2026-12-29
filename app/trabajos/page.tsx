@@ -6,7 +6,7 @@ import { direccionesDe } from "@/lib/rutas"
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Portfolio de Trabajos | Casos de Éxito en Desarrollo Web y Marketing",
+  title: "Trabajos | Sitios web, tiendas, apps y campañas",
   description: "Descubrí nuestro portfolio de desarrollo web, tiendas online, apps móviles y marketing digital. Casos de éxito reales de empresas de todo el mundo.",
   keywords: [
     "portfolio desarrollo web",

@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight } from "lucide-react"
@@ -7,8 +6,10 @@ import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { GalleryLightbox } from "@/components/sections/gallery-lightbox"
 import { ViewTracker } from "@/components/analytics/view-tracker"
+import { ImagenTrabajo } from "@/components/trabajos/imagen-trabajo"
+import { tieneFoto } from "@/lib/fotos"
 import { direccionesDe, url } from "@/lib/rutas"
-import { buscarTrabajo } from "@/lib/trabajos"
+import { buscarTrabajo, resumen } from "@/lib/trabajos"
 
 export const dynamic = "force-dynamic"
 
@@ -17,7 +18,9 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const encontrado = await buscarTrabajo((await params).slug, "es")
   if (!encontrado) return { title: "Proyecto no encontrado" }
-  const { title, description, slug, image, categoryLabel } = encontrado.project
+  const { title, slug, image, categoryLabel, description: breve } = encontrado.project
+  // Muchas son una frase corta que se repite entre trabajos: con el nombre y el rubro cada página dice de qué es.
+  const description = breve.length < 100 ? `${title}: ${breve} Un trabajo de ${categoryLabel.toLowerCase()} de Vektra.` : resumen(breve)
   const ruta = `/trabajos/${slug}`
   return {
     title: `${title} | ${categoryLabel}`,
@@ -37,7 +40,7 @@ export default async function TrabajoDetalle({ params }: Props) {
   const encontrado = await buscarTrabajo((await params).slug, "es")
   if (!encontrado) notFound()
   const { project, relatedProjects } = encontrado
-  const galleryImages = project.gallery?.length ? project.gallery : []
+  const galleryImages = (project.gallery ?? []).filter(tieneFoto)
   const clientName = project.client ?? project.title
 
   return (
@@ -65,14 +68,7 @@ export default async function TrabajoDetalle({ params }: Props) {
       <section className="py-12 lg:py-16 bg-white">
         <div className="mx-auto max-w-5xl px-4 lg:px-8">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-gray-100">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 960px"
-              className="object-cover"
-              priority
-            />
+            <ImagenTrabajo trabajo={project} sizes="(max-width: 1024px) 100vw, 960px" priority />
           </div>
           <div className="mt-8 rounded-2xl bg-white shadow-lg ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-2xl">
             <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-2 lg:grid-cols-3">
@@ -110,7 +106,7 @@ export default async function TrabajoDetalle({ params }: Props) {
         <section className="py-12 lg:py-16 bg-gray-50">
           <div className="mx-auto max-w-6xl px-4 lg:px-8">
             <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-black">Imagenes del proyecto</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-black">Imágenes del proyecto</h2>
               <p className="mt-2 text-gray-500 uppercase tracking-[0.3em] text-sm">
                 Vista general del trabajo
               </p>
@@ -136,7 +132,7 @@ export default async function TrabajoDetalle({ params }: Props) {
                 className="group bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300"
               >
                 <div className="relative aspect-[4/3] bg-gray-100">
-                  <Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                  <ImagenTrabajo trabajo={item} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw" />
                 </div>
                 <div className="p-5">
                   <p className="text-xs uppercase tracking-[0.3em] text-gray-500">{item.categoryLabel}</p>

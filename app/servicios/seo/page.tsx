@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import SEOPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "SEO y Posicionamiento Web | Agencia SEO",
-  description: "Agencia SEO profesional para empresas de todo el mundo. Posicionamiento web en Google, SEO local, SEO para e-commerce y optimización para buscadores de IA como ChatGPT y Perplexity.",
+  description: "Posicionamiento en Google, SEO local, SEO para tiendas online y optimización para buscadores con IA como ChatGPT y Perplexity.",
   keywords: [
     // Keywords principales
     "seo",
@@ -174,6 +175,7 @@ const breadcrumbSchema = {
 
 export default async function SEOPage() {
   const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["seo"], "es")
 
   return (
     <>
@@ -189,7 +191,7 @@ export default async function SEOPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <SEOPageClient testimonials={testimonials} />
+      <SEOPageClient projects={projects} testimonials={testimonials} />
     </>
   )
 }

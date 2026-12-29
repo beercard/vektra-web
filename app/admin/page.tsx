@@ -79,63 +79,6 @@ type SectionKey =
   | "testimonials-list"
   | "testimonials-new"
 
-const buildContent = (title: string, category: string, description: string): BlogContentSection[] => [
-  {
-    heading: "Introducción",
-    paragraphs: [
-      description,
-      `En este artículo exploramos los puntos clave de ${title.toLowerCase()} con foco en ${category.toLowerCase()}, para que puedas aplicar estrategias efectivas sin importar en qué país te encuentres.`,
-    ],
-  },
-  {
-    heading: "Qué necesitas considerar",
-    paragraphs: [
-      "Definí objetivos claros, el público ideal y la propuesta de valor antes de elegir herramientas o canales.",
-      "Evaluá presupuesto, tiempos y recursos internos para priorizar acciones con impacto real.",
-    ],
-    bullets: [
-      "Objetivos medibles y alineados al negocio",
-      "Investigación de keywords y demanda",
-      "Experiencia del usuario y velocidad",
-      "Medición con analítica confiable",
-    ],
-  },
-  {
-    heading: "Estrategia paso a paso",
-    paragraphs: [
-      "Ordená las acciones por impacto y velocidad de implementación para lograr resultados sostenibles.",
-      "Medí cada etapa con indicadores simples y ajustá el plan según los datos.",
-    ],
-    bullets: [
-      "Diagnóstico del punto de partida",
-      "Definición de propuesta y audiencia",
-      "Optimización técnica y contenido",
-      "Distribución en canales clave",
-    ],
-  },
-  {
-    heading: "Buenas prácticas recomendadas",
-    paragraphs: [
-      "La consistencia en el contenido y el rendimiento técnico son clave para competir en mercados locales.",
-      "Integrar SEO on-page, UX y automatización mejora conversiones y reduce costos.",
-    ],
-  },
-  {
-    heading: "Errores comunes a evitar",
-    paragraphs: [
-      "Invertir en acciones aisladas sin una estrategia global reduce el retorno y frena el crecimiento.",
-      "Publicar sin análisis previo de la demanda o sin un plan de medición termina generando esfuerzo sin resultados.",
-    ],
-  },
-  {
-    heading: "Conclusión",
-    paragraphs: [
-      "Aplicar una estrategia sólida en cada etapa del embudo aumenta la visibilidad y la captación de clientes.",
-      "Si querés acelerar resultados, podés combinar contenido, publicidad y optimización técnica en un mismo plan.",
-    ],
-  },
-]
-
 const slugify = (value: string) =>
   value
     .toLowerCase()
@@ -201,7 +144,7 @@ const buildCustomContent = (form: {
     sections.push({ heading: "Conclusión", paragraphs: toParagraphs(form.conclusion), image: form.conclusionImage })
   }
 
-  return sections.length > 0 ? sections : buildContent(form.title, form.category, form.description)
+  return sections
 }
 
 const formatDateForInput = (dateStr: string) => {
@@ -640,7 +583,8 @@ export default function AdminPage() {
       publishedAt: blogForm.publishedAt.trim() || undefined,
       image: blogForm.image || "/placeholder.svg?height=300&width=400",
       hasImageTop: blogForm.hasImageTop,
-      slug: slugify(blogForm.title),
+      // Lo publicado conserva su dirección aunque cambie el título: los enlaces y el buscador ya la conocen.
+      slug: (blogForm.targetLanguage === "es" ? blogItems : blogItemsEn).find((item) => item.id === editingBlogId)?.slug ?? slugify(blogForm.title),
       categories: categoriesList,
       gallery: galleryItems,
       seoTitle: blogForm.seoTitle.trim() || undefined,
@@ -756,7 +700,7 @@ export default function AdminPage() {
       date: projectForm.date,
       description: projectForm.description,
       image: projectForm.image || "/placeholder.jpg",
-      slug: slugify(projectForm.title),
+      slug: projectItems.find((item) => item.id === editingProjectId)?.slug ?? slugify(projectForm.title),
       gallery: galleryItems,
       client: projectForm.client || undefined,
       searchVolume: projectForm.searchVolume ? Number(projectForm.searchVolume) : undefined,

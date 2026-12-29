@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import MarketingDigitalClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Agencia de Marketing Digital | Google Ads y Meta Ads",
-  description: "Agencia de marketing digital experta en Google Ads, Meta Ads, TikTok Ads y SEO. Estrategias de performance y ventas para empresas de todo el mundo. ROI garantizado.",
+  description: "Campañas en Google Ads, Meta Ads y TikTok Ads, SEO y correo para empresas de todo el mundo. Medimos consultas y ventas, no solo clics.",
   keywords: [
     // Keywords principales
     "agencia de marketing digital",
@@ -166,6 +167,7 @@ const breadcrumbSchema = {
 
 export default async function MarketingDigitalPage() {
   const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["marketing-digital"], "es")
 
   return (
     <>
@@ -181,7 +183,7 @@ export default async function MarketingDigitalPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <MarketingDigitalClient testimonials={testimonials} />
+      <MarketingDigitalClient projects={projects} testimonials={testimonials} />
     </>
   )
 }

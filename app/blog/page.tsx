@@ -6,8 +6,8 @@ import { direccionesDe } from "@/lib/rutas"
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Blog | Artículos sobre Desarrollo Web, Marketing Digital e IA",
-  description: "Explora nuestros artículos y guías sobre desarrollo web, e-commerce, estrategias de marketing digital y la revolución de la inteligencia artificial en los negocios.",
+  title: "Blog | Guías de tiendas online, SEO, anuncios e IA",
+  description: "Guías prácticas sobre tiendas online, sitios web, SEO, anuncios, WhatsApp e IA, con ejemplos y cuentas para negocios de la Argentina y Paraguay.",
   keywords: [
     "blog desarrollo web",
     "blog marketing digital",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Blog | Vektra Digital",
-    description: "Explora contenido sobre desarrollo web, marketing digital e IA.",
+    description: "Guías prácticas sobre tiendas online, sitios web, SEO, anuncios, WhatsApp e IA.",
   },
   alternates: direccionesDe("/blog"),
 }
@@ -58,15 +58,17 @@ const blogPageSchema = {
   "inLanguage": "es-AR"
 }
 
-export default async function BlogPage() {
-  const { blogPosts } = await readStorage()
+const texto = (valor?: string | string[]) => (Array.isArray(valor) ? valor[0] : valor) || undefined
+
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ q?: string | string[]; category?: string | string[] }> }) {
+  const [{ blogPosts }, { q, category }] = await Promise.all([readStorage(), searchParams])
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPageSchema) }}
       />
-      <BlogPageClient posts={blogPosts} />
+      <BlogPageClient key={`${texto(q)}|${texto(category)}`} posts={blogPosts} busqueda={texto(q)} categoria={texto(category)} />
     </>
   )
 }

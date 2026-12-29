@@ -3,8 +3,8 @@ import ContactoClient from "./page-client"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Contacto | Solicita Presupuesto Gratis para tu Proyecto Web",
-  description: "Contacta con Vektra para tu próximo proyecto digital. Presupuesto sin compromiso para diseño web, tiendas online, apps, marketing digital y agentes IA para empresas de todo el mundo.",
+  title: "Contacto | Presupuesto sin cargo para tu proyecto",
+  description: "Pedí un presupuesto sin compromiso para tu sitio web, tienda online, app, campaña o agente de IA. Contanos qué necesitás y te respondemos.",
   keywords: [
     "contacto vektra",
     "presupuesto diseño web",

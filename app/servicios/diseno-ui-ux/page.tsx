@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import DisenoUIUXClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Diseño UI/UX Profesional",
-  description: "Servicio de diseño de interfaces y experiencia de usuario. Creamos diseños intuitivos, atractivos y centrados en el usuario con investigación UX, prototipado y Design Systems.",
+  description: "Diseño de interfaces y experiencia de usuario: investigación, prototipos y sistemas de diseño para webs, apps y sistemas fáciles de usar.",
   keywords: [
     // Keywords principales
     "diseño ui",
@@ -137,8 +138,8 @@ const breadcrumbSchema = {
 }
 
 export default async function DisenoUIUXPage() {
-  const { projects: allProjects, testimonials } = await readStorage()
-  const projects = allProjects.filter(p => p.category === 'diseno-ui-ux' || p.category === 'diseno-web').slice(0, 4)
+  const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["diseno-ui-ux", "diseno-web"], "es")
 
   return (
     <>

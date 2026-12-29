@@ -3,6 +3,10 @@ export type BlogContentSection = {
   heading: string
   paragraphs?: string[]
   bullets?: string[]
+  /** La primera fila son los encabezados. */
+  table?: string[][]
+  /** Párrafos que van después de la lista o de la tabla. */
+  after?: string[]
 }
 
 export type BlogPost = {
@@ -12,6 +16,8 @@ export type BlogPost = {
   category: string
   date: string
   publishedAt?: string
+  /** Última vez que se reescribió, «dd.mm.aaaa». */
+  updatedAt?: string
   image: string
   hasImageTop: boolean
   slug: string
@@ -42,63 +48,7 @@ export const categories = [
   "Apps",
 ]
 
-const buildContent = (title: string, category: string, description: string) => [
-  {
-    heading: "Introduction",
-    paragraphs: [
-      description,
-      `In this article, we explore key points of ${title.toLowerCase()} focusing on ${category.toLowerCase()}, so you can apply effective strategies in your business.`,
-    ],
-  },
-  {
-    heading: "What you need to consider",
-    paragraphs: [
-      "Define clear objectives, your ideal audience, and value proposition before choosing tools or channels.",
-      "Evaluate budget, timing, and internal resources to prioritize actions with real impact.",
-    ],
-    bullets: [
-      "Measurable goals aligned with business",
-      "Keyword research and demand analysis",
-      "User experience and speed",
-      "Measurement with reliable analytics",
-    ],
-  },
-  {
-    heading: "Step-by-step strategy",
-    paragraphs: [
-      "Order actions by impact and implementation speed to achieve sustainable results.",
-      "Measure each stage with simple indicators and adjust the plan based on data.",
-    ],
-    bullets: [
-      "Diagnosis of the starting point",
-      "Definition of proposal and audience",
-      "Technical optimization and content",
-      "Distribution in key channels",
-    ],
-  },
-  {
-    heading: "Recommended best practices",
-    paragraphs: [
-      "Consistency in content and technical performance are key to competing in local markets.",
-      "Integrating on-page SEO, UX, and automation improves conversions and reduces costs.",
-    ],
-  },
-  {
-    heading: "Common mistakes to avoid",
-    paragraphs: [
-      "Investing in isolated actions without a global strategy reduces return and slows growth.",
-      "Publishing without prior demand analysis or a measurement plan ends up generating effort without results.",
-    ],
-  },
-  {
-    heading: "Conclusion",
-    paragraphs: [
-      "Applying a solid strategy at each stage of the funnel increases visibility and customer acquisition.",
-      "If you want to accelerate results, you can combine content, advertising, and technical optimization in the same plan.",
-    ],
-  },
-]
-
+/** Los artículos con los que arranca el sitio. El texto de cada uno está en `lib/articulos`; lo que se carga en el panel, en el almacén. */
 export const blogPosts: BlogPost[] = [
   {
     id: 1,
@@ -110,11 +60,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "como-crear-una-tienda-online-exitosa-en-argentina",
     categories: ["E-commerce", "Digital Marketing"],
-    content: buildContent(
-      "How to create a successful online store in Argentina",
-      "E-commerce",
-      "Complete guide for entrepreneurs who want to sell online. From choosing the platform to configuring the most used payment methods in Argentina."
-    ),
+    content: [],
   },
   {
     id: 2,
@@ -126,11 +72,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "google-ads-vs-facebook-ads-cual-elegir-para-tu-negocio",
     categories: ["Digital Marketing", "SEO"],
-    content: buildContent(
-      "Google Ads vs Facebook Ads: Which to choose for your business",
-      "Digital Marketing",
-      "We analyze the advantages and disadvantages of each advertising platform to help you decide where to invest your marketing budget."
-    ),
+    content: [],
   },
   {
     id: 3,
@@ -142,11 +84,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "tendencias-de-diseno-web-2026",
     categories: ["Web Development", "SEO"],
-    content: buildContent(
-      "Web Design Trends 2026",
-      "Web Development",
-      "The latest web design trends that will dominate this year. From minimalism to interactive animations."
-    ),
+    content: [],
   },
   {
     id: 4,
@@ -158,11 +96,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "seo-local-para-negocios-en-paraguay",
     categories: ["SEO", "Digital Marketing"],
-    content: buildContent(
-      "Local SEO for businesses in Paraguay",
-      "SEO",
-      "Local positioning strategies so your business appears in Google Maps searches and local results."
-    ),
+    content: [],
   },
   {
     id: 5,
@@ -174,11 +108,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "chatbots-con-ia-el-futuro-de-la-atencion-al-cliente",
     categories: ["AI Agents", "Digital Marketing"],
-    content: buildContent(
-      "AI Chatbots: The future of customer service",
-      "AI Agents",
-      "How artificial intelligence agents are revolutionizing the way companies serve their customers 24/7."
-    ),
+    content: [],
   },
   {
     id: 6,
@@ -190,11 +120,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "email-marketing-estrategias-y-consejos",
     categories: ["Digital Marketing", "E-commerce"],
-    content: buildContent(
-      "Email marketing: strategies and tips",
-      "Digital Marketing",
-      "Email marketing remains one of the most effective tools to connect with your audience and increase sales. Allows direct contact with customers."
-    ),
+    content: [],
   },
   {
     id: 7,
@@ -206,11 +132,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "10-claves-para-crear-una-web-que-venda-y-capte-clientes",
     categories: ["Web Development", "Digital Marketing"],
-    content: buildContent(
-      "10 keys to creating a website that sells and attracts clients",
-      "Web Development",
-      "Having a website today is no longer enough. If you really want your website to help you sell or attract clients, you need to apply these strategies."
-    ),
+    content: [],
   },
   {
     id: 8,
@@ -222,11 +144,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "woocommerce-vs-tiendanube-cual-es-mejor-para-argentina",
     categories: ["E-commerce", "Web Development"],
-    content: buildContent(
-      "WooCommerce vs Tiendanube: Which is better for Argentina",
-      "E-commerce",
-      "Detailed comparison of the two most popular e-commerce platforms in Argentina. Prices, features, and ease of use."
-    ),
+    content: [],
   },
   {
     id: 9,
@@ -238,11 +156,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "como-monetizar-una-pagina-web",
     categories: ["Digital Marketing", "Web Development"],
-    content: buildContent(
-      "How to monetize a website",
-      "Digital Marketing",
-      "Having a website today is not just a matter of image for your business, it can also be a real source of income."
-    ),
+    content: [],
   },
   {
     id: 10,
@@ -254,11 +168,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "react-native-vs-flutter-que-elegir-para-tu-app",
     categories: ["Apps", "Web Development"],
-    content: buildContent(
-      "React Native vs Flutter: What to choose for your app",
-      "Apps",
-      "Complete analysis of the two most popular frameworks for cross-platform mobile application development."
-    ),
+    content: [],
   },
   {
     id: 11,
@@ -270,11 +180,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "perfil-de-empresa-en-google-por-que-es-importante",
     categories: ["SEO", "Digital Marketing"],
-    content: buildContent(
-      "Google Business Profile: Why it is important",
-      "SEO",
-      "In today's world with so much digitization, online presence is not just an option for your business, but a necessity."
-    ),
+    content: [],
   },
   {
     id: 12,
@@ -286,11 +192,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "automatizacion-con-ia-para-pymes",
     categories: ["AI Agents", "Digital Marketing"],
-    content: buildContent(
-      "AI Automation for SMBs",
-      "AI Agents",
-      "How small and medium-sized businesses can leverage artificial intelligence to automate processes and reduce costs."
-    ),
+    content: [],
   },
   {
     id: 13,
@@ -302,11 +204,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "disenador-web-freelance-vs-agencias-pros-y-contras",
     categories: ["Web Development", "Digital Marketing"],
-    content: buildContent(
-      "Freelance Web Designer vs Agencies: Pros and Cons",
-      "Web Development",
-      "Taking the step to become a freelancer or self-employed and competing with agencies is not an easy task in this web design world. Requires strength."
-    ),
+    content: [],
   },
   {
     id: 14,
@@ -318,11 +216,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "mercadopago-guia-completa-para-ecommerce",
     categories: ["E-commerce", "Digital Marketing"],
-    content: buildContent(
-      "MercadoPago: Complete guide for e-commerce",
-      "E-commerce",
-      "Everything you need to know to integrate MercadoPago into your online store and offer the best payment experience to your customers."
-    ),
+    content: [],
   },
   {
     id: 15,
@@ -334,11 +228,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: true,
     slug: "tiktok-ads-la-nueva-frontera-del-marketing-digital",
     categories: ["Digital Marketing", "SEO"],
-    content: buildContent(
-      "TikTok Ads: The new frontier of digital marketing",
-      "Digital Marketing",
-      "How to leverage TikTok to reach new audiences and generate sales. Proven strategies for businesses worldwide."
-    ),
+    content: [],
   },
   {
     id: 16,
@@ -350,11 +240,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "pwa-vs-app-nativa-cual-necesita-tu-negocio",
     categories: ["Apps", "Web Development"],
-    content: buildContent(
-      "PWA vs Native App: Which one does your business need",
-      "Apps",
-      "We analyze Progressive Web Apps and native applications to help you decide which is the best option for your project."
-    ),
+    content: [],
   },
   {
     id: 17,
@@ -366,11 +252,7 @@ export const blogPosts: BlogPost[] = [
     hasImageTop: false,
     slug: "keywords-la-base-de-tu-estrategia-seo",
     categories: ["SEO", "Digital Marketing"],
-    content: buildContent(
-      "Keywords: The foundation of your SEO strategy",
-      "SEO",
-      "Keywords are the basis of any marketing strategy so that your website appears in search engines like Google and attracts traffic."
-    ),
+    content: [],
   },
   {
     id: 18,
@@ -386,105 +268,6 @@ export const blogPosts: BlogPost[] = [
       "https://commons.wikimedia.org/wiki/Special:FilePath/Whatsapp_chatting_outdoor_20180808.jpg",
       "https://commons.wikimedia.org/wiki/Special:FilePath/Young_people_texting_on_smartphones_using_thumbs.JPG",
     ],
-    content: [
-      {
-        heading: "Introduction: why WhatsApp Business API matters",
-        paragraphs: [
-          "WhatsApp is one of the most used channels for inquiries, support, and sales worldwide. When volume grows, the WhatsApp Business app is no longer enough and delays begin.",
-          "The official API allows you to scale conversations, add automations, and measure results clearly. If you want to see the technical base, the official guide is at [WhatsApp Business Platform](https://developers.facebook.com/docs/whatsapp).",
-        ],
-      },
-      {
-        heading: "What changes compared to the WhatsApp Business app",
-        paragraphs: [
-          "The app is useful to start, but it doesn't offer advanced automations or real collaborative work.",
-          "With the API you can operate with multiple agents, integrate CRM, add chatbots, and manage everything with metrics and traceability.",
-        ],
-        bullets: [
-          "Multi-agent with a single number",
-          "AI Chatbots with intelligent responses",
-          "Integration with CRM and e-commerce",
-          "Metrics dashboards and quality control",
-        ],
-      },
-      {
-        heading: "Real benefits for sales and support",
-        paragraphs: [
-          "Responding fast changes the result. A lead attended in minutes has more chances to advance and buy.",
-          "With intelligent automation you reduce times, avoid bottlenecks, and maintain a consistent experience.",
-        ],
-        bullets: [
-          "24/7 attention with continuous availability",
-          "Reduction of operational costs",
-          "Better lead conversion rate",
-          "Consistent experience for the customer",
-        ],
-      },
-      {
-        heading: "Use cases that convert the most",
-        paragraphs: [
-          "The best results appear when you combine initial automation with human referral at the key moment.",
-          "It is ideal for e-commerce, real estate, health, education, and professional services.",
-        ],
-        bullets: [
-          "Lead capture and qualification",
-          "Abandoned cart follow-up",
-          "Appointment and payment reminders",
-          "Technical support and post-sales",
-        ],
-      },
-      {
-        heading: "Requirements and steps to implement it without friction",
-        paragraphs: [
-          "You need an official provider (BSP), business verification, and approved templates. The cost depends on volume and country.",
-          "A good setup avoids blocks and accelerates go-live.",
-        ],
-        bullets: [
-          "Choose official provider and register the number",
-          "Configure templates and conversation rules",
-          "Integrate CRM and payment channel",
-          "Monitor quality and metrics",
-        ],
-      },
-      {
-        heading: "Recommended stack for intelligent automation",
-        paragraphs: [
-          "The key is to combine the API with AI, CRM, and simple automations that maintain context.",
-          "If you want to see how we solve it, look at our [AI Agents service](/en/services/ai-agents).",
-        ],
-        bullets: [
-          "WhatsApp Business API + CRM",
-          "AI engine for intelligent responses",
-          "Automations with Zapier or Make",
-          "Metrics panel and operational dashboard",
-        ],
-      },
-      {
-        heading: "Key metrics to optimize week by week",
-        paragraphs: [
-          "Measuring allows optimizing messages, flows, and attention times. With a simple panel you can improve every week.",
-          "These metrics also help you make marketing decisions with real data.",
-        ],
-        bullets: [
-          "First response time",
-          "Conversations resolved without agent",
-          "Conversion rate by channel",
-          "Customer satisfaction",
-        ],
-      },
-      {
-        heading: "Want to automate your attention?",
-        paragraphs: [
-          "We can help you implement WhatsApp Business API, integrate your CRM, and get flows ready to convert more. [Contact us](/en/contact) and we'll build a plan, or [email us](mailto:info@vektra.digital).",
-        ],
-      },
-      {
-        heading: "Conclusion",
-        paragraphs: [
-          "WhatsApp Business API is a competitive advantage for companies that want to serve better, sell more, and reduce costs.",
-          "With a neat implementation and a clear strategy, you can scale attention without losing the human touch.",
-        ],
-      },
-    ],
+    content: [],
   },
 ]

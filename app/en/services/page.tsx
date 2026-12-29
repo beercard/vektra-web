@@ -6,7 +6,7 @@ import { ArrowRight, Monitor, ShoppingCart, TrendingUp, Search, Check } from "lu
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Services Worldwide | Web Design, SEO, Apps and Digital Marketing",
+  title: "Services | Web Design, SEO, Apps and Digital Marketing",
   description: "Web design services, online stores, apps, SEO and digital marketing for companies worldwide. Google Ads, Meta Ads and TikTok Ads.",
   keywords: [
     "digital services worldwide",

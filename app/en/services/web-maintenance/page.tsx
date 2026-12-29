@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import WebMaintenanceClient from "./page-client"
 import { readStorage } from "@/lib/storage"
-import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Professional Web Maintenance Worldwide",
-  description: "Professional web maintenance service. WordPress updates, daily backups, anti-malware security, speed optimization, and 24/7 technical support for your website worldwide.",
+  description: "Website maintenance: WordPress updates, daily backups, security, speed and technical support every month.",
   keywords: [
     // Main keywords
     "web maintenance services",
@@ -161,7 +161,7 @@ const faqSchema = {
 
 export default async function WebMaintenancePage() {
   const { testimonials } = await readStorage()
-  const projects = englishProjects.filter(p => p.category === 'mantenimiento-web' || p.category === 'diseno-web').slice(0, 4)
+  const projects = await trabajosDe(["mantenimiento-web", "diseno-web"], "en")
 
   return (
     <>
