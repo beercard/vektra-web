@@ -4,9 +4,9 @@ import { faqsCrm } from "./preguntas"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Vektra CRM | CRM con WhatsApp y embudo de ventas para pymes (próximamente)",
+  title: "CRM con WhatsApp y embudo de ventas (próximamente)",
   description:
-    "Vektra CRM: conversaciones de WhatsApp, correo y formularios en una bandeja, embudo de ventas, tareas, automatizaciones y asistente con IA, conectado con Vektra ERP. Sumate a la lista de espera.",
+    "CRM en preparación: WhatsApp, correo y formularios en una bandeja, embudo de ventas, tareas y asistente con IA. Conectado con Vektra ERP. Sumate a la lista.",
   keywords: [
     // Keywords principales
     "crm para pymes",

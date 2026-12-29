@@ -3,8 +3,8 @@ import SobreNosotrosClient from "./page-client"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Sobre Nosotros | Agencia de Desarrollo Web y Marketing Digital",
-  description: "Conocé al equipo de Vektra: expertos en desarrollo web, marketing digital, apps móviles y agentes IA para empresas de todo el mundo. Más de 8 años de experiencia y +150 proyectos completados.",
+  title: "Sobre nosotros | Desarrollo web y marketing digital",
+  description: "Conocé al equipo de Vektra: desarrollo web, marketing digital, apps y agentes de IA para empresas de todo el mundo, con más de 8 años de experiencia.",
   keywords: [
     "agencia digital",
     "agencia desarrollo web",

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Blog | Web Development, Digital Marketing & AI Articles",
-  description: "Explore our articles and guides on web development, e-commerce, digital marketing strategies, and the AI revolution in business.",
+  description: "Practical guides on online stores, websites, SEO, ads, WhatsApp and AI, with examples and numbers for small businesses.",
   keywords: [
     "web development blog",
     "digital marketing blog",
@@ -21,7 +21,10 @@ export const metadata: Metadata = {
   alternates: direccionesDe("/en/blog"),
 }
 
-export default async function BlogPageEn() {
-  const { blogPostsEn } = await readStorage()
-  return <BlogPageEnClient posts={blogPostsEn?.length ? blogPostsEn : blogPosts} />
+const text = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value) || undefined
+
+export default async function BlogPageEn({ searchParams }: { searchParams: Promise<{ q?: string | string[]; category?: string | string[] }> }) {
+  const [{ blogPostsEn }, { q, category }] = await Promise.all([readStorage(), searchParams])
+  const posts = blogPostsEn?.length ? blogPostsEn : blogPosts
+  return <BlogPageEnClient key={`${text(q)}|${text(category)}`} posts={posts} busqueda={text(q)} categoria={text(category)} />
 }

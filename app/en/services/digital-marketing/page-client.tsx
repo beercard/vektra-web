@@ -4,12 +4,15 @@ import Link from "next/link"
 import Image from "next/image"
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { Check, ChevronLeft, ChevronRight, Plus, Minus, Mail, User, MessageSquare, Monitor, ShoppingCart, Bot, ArrowRight } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, Plus, Minus, Mail, User, MessageSquare, Monitor, ShoppingCart, Bot, ArrowRight, Infinity as InfinityIcon, Tag } from "lucide-react"
 import { pushToDataLayer } from "@/lib/gtm"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
+import { LatestWorks } from "@/components/sections/latest-works"
 
 interface DigitalMarketingClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
@@ -95,17 +98,6 @@ const processSteps = [
   },
 ]
 
-// Portfolio items
-const portfolioItems = [
-  { title: "Google Ads Campaign - Real Estate", category: "Google Ads", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Meta Ads Campaign - Restaurant", category: "Meta Ads", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Meta Ads - E-commerce", category: "Meta Ads", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Local SEO - Clinic", category: "SEO", image: "/placeholder.svg?height=400&width=600" },
-  { title: "TikTok Ads - Fashion", category: "TikTok Ads", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Email Marketing - SaaS", category: "Email Marketing", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Meta Ads - Fitness", category: "Meta Ads", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Google Business Profile - Services", category: "GBP", image: "/placeholder.svg?height=400&width=600" },
-]
 
 // Stats
 const stats = [
@@ -153,7 +145,7 @@ const complementaryServices = [
   },
 ]
 
-export default function DigitalMarketingClient({ testimonials }: DigitalMarketingClientProps) {
+export default function DigitalMarketingClient({ projects, testimonials }: DigitalMarketingClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [animatedStats, setAnimatedStats] = useState(stats.map(() => 0))
   const statsRef = useRef<HTMLDivElement>(null)
@@ -273,15 +265,6 @@ export default function DigitalMarketingClient({ testimonials }: DigitalMarketin
                     className="h-5 w-auto"
                   />
                 </div>
-                <div className="flex items-center gap-3 rounded-full bg-white/10 px-4 py-2">
-                  <Image
-                    src="https://www.gstatic.com/images/branding/product/2x/meta_48dp.png"
-                    alt="Meta Partners"
-                    width={24}
-                    height={24}
-                    className="h-5 w-5"
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -367,7 +350,7 @@ export default function DigitalMarketingClient({ testimonials }: DigitalMarketin
                 <div className="flex flex-wrap justify-center gap-6">
                   <div className="flex flex-col items-center">
                     <div className="w-12 h-12 bg-white border rounded-full flex items-center justify-center">
-                      <Image src="https://www.gstatic.com/images/branding/product/2x/meta_48dp.png" alt="Meta Ads" width={28} height={28} className="h-7 w-7" />
+                      <InfinityIcon role="img" aria-label="Meta Ads" className="h-7 w-7 text-[#0866FF]" strokeWidth={2.25} />
                     </div>
                     <span className="text-xs mt-2 text-gray-600">Meta<br/>Ads</span>
                   </div>
@@ -397,7 +380,7 @@ export default function DigitalMarketingClient({ testimonials }: DigitalMarketin
                   </div>
                   <div className="flex flex-col items-center">
                     <div className="w-12 h-12 bg-white border rounded-full flex items-center justify-center">
-                      <Image src="https://www.gstatic.com/images/branding/product/2x/tag_manager_48dp.png" alt="Google Tag Manager" width={32} height={32} className="h-8 w-8" />
+                      <Tag role="img" aria-label="Google Tag Manager" className="h-6 w-6 text-[#4285F4]" />
                     </div>
                     <span className="text-xs mt-2 text-gray-600">Tag<br/>Manager</span>
                   </div>
@@ -443,41 +426,13 @@ export default function DigitalMarketingClient({ testimonials }: DigitalMarketin
         </div>
       </section>
 
-      {/* Portfolio Section */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-black">Latest Work</h2>
-            <p className="mt-2 text-sm uppercase tracking-[0.2em] text-gray-500">Digital Marketing</p>
-          </div>
-
-          <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
-            {portfolioItems.map((item, index) => (
-              <div 
-                key={item.title}
-                className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100 cursor-pointer"
-              >
-                <Image
-                  src={item.image || "/placeholder.svg"}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <span className="text-[#00DEC7] text-xs uppercase tracking-wider">{item.category}</span>
-                  <h3 className="text-white font-bold mt-1">{item.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Button asChild size="lg" className="bg-black text-white hover:bg-black/90 rounded-full px-8">
-              <Link href="/en/portfolio">View all works</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <LatestWorks
+        projects={projects}
+        title="Latest work"
+        subtitle="Digital marketing"
+        viewAllText="View all projects"
+        viewAllLink="/en/portfolio?category=marketing-digital"
+      />
 
       {/* Trajectory Section */}
       <section ref={statsRef} className="py-20 lg:py-28 bg-black">

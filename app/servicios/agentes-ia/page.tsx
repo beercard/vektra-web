@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import AgentesIAPageClient from "./page-client";
 import { readStorage } from "@/lib/storage";
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Agentes de IA y Chatbots para WhatsApp",
-  description: "Desarrollo de agentes de inteligencia artificial y chatbots para WhatsApp Business. Automatiza atención al cliente 24/7, toma pedidos y agenda citas con IA para empresas de todo el mundo.",
+  description: "Agentes de inteligencia artificial y chatbots para WhatsApp: responden consultas, toman pedidos y agendan turnos a toda hora, y derivan a una persona.",
   keywords: [
     // Keywords principales
     "agentes de ia",
@@ -173,8 +174,8 @@ const breadcrumbSchema = {
 }
 
 export default async function AgentesIAPage() {
-  const { projects: allProjects, testimonials } = await readStorage()
-  const projects = allProjects.filter(p => p.category === 'agentes-ia').slice(0, 4)
+  const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["agentes-ia"], "es")
 
   return (
     <>

@@ -3,9 +3,11 @@ import SEOPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
 import { direccionesDe } from "@/lib/rutas"
 
+export const dynamic = "force-dynamic"
+
 export const metadata: Metadata = {
-  title: "SEO Agency Worldwide | Rank on Google & AI Search Engines",
-  description: "Global SEO agency. We position your website on Google, ChatGPT, Perplexity, and Gemini. Local SEO, Link Building, and content strategies for international markets.",
+  title: "SEO Agency | Rank on Google and AI Search",
+  description: "SEO agency: Google rankings, local SEO, link building and content, plus optimisation for AI search such as ChatGPT, Perplexity and Gemini.",
   keywords: ["seo", "web positioning", "seo agency", "seo for ai", "chatgpt seo", "global seo", "link building"],
   alternates: direccionesDe("/en/services/seo"),
 }

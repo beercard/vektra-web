@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import MantenimientoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Mantenimiento Web Profesional",
-  description: "Servicio de mantenimiento web profesional. Actualizaciones de WordPress, copias de seguridad diarias, seguridad anti-malware, optimización de velocidad y soporte técnico 24/7 para tu sitio web.",
+  description: "Mantenimiento de sitios web: actualizaciones de WordPress, copias de seguridad diarias, protección, velocidad y soporte técnico todos los meses.",
   keywords: [
     // Keywords principales
     "mantenimiento web",
@@ -163,8 +164,8 @@ const breadcrumbSchema = {
 }
 
 export default async function MantenimientoWebPage() {
-  const { projects: allProjects, testimonials } = await readStorage()
-  const projects = allProjects.filter(p => p.category === 'mantenimiento-web' || p.category === 'diseno-web').slice(0, 4)
+  const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["mantenimiento-web", "diseno-web"], "es")
 
   return (
     <>

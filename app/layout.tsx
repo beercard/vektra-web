@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     default: 'Vektra | Desarrollo Web, Apps y Agentes IA a Nivel Mundial',
     template: '%s | Vektra'
   },
-  description: 'Vektra: Agencia digital de desarrollo web, tiendas online, aplicaciones móviles, marketing digital y agentes de IA para empresas de todo el mundo. Fusionamos ingeniería de software con estrategias de marketing digital.',
+  description: "Agencia digital: desarrollo web, tiendas online, apps, marketing digital y agentes de IA para empresas de todo el mundo. Presupuesto sin cargo.",
   keywords: [
     'vektra', 'agencia digital', 'agencia digital global',
     'desarrollo web', 'diseño web profesional', 'desarrollo web internacional',

@@ -25,9 +25,11 @@ const isPublished = (post: { publishedAt?: string; date: string }) => {
   return target <= today
 }
 
-export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
-  const [searchQuery, setSearchQuery] = useState("")
-  const [activeCategory, setActiveCategory] = useState("Todos")
+type Props = { posts: BlogPost[]; busqueda?: string; categoria?: string }
+
+export default function BlogPageClient({ posts, busqueda = "", categoria = "Todos" }: Props) {
+  const [searchQuery, setSearchQuery] = useState(busqueda)
+  const [activeCategory, setActiveCategory] = useState(categoria)
   const [currentPage, setCurrentPage] = useState(1)
   const publishedPosts = useMemo(() => posts.filter((post) => isPublished(post)), [posts])
   const categories = useMemo(() => {
@@ -85,7 +87,7 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
             Blog
           </h1>
           <p className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto">
-            Articulos, guias y recursos sobre desarrollo web, marketing digital e inteligencia artificial
+            Artículos, guías y recursos sobre desarrollo web, marketing digital e inteligencia artificial
           </p>
         </div>
       </section>
@@ -99,7 +101,8 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
               <Input
                 type="text"
-                placeholder="Escribe para comenzar a buscar..."
+                placeholder="Escribí qué estás buscando…"
+                aria-label="Buscar artículos"
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
                 className="pl-12 pr-4 py-6 text-base border-gray-200 rounded-lg focus:border-[#00DEC7] focus:ring-[#00DEC7]"
@@ -186,12 +189,12 @@ export default function BlogPageClient({ posts }: { posts: BlogPost[] }) {
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="text-gray-500 text-lg">No se encontraron articulos que coincidan con tu busqueda.</p>
+              <p className="text-gray-500 text-lg">No hay artículos que coincidan con tu búsqueda.</p>
               <Button 
                 onClick={() => { setSearchQuery(""); setActiveCategory("Todos"); }}
                 className="mt-4 bg-[#00DEC7] text-black hover:bg-[#00DEC7]/90"
               >
-                Ver todos los articulos
+                Ver todos los artículos
               </Button>
             </div>
           )}

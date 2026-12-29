@@ -2,15 +2,17 @@
 
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Check, ChevronLeft, ChevronRight, Plus, Minus, Bot, MessageSquare, Zap, Brain, Cpu, Workflow, Monitor, TrendingUp, ArrowRight } from "lucide-react"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
+import { LatestWorks } from "@/components/sections/latest-works"
 
 import { pushToDataLayer } from "@/lib/gtm"
 
 interface AgentesIAPageClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
@@ -107,17 +109,6 @@ const processSteps = [
   },
 ]
 
-// Portfolio items - AI/Bot projects
-const portfolioItems = [
-  { title: "E-commerce Chatbot", category: "WhatsApp Bot", image: "/placeholder.svg?height=300&width=400&text=Bot+Ecommerce" },
-  { title: "Real Estate Assistant", category: "AI Agent", image: "/placeholder.svg?height=300&width=400&text=Bot+Inmobiliaria" },
-  { title: "Restaurant Booking Bot", category: "WhatsApp Bot", image: "/placeholder.svg?height=300&width=400&text=Bot+Reservas" },
-  { title: "Tech Support Agent", category: "ChatGPT", image: "/placeholder.svg?height=300&width=400&text=Bot+Soporte" },
-  { title: "Medical Appointments Bot", category: "WhatsApp Bot", image: "/placeholder.svg?height=300&width=400&text=Bot+Turnos" },
-  { title: "Legal Assistant", category: "AI Agent", image: "/placeholder.svg?height=300&width=400&text=Bot+Legal" },
-  { title: "B2B Sales Bot", category: "Automation", image: "/placeholder.svg?height=300&width=400&text=Bot+Ventas" },
-  { title: "HR Agent", category: "ChatGPT", image: "/placeholder.svg?height=300&width=400&text=Bot+RRHH" },
-]
 
 // Stats for trajectory section
 const stats = [
@@ -187,7 +178,7 @@ const complementaryServices = [
   },
 ]
 
-export default function AgentesIAPageClient({ testimonials }: AgentesIAPageClientProps) {
+export default function AgentesIAPageClient({ projects, testimonials }: AgentesIAPageClientProps) {
   const [currentTestimonial, setCurrentTestimonial] = useState(0)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [isVisible, setIsVisible] = useState(false)
@@ -480,38 +471,13 @@ export default function AgentesIAPageClient({ testimonials }: AgentesIAPageClien
         </div>
       </section>
 
-      {/* Portfolio Section */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-black">Latest Projects</h2>
-            <p className="mt-2 text-gray-500 uppercase tracking-widest text-sm">AI Agents and Chatbots</p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {portfolioItems.map((item, index) => (
-              <div key={index} className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100">
-                <Image
-                  src={item.image || "/placeholder.svg"}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <span className="text-[#00DEC7] text-xs uppercase tracking-wider">{item.category}</span>
-                  <h3 className="text-white font-bold">{item.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Button asChild size="lg" className="bg-black text-white hover:bg-black/90 rounded-full px-8">
-              <Link href="/en/portfolio">View all projects</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <LatestWorks
+        projects={projects}
+        title="Latest projects"
+        subtitle="AI agents and chatbots"
+        viewAllText="View all projects"
+        viewAllLink="/en/portfolio?category=agentes-ia"
+      />
 
       {/* Trajectory Section */}
       <section ref={statsRef} className="py-20 lg:py-28 bg-black">

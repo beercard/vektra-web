@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import DisenoWebClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Diseño Web Profesional",
-  description: "Diseño de páginas web modernas y responsivas para empresas de todo el mundo. Desarrollo web a medida con Next.js, React y WordPress. Sitios rápidos, optimizados para SEO y con soporte técnico incluido.",
+  description: "Diseño de páginas web a medida con Next.js, React y WordPress: rápidas, adaptadas al celular, preparadas para Google y con soporte técnico incluido.",
   keywords: [
     // Keywords principales
     "diseño web",
@@ -169,8 +170,8 @@ const breadcrumbSchema = {
 }
 
 export default async function DisenoWebPage() {
-  const { projects: allProjects, testimonials } = await readStorage()
-  const projects = allProjects.filter(p => p.category === "diseno-web").slice(0, 4)
+  const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["diseno-web"], "es")
 
   return (
     <>

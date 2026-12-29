@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import TechnicalSupportClient from "./page-client"
 import { readStorage } from "@/lib/storage"
-import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Professional Web Technical Support Worldwide",
-  description: "Professional web technical support service. Error resolution, remote assistance, guaranteed fast response, and team of experts available for your website worldwide.",
+  description: "Technical support for your website: we fix errors, downtime, forms and emails that don't arrive, with remote assistance.",
   keywords: [
     // Main keywords
     "web technical support services",
@@ -153,7 +153,7 @@ const faqSchema = {
 
 export default async function TechnicalSupportPage() {
   const { testimonials } = await readStorage()
-  const projects = englishProjects.filter(p => p.category === 'soporte-tecnico' || p.category === 'diseno-web').slice(0, 4)
+  const projects = await trabajosDe(["soporte-tecnico", "diseno-web"], "en")
 
   return (
     <>

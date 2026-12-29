@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import AppsPageClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Mobile App Development Worldwide | Android, iOS and PWA",
@@ -26,9 +29,10 @@ export const metadata: Metadata = {
 
 export default async function AppsPage() {
   const { testimonials: allTestimonials } = await readStorage()
+  const projects = await trabajosDe(["apps"], "en")
   const testimonials = allTestimonials.filter(
     (t) => t.category === "apps" && t.language === "en"
   )
 
-  return <AppsPageClient testimonials={testimonials} />
+  return <AppsPageClient projects={projects} testimonials={testimonials} />
 }

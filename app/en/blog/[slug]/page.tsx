@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { blogPosts, type BlogPost } from "@/app/en/blog/data"
 
+// Se arma con cada pedido: lo que se corrige en el panel se ve en el momento.
+export const dynamic = "force-dynamic"
+
 const siteUrl = "https://vektra.digital"
 
 const slugify = (value?: string) =>
@@ -39,7 +42,7 @@ const renderParagraph = (paragraph: string) => {
     }
     const isInternal = href.startsWith("/")
     const link = isInternal ? (
-      <Link key={`link-${linkIndex}`} href={href} className="text-[#00DEC7] hover:underline">
+      <Link key={`link-${linkIndex}`} href={href} className="text-[#00766b] underline underline-offset-2 hover:text-black">
         {text}
       </Link>
     ) : (
@@ -48,7 +51,7 @@ const renderParagraph = (paragraph: string) => {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[#00DEC7] hover:underline"
+        className="text-[#00766b] underline underline-offset-2 hover:text-black"
       >
         {text}
       </a>
@@ -230,7 +233,8 @@ export default async function BlogDetailPageEn({
     description: metaDescription,
     image: post.image ? [toAbsoluteUrl(post.image)] : undefined,
     datePublished: toIsoDate(post.date),
-    dateModified: toIsoDate(post.date),
+    dateModified: toIsoDate(post.updatedAt || post.date),
+    inLanguage: "en",
     author: {
       "@type": "Organization",
       name: "Vektra",
@@ -263,7 +267,7 @@ export default async function BlogDetailPageEn({
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 text-center px-4">
           <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-white/80 mb-4">
-            <span>{post.date}</span>
+            <span>{post.updatedAt ? `Updated ${post.updatedAt}` : post.date}</span>
             <span className="text-white/60">•</span>
             <div className="flex flex-wrap items-center justify-center gap-2">
               {relatedCategories.map((category) => (
@@ -339,11 +343,48 @@ export default async function BlogDetailPageEn({
                     <ul className="space-y-2 pl-5 text-gray-600 list-disc">
                       {section.bullets.map((bullet) => (
                         <li key={`${section.heading}-${bullet}`} className="leading-relaxed">
-                          {bullet}
+                          {renderParagraph(bullet)}
                         </li>
                       ))}
                     </ul>
                   ) : null}
+                  {section.table ? (
+                    <div className="overflow-x-auto rounded-xl border border-gray-200" tabIndex={0} role="region" aria-label={section.heading}>
+                      <table className="w-full min-w-[34rem] border-collapse text-left text-sm text-gray-600">
+                        <thead className="bg-gray-50 text-black">
+                          <tr>
+                            {section.table[0].map((cell, column) => (
+                              <th key={column} scope="col" className="px-4 py-3 font-semibold">
+                                {cell}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.slice(1).map((row, line) => (
+                            <tr key={line} className="border-t border-gray-100 align-top">
+                              {row.map((cell, column) =>
+                                column === 0 ? (
+                                  <th key={column} scope="row" className="px-4 py-3 font-medium text-black">
+                                    {cell}
+                                  </th>
+                                ) : (
+                                  <td key={column} className="px-4 py-3">
+                                    {cell}
+                                  </td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
+                  {section.after?.map((paragraph) => (
+                    <p key={paragraph} className="text-gray-600 leading-relaxed text-base">
+                      {renderParagraph(paragraph)}
+                    </p>
+                  ))}
                 </div>
               ))}
               <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6">

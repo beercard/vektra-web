@@ -3,8 +3,8 @@ import CalculadoraROIClient from "./page-client"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Calculadora de ROI Marketing y Publicidad | Fórmula Rentabilidad 2026",
-  description: "Calcula el Retorno de Inversión (ROI) de tus campañas de marketing y publicidad. Herramienta gratuita para medir la rentabilidad de tu negocio en cualquier parte del mundo.",
+  title: "Calculadora de ROI de marketing y publicidad",
+  description: "Calculá gratis el retorno de tus campañas: cuánto invertiste, cuánto volvió y si conviene seguir. Con la fórmula explicada.",
   keywords: [
     "calculadora roi marketing",
     "formula roi",

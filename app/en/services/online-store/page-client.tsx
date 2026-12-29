@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Check, ChevronLeft, ChevronRight, Plus, Minus, ShoppingCart, CreditCard, Truck, Smartphone, Monitor, ShieldCheck, TrendingUp, ArrowRight, User, Mail, MessageSquare } from "lucide-react"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
+import { LatestWorks } from "@/components/sections/latest-works"
 
 interface OnlineStoreClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
@@ -107,13 +110,6 @@ const processSteps = [
   },
 ]
 
-// Portfolio items
-const portfolioItems = [
-  { title: "Fashion Store", category: "E-commerce", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Electronics Shop", category: "Tech", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Home Decor", category: "Retail", image: "/placeholder.svg?height=400&width=600" },
-  { title: "Sports Gear", category: "Sports", image: "/placeholder.svg?height=400&width=600" },
-]
 
 // Stats
 const stats = [
@@ -159,7 +155,7 @@ const complementaryServices = [
   },
 ]
 
-export default function OnlineStoreClient({ testimonials }: OnlineStoreClientProps) {
+export default function OnlineStoreClient({ projects, testimonials }: OnlineStoreClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [animatedStats, setAnimatedStats] = useState(stats.map(() => 0))
   const statsRef = useRef<HTMLDivElement>(null)
@@ -377,35 +373,13 @@ export default function OnlineStoreClient({ testimonials }: OnlineStoreClientPro
         </div>
       </section>
 
-      {/* Portfolio Preview */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-black">Recent Stores</h2>
-            <p className="mt-2 text-sm uppercase tracking-[0.2em] text-gray-500">E-commerce Projects</p>
-          </div>
-          
-           <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
-            {portfolioItems.map((item) => (
-              <div 
-                key={item.title}
-                className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100 cursor-pointer"
-              >
-                <Image
-                  src={item.image || "/placeholder.svg"}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <span className="text-[#00DEC7] text-xs uppercase tracking-wider">{item.category}</span>
-                  <h3 className="text-white font-bold mt-1">{item.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <LatestWorks
+        projects={projects}
+        title="Recent stores"
+        subtitle="E-commerce projects"
+        viewAllText="View all projects"
+        viewAllLink="/en/portfolio?category=tienda-online"
+      />
 
       {/* Stats Section */}
       <section ref={statsRef} className="py-20 lg:py-28 bg-black">

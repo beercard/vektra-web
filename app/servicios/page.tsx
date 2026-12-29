@@ -7,7 +7,7 @@ import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
   title: "Servicios Digitales | Desarrollo Web, SEO, Apps y Marketing",
-  description: "Agencia digital para empresas de todo el mundo. Servicios de diseño web profesional, tiendas online, apps móviles, posicionamiento SEO, marketing digital con Google Ads, chatbots IA, automatización y soporte técnico para empresas y pymes.",
+  description: "Diseño web, tiendas online, apps, SEO, marketing digital, agentes de IA, automatización y soporte técnico para empresas y pymes de todo el mundo.",
   keywords: [
     "servicios digitales",
     "agencia desarrollo web",

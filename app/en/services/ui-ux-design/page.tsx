@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import UIUXDesignClient from "./page-client"
 import { readStorage } from "@/lib/storage"
-import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Professional UI/UX Design Worldwide",
-  description: "User interface and experience design service. We create intuitive, attractive, and user-centered designs with UX research, prototyping, and Design Systems for clients worldwide.",
+  description: "User interface and experience design: research, prototypes and design systems for websites, apps and software that people find easy to use.",
   keywords: [
     // Main keywords
     "ui design services",
@@ -134,7 +134,7 @@ const faqSchema = {
 
 export default async function UIUXDesignPage() {
   const { testimonials } = await readStorage()
-  const projects = englishProjects.filter(p => p.category === 'diseno-ui-ux' || p.category === 'diseno-web').slice(0, 4)
+  const projects = await trabajosDe(["diseno-ui-ux", "diseno-web"], "en")
 
   return (
     <>

@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button"
 import { Check, ChevronLeft, ChevronRight, Plus, Minus, ArrowRight, ShieldCheck, Headset, TrendingUp } from "lucide-react"
 import { LatestWorks } from "@/components/sections/latest-works"
 
-import { allProjects } from "@/app/trabajos/data"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
 
 // SEO optimized data for Tienda Online
 const marqueeItems = [
@@ -103,10 +103,11 @@ const complementos = [
 ]
 
 interface TiendaOnlineClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
-export default function TiendaOnlineClient({ testimonials }: TiendaOnlineClientProps) {
+export default function TiendaOnlineClient({ projects, testimonials }: TiendaOnlineClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [formData, setFormData] = useState({ name: "", email: "", message: "", privacy: false })
   const ecommerceStatsRefs = useMemo(() => ecommerceStats.map(() => createRef<HTMLDivElement>()), [])
@@ -384,7 +385,7 @@ export default function TiendaOnlineClient({ testimonials }: TiendaOnlineClientP
 
       {/* Portfolio Section */}
       <LatestWorks 
-        projects={allProjects.filter(p => p.category === "tienda-online")} 
+        projects={projects}
         title="Tiendas Online Destacadas" 
         subtitle="E-COMMERCE" 
         viewAllLink="/trabajos?category=tienda-online"

@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import AutomatizacionClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Automatización de Procesos Empresariales",
-  description: "Servicios de automatización de procesos empresariales para empresas de todo el mundo. Workflows automatizados, integración de sistemas, bots y asistentes con Make, Zapier y desarrollo a medida.",
+  description: "Automatización de procesos con Make, Zapier o desarrollo a medida: conectamos tus sistemas y sacamos del medio las tareas que se repiten.",
   keywords: [
     // Keywords principales
     "automatización procesos",
@@ -137,8 +138,8 @@ const breadcrumbSchema = {
 }
 
 export default async function AutomatizacionPage() {
-  const { projects: allProjects, testimonials } = await readStorage()
-  const projects = allProjects.filter(p => p.category === 'automatizacion').slice(0, 4)
+  const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["automatizacion", "agentes-ia"], "es")
 
   return (
     <>

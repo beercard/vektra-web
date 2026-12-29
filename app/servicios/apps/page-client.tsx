@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button"
 import { Check, ChevronLeft, ChevronRight, Plus, Minus, Star, Smartphone, Monitor, Cpu, Zap, Shield, Cloud, Wrench, Palette, TrendingUp, ArrowRight } from "lucide-react"
 
 import { LatestWorks } from "@/components/sections/latest-works"
-import { allProjects } from "@/app/trabajos/data"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
 
 const servicesIncluded = [
   {
@@ -139,10 +139,11 @@ const complementServices = [
 ]
 
 interface AppsPageClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
-export default function AppsPageClient({ testimonials }: AppsPageClientProps) {
+export default function AppsPageClient({ projects, testimonials }: AppsPageClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [animatedStats, setAnimatedStats] = useState(stats.map(() => 0))
   const statsRef = useRef<HTMLDivElement>(null)
@@ -412,7 +413,7 @@ export default function AppsPageClient({ testimonials }: AppsPageClientProps) {
 
       {/* Portfolio Section */}
       <LatestWorks 
-        projects={allProjects.filter(p => p.category === "apps")} 
+        projects={projects}
         title="Apps desarrolladas para todo el mundo"
         subtitle="DESARROLLO DE APLICACIONES MÓVILES" 
         viewAllLink="/trabajos?category=apps"

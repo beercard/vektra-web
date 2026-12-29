@@ -25,9 +25,11 @@ const isPublished = (post: { publishedAt?: string; date: string }) => {
   return target <= today
 }
 
-export default function BlogPageEnClient({ posts }: { posts: BlogPost[] }) {
-  const [searchQuery, setSearchQuery] = useState("")
-  const [activeCategory, setActiveCategory] = useState("All")
+type Props = { posts: BlogPost[]; busqueda?: string; categoria?: string }
+
+export default function BlogPageEnClient({ posts, busqueda = "", categoria = "All" }: Props) {
+  const [searchQuery, setSearchQuery] = useState(busqueda)
+  const [activeCategory, setActiveCategory] = useState(categoria)
   const [currentPage, setCurrentPage] = useState(1)
   const publishedPosts = useMemo(() => posts.filter((post) => isPublished(post)), [posts])
   const categories = useMemo(() => {
@@ -100,7 +102,8 @@ export default function BlogPageEnClient({ posts }: { posts: BlogPost[] }) {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
               <Input
                 type="text"
-                placeholder="Type to start searching..."
+                placeholder="Type what you are looking for…"
+                aria-label="Search articles"
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
                 className="pl-12 pr-4 py-6 text-base border-gray-200 rounded-lg focus:border-[#00DEC7] focus:ring-[#00DEC7]"

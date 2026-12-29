@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/button"
 import { Check, ChevronLeft, ChevronRight, Plus, Minus, Star, Smartphone, Monitor, Cpu, Zap, Shield, Cloud, Wrench, Palette, TrendingUp, ArrowRight } from "lucide-react"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Testimonial } from "@/app/testimonials/data"
+import { type Project } from "@/app/trabajos/data"
+import { LatestWorks } from "@/components/sections/latest-works"
 
 interface AppsPageClientProps {
+  projects: Project[]
   testimonials: Testimonial[]
 }
 
@@ -113,16 +116,6 @@ const processSteps = [
   },
 ]
 
-const portfolioProjects = [
-  { title: "Delivery App", category: "E-commerce", image: "/placeholder.svg?height=300&width=400&text=Delivery+App" },
-  { title: "Medical Appointments App", category: "Health", image: "/placeholder.svg?height=300&width=400&text=Medical+App" },
-  { title: "Fitness App", category: "Sports", image: "/placeholder.svg?height=300&width=400&text=Fitness+App" },
-  { title: "Business Management App", category: "Enterprise", image: "/placeholder.svg?height=300&width=400&text=Management+App" },
-  { title: "E-learning App", category: "Education", image: "/placeholder.svg?height=300&width=400&text=Elearning+App" },
-  { title: "Booking App", category: "Tourism", image: "/placeholder.svg?height=300&width=400&text=Booking+App" },
-  { title: "Finance App", category: "Fintech", image: "/placeholder.svg?height=300&width=400&text=Fintech+App" },
-  { title: "Logistics App", category: "Transport", image: "/placeholder.svg?height=300&width=400&text=Logistics+App" },
-]
 
 const stats = [
   { value: 30, prefix: "+", suffix: "", label: "Apps developed" },
@@ -168,7 +161,7 @@ const complementServices = [
   },
 ]
 
-export default function AppsPageClient({ testimonials }: AppsPageClientProps) {
+export default function AppsPageClient({ projects, testimonials }: AppsPageClientProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [animatedStats, setAnimatedStats] = useState(stats.map(() => 0))
   const statsRef = useRef<HTMLDivElement>(null)
@@ -428,38 +421,13 @@ export default function AppsPageClient({ testimonials }: AppsPageClientProps) {
         </div>
       </section>
 
-      {/* Portfolio Section */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="mx-auto max-w-7xl px-4 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-black">Apps developed worldwide</h2>
-            <p className="mt-4 text-gray-600 uppercase tracking-widest text-sm">MOBILE APPLICATION DEVELOPMENT</p>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {portfolioProjects.map((project, index) => (
-              <div key={index} className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-100">
-                <Image
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <span className="text-[#00DEC7] text-sm font-medium">{project.category}</span>
-                  <h3 className="text-white font-bold text-lg">{project.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Button asChild size="lg" className="bg-black text-white hover:bg-black/90 rounded-full px-8">
-              <Link href="/en/portfolio">View all projects</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <LatestWorks
+        projects={projects}
+        title="Apps developed worldwide"
+        subtitle="Mobile application development"
+        viewAllText="View all projects"
+        viewAllLink="/en/portfolio?category=apps"
+      />
 
       {/* Trajectory Section */}
       <section ref={statsRef} className="py-20 lg:py-28 bg-black">

@@ -10,6 +10,7 @@ import { Trayectoria } from "@/components/sections/trayectoria"
 import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { dictionaries } from '@/lib/dictionaries'
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
@@ -81,7 +82,8 @@ const breadcrumbSchema = {
 
 export default async function Home() {
   const dict = dictionaries.es
-  const { projects, testimonials: allTestimonials } = await readStorage()
+  const { testimonials: allTestimonials } = await readStorage()
+  const projects = await trabajosDe("todas", "es")
   // Filter only Spanish testimonials and take the first 6 most relevant ones
   const testimonials = allTestimonials
     .filter((t) => t.language === "es")

@@ -1,14 +1,14 @@
 import type { Metadata } from "next"
 import AutomationClient from "./page-client"
 import { readStorage } from "@/lib/storage"
-import { allProjects as englishProjects } from "@/app/en/portfolio/data"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Business Process Automation Worldwide",
-  description: "Business process automation services. Automated workflows, system integration, bots and assistants with Make, Zapier and custom development for companies worldwide.",
+  description: "Business process automation with Make, Zapier or custom development: we connect your systems and remove the tasks you repeat every day.",
   keywords: [
     // Main keywords
     "process automation services",
@@ -134,7 +134,7 @@ const faqSchema = {
 
 export default async function AutomationPage() {
   const { testimonials } = await readStorage()
-  const projects = englishProjects.filter(p => p.category === 'automatizacion' || p.category === 'agentes-ia').slice(0, 4)
+  const projects = await trabajosDe(["automatizacion", "agentes-ia"], "en")
 
   return (
     <>

@@ -4,9 +4,9 @@ import { faqsAlquileres } from "./preguntas"
 import { direccionesDe } from "@/lib/rutas"
 
 export const metadata: Metadata = {
-  title: "Vektra Alquileres | Sistema para alquileres temporarios en Argentina y Paraguay",
+  title: "Sistema para alquileres temporarios (próximamente)",
   description:
-    "Estamos preparando Vektra Alquileres: calendario unificado con sincronización iCal con Airbnb, Booking y otras plataformas y con Google Calendar, reservas directas, limpiezas, mensajes a huéspedes, liquidación a propietarios, cobros y facturación ARCA con Vektra ERP. Sumate a la lista de espera.",
+    "Calendario unificado con Airbnb y Booking, reservas directas, limpiezas, liquidación a propietarios y facturación. En preparación: sumate a la lista.",
   keywords: [
     // Keywords principales
     "sistema para alquileres temporarios",

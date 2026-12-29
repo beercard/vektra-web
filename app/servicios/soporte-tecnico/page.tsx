@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import SoporteTecnicoClient from "./page-client"
 import { readStorage } from "@/lib/storage"
+import { trabajosDe } from "@/lib/trabajos"
 import { direccionesDe } from "@/lib/rutas"
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: "Soporte Técnico Web Profesional",
-  description: "Servicio de soporte técnico web profesional. Resolución de errores, asistencia remota, respuesta rápida garantizada y equipo de expertos disponible para tu sitio web.",
+  description: "Soporte técnico para tu sitio web: resolvemos errores, caídas, formularios y correos que no llegan, con asistencia remota.",
   keywords: [
     // Keywords principales
     "soporte técnico web",
@@ -155,8 +156,8 @@ const breadcrumbSchema = {
 }
 
 export default async function SoporteTecnicoPage() {
-  const { projects: allProjects, testimonials } = await readStorage()
-  const projects = allProjects.filter(p => p.category === 'soporte-tecnico' || p.category === 'diseno-web').slice(0, 4)
+  const { testimonials } = await readStorage()
+  const projects = await trabajosDe(["soporte-tecnico", "diseno-web"], "es")
 
   return (
     <>
