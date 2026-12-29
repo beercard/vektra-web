@@ -14,31 +14,13 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  // Cada foto subida desde el panel se pide del ancho que hace falta (`lib/cargador-de-fotos.ts`): sin esto, una tarjeta de 300 px bajaba el
+  // original de varios MB.
   images: {
-    unoptimized: true,
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "www.gstatic.com",
-      },
-      {
-        protocol: "https",
-        hostname: "commons.wikimedia.org",
-      },
-      {
-        protocol: "https",
-        hostname: "randomuser.me",
-      },
-      {
-        protocol: "https",
-        hostname: "cdn.simpleicons.org",
-      },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
-    ],
+    loader: "custom",
+    loaderFile: "./lib/cargador-de-fotos.ts",
+    deviceSizes: [480, 768, 1080, 1440, 1920],
+    imageSizes: [96, 240],
   },
   // Trabajos a los que se les cambió la dirección desde el panel.
   async redirects() {

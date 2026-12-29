@@ -7,7 +7,7 @@ import { ContactFormSection } from "@/components/sections/contact-form-section"
 import { GalleryLightbox } from "@/components/sections/gallery-lightbox"
 import { ViewTracker } from "@/components/analytics/view-tracker"
 import { ImagenTrabajo } from "@/components/trabajos/imagen-trabajo"
-import { tieneFoto } from "@/lib/fotos"
+import { fotoParaCompartir, tieneFoto } from "@/lib/fotos"
 import { direccionesDe, url } from "@/lib/rutas"
 import { buscarTrabajo, resumen } from "@/lib/trabajos"
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       type: "article",
       url: url(ruta),
-      images: [image.startsWith("http") ? image : "/og.png"],
+      images: [fotoParaCompartir(image)],
     },
   }
 }

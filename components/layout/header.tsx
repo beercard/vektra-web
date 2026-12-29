@@ -86,7 +86,7 @@ export function Header({ dict, lang }: HeaderProps) {
         {/* Logo */}
         <Link href={currentLang === "en" ? "/en" : "/"} className="flex items-center gap-3">
           <Image
-            src="/logo/logo vektra digital.png"
+            src="/logo/vektra.webp"
             alt="Vektra Digital"
             width={40}
             height={40}

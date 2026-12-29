@@ -5,9 +5,9 @@ import { useEffect, useMemo, useState, type FormEvent } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/i18n"
-import { blogPosts, blogPostsEn } from "../blog/data"
-import { allProjects } from "../trabajos/data"
-import { initialTestimonials, Testimonial } from "../testimonials/data"
+import { FormularioProyecto, type Proyecto as Project } from "@/components/admin/formulario-proyecto"
+import { subirFotos } from "@/lib/subir-fotos"
+import type { Testimonial } from "../testimonials/data"
 
 type BlogContentSection = {
   heading: string
@@ -45,26 +45,6 @@ type BlogPost = {
     errorsImage?: string
     conclusion?: string
     conclusionImage?: string
-  }
-}
-
-type Project = {
-  id: number
-  title: string
-  category: string
-  categoryLabel: string
-  date: string
-  description: string
-  image: string
-  slug: string
-  gallery?: string[]
-  client?: string
-  views?: number
-  searchVolume?: number
-  autoSearchVolume?: boolean
-  website?: {
-    label: string
-    url: string
   }
 }
 
@@ -178,21 +158,20 @@ export default function AdminPage() {
   const [activeSection, setActiveSection] = useState<SectionKey>("overview")
   const { language } = useLanguage()
   const blogLanguage = language as "es" | "en"
-  const [blogItems, setBlogItems] = useState<BlogPost[]>(blogPosts)
-  const [blogItemsEn, setBlogItemsEn] = useState<BlogPost[]>(blogPostsEn)
-  const [projectItems, setProjectItems] = useState<Project[]>(allProjects)
+  // Hasta que llega lo guardado no se edita nada: guardar encima de una lista vacía borraría lo publicado.
+  const [contenido, setContenido] = useState<"cargando" | "listo" | "fallo">("cargando")
+  const [intento, setIntento] = useState(0)
+  const [blogItems, setBlogItems] = useState<BlogPost[]>([])
+  const [blogItemsEn, setBlogItemsEn] = useState<BlogPost[]>([])
+  const [projectItems, setProjectItems] = useState<Project[]>([])
   const [editingBlogId, setEditingBlogId] = useState<number | null>(null)
   const [editingProjectId, setEditingProjectId] = useState<number | null>(null)
-  const [blogCategoryItems, setBlogCategoryItems] = useState<string[]>(
-    Array.from(new Set(blogPosts.map((item) => item.category)))
-  )
-  const [projectCategoryItems, setProjectCategoryItems] = useState<string[]>(
-    Array.from(new Set(allProjects.map((item) => item.categoryLabel)))
-  )
+  const [blogCategoryItems, setBlogCategoryItems] = useState<string[]>([])
+  const [projectCategoryItems, setProjectCategoryItems] = useState<string[]>([])
   const [blogCategoryDraft, setBlogCategoryDraft] = useState("")
   const [projectCategoryDraft, setProjectCategoryDraft] = useState("")
   
-  const [testimonialItems, setTestimonialItems] = useState<Testimonial[]>(initialTestimonials)
+  const [testimonialItems, setTestimonialItems] = useState<Testimonial[]>([])
   const [editingTestimonialId, setEditingTestimonialId] = useState<string | null>(null)
   const [testimonialForm, setTestimonialForm] = useState<Omit<Testimonial, "id">>({
     name: "",
@@ -231,22 +210,6 @@ export default function AdminPage() {
     conclusionImage: "",
     galleryFiles: [] as string[],
     targetLanguage: "es" as "es" | "en",
-  })
-
-  const [projectForm, setProjectForm] = useState({
-    title: "",
-    category: "",
-    categoryLabel: "",
-    date: "",
-    description: "",
-    image: "",
-    client: "",
-    searchVolume: "",
-    autoSearchVolume: false,
-    websiteLabel: "",
-    websiteUrl: "",
-    galleryUrls: "",
-    galleryFiles: [] as string[],
   })
 
   const blogCategories = useMemo(
@@ -303,14 +266,17 @@ export default function AdminPage() {
     [blogItems.length, blogCategories.length, projectItems.length, projectCategories.length, testimonialItems.length]
   )
 
-  const persistContent = async (payload: {
-    blogPosts: BlogPost[]
-    blogPostsEn: BlogPost[]
-    projects: Project[]
-    blogCategories: string[]
-    projectCategories: string[]
-    testimonials: Testimonial[]
-  }) => {
+  /** Guarda lo que se le pasa (lo que falta queda como está) y dice si salió bien. */
+  const persistContent = async (
+    payload: Partial<{
+      blogPosts: BlogPost[]
+      blogPostsEn: BlogPost[]
+      projects: Project[]
+      blogCategories: string[]
+      projectCategories: string[]
+      testimonials: Testimonial[]
+    }>,
+  ) => {
     try {
       const response = await fetch("/api/admin/content", {
         method: "POST",
@@ -320,58 +286,36 @@ export default function AdminPage() {
       if (response.status === 401) {
         setAuthError("Tu sesión venció y el último cambio no se guardó. Ingresá de nuevo.")
         setIsAuthenticated(false)
-        return
+        return false
       }
       if (!response.ok) throw new Error()
+      return true
     } catch {
       setUploadFeedback({ type: "error", message: "No se pudo guardar el último cambio. Revisá la conexión y probá de nuevo." })
+      return false
     }
   }
 
   useEffect(() => {
-    const loadContent = async () => {
+    const cargar = async () => {
       try {
         const response = await fetch("/api/admin/content")
-        if (!response.ok) return
+        if (!response.ok) throw new Error()
         const data = await response.json()
-        if (data?.blogPosts?.length || data?.projects?.length) {
-          setBlogItems(Array.isArray(data.blogPosts) ? data.blogPosts : blogPosts)
-          setBlogItemsEn(Array.isArray(data.blogPostsEn) ? data.blogPostsEn : blogPostsEn)
-          setProjectItems(Array.isArray(data.projects) ? data.projects : allProjects)
-          setTestimonialItems(Array.isArray(data.testimonials) ? data.testimonials : initialTestimonials)
-          setBlogCategoryItems(
-            Array.isArray(data.blogCategories) && data.blogCategories.length
-              ? data.blogCategories
-              : Array.from(new Set(blogPosts.map((item) => item.category)))
-          )
-          setProjectCategoryItems(
-            Array.isArray(data.projectCategories) && data.projectCategories.length
-              ? data.projectCategories
-              : Array.from(new Set(allProjects.map((item) => item.categoryLabel)))
-          )
-          return
-        }
-        const seed = {
-          blogPosts,
-          blogPostsEn,
-          projects: allProjects,
-          blogCategories: Array.from(new Set(blogPosts.map((item) => item.category))),
-          projectCategories: Array.from(new Set(allProjects.map((item) => item.categoryLabel))),
-          testimonials: initialTestimonials,
-        }
-        setBlogItems(seed.blogPosts)
-        setBlogItemsEn(seed.blogPostsEn)
-        setProjectItems(seed.projects)
-        setBlogCategoryItems(seed.blogCategories)
-        setProjectCategoryItems(seed.projectCategories)
-        setTestimonialItems(seed.testimonials)
+        setBlogItems(data.blogPosts)
+        setBlogItemsEn(data.blogPostsEn ?? [])
+        setProjectItems(data.projects)
+        setTestimonialItems(data.testimonials ?? [])
+        setBlogCategoryItems(data.blogCategories ?? [])
+        setProjectCategoryItems(data.projectCategories ?? [])
+        setContenido("listo")
       } catch {
-        return
+        setContenido("fallo")
       }
     }
 
-    loadContent()
-  }, [])
+    cargar()
+  }, [intento])
 
   useEffect(() => {
     const checkSession = async () => {
@@ -388,47 +332,25 @@ export default function AdminPage() {
 
   const uploadImages = async (files: File[]) => {
     if (!files.length) return []
-    setUploadFeedback(null)
-    const collected: string[] = []
-    const allErrors: string[] = []
-    for (const file of files) {
-      const formData = new FormData()
-      formData.append("files", file)
-      try {
-        const response = await fetch("/api/admin/uploads", {
-          method: "POST",
-          body: formData,
-        })
-        const data = (await response.json()) as { urls?: string[]; errors?: string[]; error?: string }
-        if (!response.ok) {
-          allErrors.push(data?.error ?? `Error al subir "${file.name}"`)
-          continue
-        }
-        if (Array.isArray(data?.errors)) {
-          allErrors.push(...data.errors)
-        }
-        if (Array.isArray(data?.urls)) {
-          collected.push(...data.urls)
-        }
-      } catch {
-        allErrors.push(`Error de red al subir "${file.name}"`)
-      }
-    }
-    if (allErrors.length) {
-      setUploadFeedback({ type: "error", message: allErrors.join(". ") })
-    } else if (collected.length) {
-      setUploadFeedback({ type: "success", message: `${collected.length} imagen(es) subida(s) correctamente` })
+    const cuantas = (n: number) => (n === 1 ? "una foto" : `${n} fotos`)
+    setUploadFeedback({ type: "success", message: `Subiendo ${cuantas(files.length)}…` })
+    const urls: string[] = []
+    const errores: string[] = []
+    await subirFotos(
+      files.map((archivo, i) => ({ id: String(i), archivo })),
+      (id, { url, error }) => {
+        if (url) urls[Number(id)] = url
+        if (error) errores.push(`«${files[Number(id)].name}»: ${error}`)
+      },
+    )
+    // En el orden en que se eligieron, sin los lugares de las que fallaron.
+    const subidas = urls.filter(Boolean)
+    if (errores.length) setUploadFeedback({ type: "error", message: errores.join(" ") })
+    else {
+      setUploadFeedback({ type: "success", message: subidas.length === 1 ? "Subió una foto." : `Subieron ${subidas.length} fotos.` })
       setTimeout(() => setUploadFeedback(null), 4000)
     }
-    return collected
-  }
-
-  const handleGalleryUpload = async (files: FileList | null) => {
-    if (!files || files.length === 0) return
-    const fileList = Array.from(files)
-    const nextUrls = await uploadImages(fileList)
-    if (nextUrls.length === 0) return
-    setProjectForm((prev) => ({ ...prev, galleryFiles: [...prev.galleryFiles, ...nextUrls] }))
+    return subidas
   }
 
   const handleBlogGalleryUpload = async (files: FileList | null) => {
@@ -444,13 +366,6 @@ export default function AdminPage() {
     const nextUrls = await uploadImages([files[0]])
     if (!nextUrls[0]) return
     setBlogForm((prev) => ({ ...prev, image: nextUrls[0] }))
-  }
-
-  const handleProjectImageUpload = async (files: FileList | null) => {
-    if (!files || files.length === 0) return
-    const nextUrls = await uploadImages([files[0]])
-    if (!nextUrls[0]) return
-    setProjectForm((prev) => ({ ...prev, image: nextUrls[0] }))
   }
 
   const handleSectionImageUpload = async (files: FileList | null, section: string) => {
@@ -676,77 +591,38 @@ export default function AdminPage() {
     setActiveSection("blog-list")
   }
 
-  const handleProjectSubmit = () => {
-    if (!projectForm.title || !projectForm.category || !projectForm.date || !projectForm.description) {
-      return
+  /** Cada categoría con su clave: la que ya usan los proyectos publicados con ese nombre o, si es nueva, la que sale del nombre. */
+  const categoriasDeProyecto = useMemo(() => {
+    const clavePorNombre = new Map(projectItems.map((p) => [p.categoryLabel, p.category]))
+    const nombrePorClave = new Map<string, string>()
+    for (const nombre of [...projectCategoryItems, ...clavePorNombre.keys()]) {
+      const clave = clavePorNombre.get(nombre) ?? slugify(nombre)
+      if (!nombrePorClave.has(clave)) nombrePorClave.set(clave, nombre)
     }
+    return Array.from(nombrePorClave, ([id, nombre]) => ({ id, nombre }))
+  }, [projectItems, projectCategoryItems])
 
-    const galleryFromUrls = projectForm.galleryUrls
-      ? projectForm.galleryUrls.split("\n").map((item) => item.trim()).filter(Boolean)
-      : []
-    const combinedGallery = [...projectForm.galleryFiles, ...galleryFromUrls]
-    const galleryItems =
-      combinedGallery.length > 0
-        ? combinedGallery
-        : projectForm.image
-        ? [projectForm.image]
-        : ["/placeholder.jpg"]
+  const proyectoEditado = projectItems.find((p) => p.id === editingProjectId) ?? null
 
-    const payload: Project = {
-      id: editingProjectId ?? Math.max(0, ...projectItems.map((item) => item.id)) + 1,
-      title: projectForm.title,
-      category: projectForm.category,
-      categoryLabel: projectForm.categoryLabel || formatCategoryLabel(projectForm.category),
-      date: projectForm.date,
-      description: projectForm.description,
-      image: projectForm.image || "/placeholder.jpg",
-      slug: projectItems.find((item) => item.id === editingProjectId)?.slug ?? slugify(projectForm.title),
-      gallery: galleryItems,
-      client: projectForm.client || undefined,
-      searchVolume: projectForm.searchVolume ? Number(projectForm.searchVolume) : undefined,
-      autoSearchVolume: projectForm.autoSearchVolume,
-      website: projectForm.websiteUrl
-        ? {
-            label: projectForm.websiteLabel || projectForm.websiteUrl,
-            url: projectForm.websiteUrl,
-          }
-        : undefined,
+  /** Devuelve qué falló, o null si quedó publicado. */
+  const guardarProyecto = async (datos: Omit<Project, "id" | "slug">) => {
+    const direccion = slugify(datos.title)
+    const libre = (n = 1): string => {
+      const una = n === 1 ? direccion : `${direccion}-${n}`
+      return projectItems.some((p) => p.slug === una) ? libre(n + 1) : una
     }
-
-    const nextItems = editingProjectId
-      ? projectItems.map((item) => (item.id === editingProjectId ? payload : item))
-      : [payload, ...projectItems]
-
-    setProjectItems(nextItems)
-    const nextCategories = projectCategoryItems.includes(payload.categoryLabel)
-      ? projectCategoryItems
-      : [...projectCategoryItems, payload.categoryLabel]
-    setProjectCategoryItems(nextCategories)
-    persistContent({
-      blogPosts: blogItems,
-      blogPostsEn: blogItemsEn,
-      projects: nextItems,
-      blogCategories: blogCategoryItems,
-      projectCategories: nextCategories,
-      testimonials: testimonialItems,
-    })
+    const proyecto: Project = proyectoEditado
+      ? { ...proyectoEditado, ...datos }
+      : { ...datos, id: Math.max(0, ...projectItems.map((p) => p.id)) + 1, slug: libre() }
+    const projects = proyectoEditado ? projectItems.map((p) => (p.id === proyecto.id ? proyecto : p)) : [proyecto, ...projectItems]
+    const projectCategories = Array.from(new Set([...projectCategoryItems, proyecto.categoryLabel]))
+    if (!(await persistContent({ projects, projectCategories }))) return "No se guardó, pero no perdiste nada: probá de nuevo."
+    setProjectItems(projects)
+    setProjectCategoryItems(projectCategories)
     setEditingProjectId(null)
-    setProjectForm({
-      title: "",
-      category: "",
-      categoryLabel: "",
-      date: "",
-      description: "",
-      image: "",
-      client: "",
-      searchVolume: "",
-      autoSearchVolume: false,
-      websiteLabel: "",
-      websiteUrl: "",
-      galleryUrls: "",
-      galleryFiles: [],
-    })
+    setUploadFeedback({ type: "success", message: proyectoEditado ? "Cambios guardados." : `«${proyecto.title}» ya está publicado.` })
     setActiveSection("projects-list")
+    return null
   }
 
   const handleEditBlog = (item: BlogPost, lang: "es" | "en") => {
@@ -783,21 +659,6 @@ export default function AdminPage() {
 
   const handleEditProject = (item: Project) => {
     setEditingProjectId(item.id)
-    setProjectForm({
-      title: item.title,
-      category: item.category,
-      categoryLabel: item.categoryLabel,
-      date: item.date,
-      description: item.description,
-      image: item.image,
-      client: item.client ?? "",
-      searchVolume: item.searchVolume?.toString() ?? "",
-      autoSearchVolume: item.autoSearchVolume ?? false,
-      websiteLabel: item.website?.label ?? "",
-      websiteUrl: item.website?.url ?? "",
-      galleryUrls: item.gallery?.join("\n") ?? "",
-      galleryFiles: [],
-    })
     setActiveSection("projects-new")
   }
 
@@ -966,7 +827,27 @@ export default function AdminPage() {
                 <button type="button" onClick={() => setUploadFeedback(null)} className="ml-4 hover:opacity-70">✕</button>
               </div>
             )}
-            {activeSection === "overview" && (
+            {contenido !== "listo" && (
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-10 text-center text-white/70">
+                {contenido === "cargando" ? (
+                  <p role="status">Cargando lo publicado…</p>
+                ) : (
+                  <div className="space-y-4">
+                    <p role="alert">No se pudo leer lo publicado. Revisá la conexión y probá de nuevo.</p>
+                    <Button
+                      onClick={() => {
+                        setContenido("cargando")
+                        setIntento((n) => n + 1)
+                      }}
+                      className="bg-[#00DEC7] text-black hover:bg-[#00DEC7]/90"
+                    >
+                      Reintentar
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
+            {contenido === "listo" && activeSection === "overview" && (
               <>
                 <div className="flex flex-col gap-3">
                   <h2 className="text-3xl font-semibold">Resumen general</h2>
@@ -986,7 +867,7 @@ export default function AdminPage() {
               </>
             )}
 
-            {activeSection === "blog-list" && (
+            {contenido === "listo" && activeSection === "blog-list" && (
               <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-6">
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-4">
                   <div className="flex items-center justify-between">
@@ -1088,7 +969,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            {activeSection === "blog-new" && (
+            {contenido === "listo" && activeSection === "blog-new" && (
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
                 <div>
                   <h3 className="text-2xl font-semibold">Nueva entrada</h3>
@@ -1362,7 +1243,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            {activeSection === "blog-categories" && (
+            {contenido === "listo" && activeSection === "blog-categories" && (
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
                 <div>
                   <h3 className="text-2xl font-semibold">Categorías del blog</h3>
@@ -1426,7 +1307,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            {activeSection === "projects-list" && (
+            {contenido === "listo" && activeSection === "projects-list" && (
               <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-6">
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-4">
                   <div>
@@ -1472,7 +1353,10 @@ export default function AdminPage() {
                       <p className="text-lg font-semibold text-white">{projectCategoryItems.length}</p>
                     </div>
                     <Button
-                      onClick={() => setActiveSection("projects-new")}
+                      onClick={() => {
+                        setEditingProjectId(null)
+                        setActiveSection("projects-new")
+                      }}
                       className="w-full bg-[#00DEC7] text-black hover:bg-[#00DEC7]/90"
                     >
                       Nuevo proyecto
@@ -1489,159 +1373,30 @@ export default function AdminPage() {
               </div>
             )}
 
-            {activeSection === "projects-new" && (
+            {contenido === "listo" && activeSection === "projects-new" && (
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
                 <div>
-                  <h3 className="text-2xl font-semibold">Nuevo proyecto</h3>
-                  <p className="text-white/60 text-sm">Completá la información del trabajo para publicar.</p>
+                  <h3 className="text-2xl font-semibold">{proyectoEditado ? "Editar proyecto" : "Nuevo proyecto"}</h3>
+                  <p className="text-white/60 text-sm">Las fotos suben solas mientras completás el resto.</p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Input
-                    placeholder="Título"
-                    value={projectForm.title}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, title: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <Input
-                    placeholder="Fecha (dd.mm.aaaa)"
-                    value={projectForm.date}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, date: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <select
-                    value={projectForm.categoryLabel}
-                    onChange={(event) => {
-                      const nextLabel = event.target.value
-                      setProjectForm((prev) => ({
-                        ...prev,
-                        categoryLabel: nextLabel,
-                        category: slugify(nextLabel),
-                      }))
-                    }}
-                    className="h-12 rounded-md border border-white/10 bg-slate-950 px-3 text-sm text-white"
-                  >
-                    <option value="">Seleccionar categoría</option>
-                    {projectCategoryItems.map((category) => (
-                      <option key={category} value={category}>
-                        {category}
-                      </option>
-                    ))}
-                  </select>
-                  <Input
-                    placeholder="Categoría (id)"
-                    value={projectForm.category}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, category: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <Input
-                    placeholder="URL de imagen"
-                    value={projectForm.image}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, image: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(event) => handleProjectImageUpload(event.target.files)}
-                    className="md:col-span-2 text-sm text-white/70 file:mr-4 file:rounded-md file:border-0 file:bg-[#00DEC7] file:px-4 file:py-2 file:text-sm file:font-medium file:text-black hover:file:bg-[#00DEC7]/90"
-                  />
-                  <Input
-                    placeholder="Cliente"
-                    value={projectForm.client}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, client: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2 mb-1">
-                      <input
-                        type="checkbox"
-                        id="autoSearchVolume"
-                        checked={projectForm.autoSearchVolume}
-                        onChange={(e) => setProjectForm((prev) => ({ ...prev, autoSearchVolume: e.target.checked }))}
-                        className="h-4 w-4 rounded border-white/10 bg-slate-950 text-[#00DEC7] focus:ring-[#00DEC7]"
-                      />
-                      <label htmlFor="autoSearchVolume" className="text-xs text-white/70 select-none">
-                        Volumen automático (según visitas)
-                      </label>
-                    </div>
-                    <Input
-                      placeholder="Volumen de búsqueda (0-100)"
-                      type="number"
-                      value={projectForm.searchVolume}
-                      onChange={(event) => setProjectForm((prev) => ({ ...prev, searchVolume: event.target.value }))}
-                      disabled={projectForm.autoSearchVolume}
-                      className={`bg-slate-950 border-white/10 text-white placeholder:text-white/40 ${
-                        projectForm.autoSearchVolume ? "opacity-50 cursor-not-allowed" : ""
-                      }`}
-                    />
-                  </div>
-                  <Input
-                    placeholder="Sitio web (label)"
-                    value={projectForm.websiteLabel}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, websiteLabel: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <Input
-                    placeholder="Sitio web (url)"
-                    value={projectForm.websiteUrl}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, websiteUrl: event.target.value }))}
-                    className="bg-slate-950 border-white/10 text-white placeholder:text-white/40"
-                  />
-                  <textarea
-                    placeholder="Galería (URLs separadas por línea)"
-                    value={projectForm.galleryUrls}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, galleryUrls: event.target.value }))}
-                    className="min-h-[120px] rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white placeholder:text-white/40 md:col-span-2"
-                  />
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    onChange={(event) => handleGalleryUpload(event.target.files)}
-                    className="md:col-span-2 text-sm text-white/70 file:mr-4 file:rounded-md file:border-0 file:bg-[#00DEC7] file:px-4 file:py-2 file:text-sm file:font-medium file:text-black hover:file:bg-[#00DEC7]/90"
-                  />
-                  <textarea
-                    value={projectForm.description}
-                    onChange={(event) => setProjectForm((prev) => ({ ...prev, description: event.target.value }))}
-                    placeholder="Descripción"
-                    className="min-h-[120px] rounded-md border border-white/10 bg-slate-950 px-3 py-2 text-sm text-white placeholder:text-white/40 md:col-span-2"
-                  />
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button onClick={handleProjectSubmit} className="bg-[#00DEC7] text-black hover:bg-[#00DEC7]/90">
-                    {editingProjectId ? "Actualizar proyecto" : "Crear proyecto"}
-                  </Button>
-                  {editingProjectId && (
-                    <Button
-                      variant="outline"
-                      className="border-white/20 bg-white/5 text-white hover:bg-white/10"
-                      onClick={() => {
-                        setEditingProjectId(null)
-                        setProjectForm({
-                          title: "",
-                          category: "",
-                          categoryLabel: "",
-                          date: "",
-                          description: "",
-                          image: "",
-                          client: "",
-                          searchVolume: "",
-                          autoSearchVolume: false,
-                          websiteLabel: "",
-                          websiteUrl: "",
-                          galleryUrls: "",
-                          galleryFiles: [],
-                        })
-                      }}
-                    >
-                      Cancelar
-                    </Button>
-                  )}
-                </div>
+                <FormularioProyecto
+                  key={editingProjectId ?? "nuevo"}
+                  proyecto={proyectoEditado}
+                  categorias={categoriasDeProyecto}
+                  alGuardar={guardarProyecto}
+                  alCancelar={
+                    proyectoEditado
+                      ? () => {
+                          setEditingProjectId(null)
+                          setActiveSection("projects-list")
+                        }
+                      : undefined
+                  }
+                />
               </div>
             )}
 
-            {activeSection === "projects-categories" && (
+            {contenido === "listo" && activeSection === "projects-categories" && (
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
                 <div>
                   <h3 className="text-2xl font-semibold">Categorías de trabajos</h3>
@@ -1705,7 +1460,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            {activeSection === "testimonials-list" && (
+            {contenido === "listo" && activeSection === "testimonials-list" && (
               <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-6">
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-4">
                   <div>
@@ -1768,7 +1523,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            {activeSection === "testimonials-new" && (
+            {contenido === "listo" && activeSection === "testimonials-new" && (
               <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
                 <div>
                   <h3 className="text-2xl font-semibold">Nuevo testimonio</h3>

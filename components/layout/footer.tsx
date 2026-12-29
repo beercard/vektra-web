@@ -147,7 +147,7 @@ export function Footer({ dict }: FooterProps) {
             <Link href={isEn ? "/en" : "/"} className="flex items-center gap-3" itemProp="url">
               {/* Logo Image */}
               <Image
-                src="/logo/logo vektra digital.png"
+                src="/logo/vektra.webp"
                 alt="Vektra Digital"
                 width={50}
                 height={50}

@@ -187,9 +187,10 @@ export default function RootLayout({
         />
         {isProd ? (
           <>
+            {/* Los dos programas de Google pesan 300 KB: se piden cuando la página ya cargó. Lo que pase antes queda anotado en `dataLayer`. */}
             <Script
               src="https://www.googletagmanager.com/gtag/js?id=G-MQRF347T8P"
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
             <Script id="ga-init" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || [];
@@ -197,7 +198,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-MQRF347T8P');`}
             </Script>
-            <Script id="gtm-init" strategy="afterInteractive">
+            <Script id="gtm-init" strategy="lazyOnload">
               {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

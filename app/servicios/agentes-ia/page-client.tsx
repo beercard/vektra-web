@@ -121,14 +121,12 @@ const testimonials = [
     company: "Patagonia Construcciones",
     text: "El chatbot de WhatsApp nos cambió el negocio. Antes perdíamos muchas consultas fuera de horario, ahora el bot responde al instante y hasta toma pedidos. Las ventas aumentaron un 40%.",
     rating: 5,
-    logo: "/logos-clients/logo constructora.png"
   },
   {
     name: "Spa Clinic FSC",
     company: "Spa Clinic FSC",
     text: "El bot de turnos es increíble. Los pacientes pueden agendar citas a cualquier hora y nosotros recibimos todo organizado. Ahorramos horas de trabajo administrativo cada semana.",
     rating: 5,
-    logo: "/logos-clients/logo vitality.png"
   },
   {
     name: "Uniplaza",
@@ -141,14 +139,14 @@ const testimonials = [
     company: "Aura Image",
     text: "Implementamos el bot en nuestra tienda y el soporte al cliente mejoró muchísimo. Responde sobre talles, envíos, cambios... todo automático. Nuestros clientes están muy contentos.",
     rating: 5,
-    logo: "/logos-clients/logo auraimage.png"
+    logo: "/logos-clients/logo auraimage.webp"
   },
   {
     name: "Agua Viva",
     company: "Agua Viva",
     text: "El asistente virtual nos ayuda a filtrar consultas y derivar cada caso al abogado especialista. Ahorramos tiempo y los clientes reciben respuestas inmediatas.",
     rating: 5,
-    logo: "/logos-clients/agua viva logo.png"
+    logo: "/logos-clients/agua viva logo.webp"
   },
 ]
 
