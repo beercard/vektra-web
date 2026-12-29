@@ -36,16 +36,22 @@ export const metadata: Metadata = {
   alternates: direccionesDe("/precios"),
 }
 
-/** Solo el ERP lleva ofertas: CRM y Alquileres no tienen precio publicado y no se declaran como productos con oferta. */
+/**
+ * Solo el ERP lleva ofertas: CRM y Alquileres no tienen precio publicado y no se declaran como productos con oferta. Es un programa que se
+ * usa en línea y no un producto que se envía: como `Product`, Google le pedía foto, costos de envío y política de devolución y lo marcaba
+ * como error en Search Console.
+ */
 const productSchema = {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "SoftwareApplication",
+  "@id": "https://erp.vektra.digital/#software",
   "name": "Vektra ERP",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
   "description":
     "Sistema de gestión en la nube para pymes argentinas: facturación electrónica ARCA, ventas, stock, compras, tesorería, impuestos y contabilidad.",
   "url": URL_ERP,
-  "category": "Software de gestión (ERP)",
-  "brand": { "@type": "Brand", "name": "Vektra" },
+  "publisher": { "@type": "Organization", "name": "Vektra Digital", "url": "https://vektra.digital" },
   "offers": PLANES_ERP.map((plan) => ({
     "@type": "Offer",
     "name": `Plan ${plan.nombre}`,

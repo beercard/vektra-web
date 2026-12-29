@@ -28,13 +28,21 @@ const nextConfig = {
       "agua-viva-dashboard": "dashboard-administrativo-agua-viva",
       "rie-app-flutter": "app-de-turnos-odontologicos-rie-app",
     }
-    return Object.entries(cambios).flatMap(([antes, ahora]) =>
+    // El sitio contesta igual en www y sin www: para que Google cuente una sola dirección, la de www manda a la otra.
+    const sinWww = ["/aviso-legal", "/politica-de-cookies"].map((ruta) => ({
+      source: ruta,
+      has: [{ type: "host", value: "www.vektra.digital" }],
+      destination: `https://vektra.digital${ruta}`,
+      permanent: true,
+    }))
+    const trabajos = Object.entries(cambios).flatMap(([antes, ahora]) =>
       ["/trabajos", "/en/portfolio"].map((carpeta) => ({
         source: `${carpeta}/${antes}`,
         destination: `${carpeta}/${ahora}`,
         permanent: true,
       })),
     )
+    return [...sinWww, ...trabajos]
   },
   async headers() {
     return [

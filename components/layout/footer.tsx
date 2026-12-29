@@ -7,7 +7,7 @@ import { Mail } from "lucide-react"
 import { allProjects, type Project } from "@/app/trabajos/data"
 import { useLanguage } from "@/lib/i18n"
 import { type Dictionary } from "@/lib/dictionaries"
-import { URL_ERP } from "@/lib/productos-vektra"
+import { enElErp, URL_ERP } from "@/lib/productos-vektra"
 
 interface FooterProps {
   dict?: Dictionary
@@ -135,6 +135,13 @@ export function Footer({ dict }: FooterProps) {
     { name: "Vektra Alquileres", href: "/servicios/alquileres" },
     { name: isEn ? "Pricing" : "Precios", href: "/precios" },
     { name: isEn ? "Vektra ERP website" : "Sitio de Vektra ERP", href: URL_ERP },
+    ...(isEn
+      ? []
+      : [
+          { name: "Facturación electrónica", href: enElErp("/facturacion-electronica") },
+          { name: "Software de servicio técnico", href: enElErp("/soluciones/servicio-tecnico") },
+          { name: "Sistema para comercios", href: enElErp("/soluciones/comercio-minorista") },
+        ]),
   ]
 
   return (

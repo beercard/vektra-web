@@ -35,10 +35,18 @@ export interface ProductoVektraData {
     /** Muestra la leyenda y la marca de estado de cada punto. */
     conEstados?: boolean
     etiquetaHoy?: string
-    grupos: { icono: LucideIcon; titulo: string; items: { texto: string; estado?: EstadoFuncion }[] }[]
+    /** `enlace`: la página que cuenta ese grupo en detalle. */
+    grupos: {
+      icono: LucideIcon
+      titulo: string
+      items: { texto: string; estado?: EstadoFuncion }[]
+      enlace?: { texto: string; href: string }
+    }[]
   }
   pasos: { titulo: ReactNode; bajada: ReactNode; items: { step: string; title: string; subtitle: string; description: string }[] }
-  paraQuien: { titulo: string; bajada: string; items: { titulo: string; texto: string }[] }
+  paraQuien: { titulo: string; bajada: string; items: { titulo: string; texto: string; enlace?: { texto: string; href: string } }[] }
+  /** Páginas para quien todavía está comparando. */
+  lecturas?: { titulo: string; bajada: string; items: { titulo: string; texto: string; href: string }[] }
   precio: { titulo: string; texto: string; detalle?: string }
   faqs: { question: string; answer: string }[]
   faqSubtitulo: string
@@ -238,6 +246,15 @@ export function ProductoVektra({ data }: { data: ProductoVektraData }) {
                     </li>
                   ))}
                 </ul>
+                {grupo.enlace && (
+                  <Enlace
+                    href={grupo.enlace.href}
+                    className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#00756a] underline-offset-4 hover:underline"
+                  >
+                    {grupo.enlace.texto}
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Enlace>
+                )}
               </div>
             ))}
           </div>
@@ -281,6 +298,15 @@ export function ProductoVektra({ data }: { data: ProductoVektraData }) {
               <div key={item.titulo} className="rounded-2xl border border-[#00DEC7]/20 bg-gradient-to-br from-[#00DEC7]/10 to-transparent p-6">
                 <h3 className="text-lg font-bold text-white">{item.titulo}</h3>
                 <p className="mt-2 text-sm text-gray-400 leading-relaxed">{item.texto}</p>
+                {item.enlace && (
+                  <Enlace
+                    href={item.enlace.href}
+                    className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-[#00DEC7] underline-offset-4 hover:underline"
+                  >
+                    {item.enlace.texto}
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Enlace>
+                )}
               </div>
             ))}
           </div>
@@ -301,6 +327,30 @@ export function ProductoVektra({ data }: { data: ProductoVektraData }) {
           </div>
         </div>
       </section>
+
+      {/* Lecturas */}
+      {data.lecturas && (
+        <section className="py-20 lg:py-28 bg-white">
+          <div className="mx-auto max-w-7xl px-4 lg:px-8">
+            <div className="max-w-3xl mb-12">
+              <h2 className="text-3xl md:text-4xl font-bold text-black">{data.lecturas.titulo}</h2>
+              <p className="mt-4 text-gray-600 leading-relaxed">{data.lecturas.bajada}</p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {data.lecturas.items.map((item) => (
+                <Enlace
+                  key={item.href}
+                  href={item.href}
+                  className="group flex flex-col rounded-xl bg-gray-50 p-6 transition-shadow hover:shadow-lg"
+                >
+                  <h3 className="text-lg font-bold text-black group-hover:underline underline-offset-4">{item.titulo}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{item.texto}</p>
+                </Enlace>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FAQ Section */}
       <section className="py-20 lg:py-28 bg-black">
